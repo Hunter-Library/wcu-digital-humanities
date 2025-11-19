@@ -209,65 +209,108 @@ export default function Home() {
               </p>
             </div>
             
-            <div className="relative" style={{ minHeight: '1400px' }}>
-              {projects.map((project, idx) => {
-                const positions = [
-                  { top: '0%', left: '5%', maxWidth: '380px' },
-                  { top: '15%', left: '55%', maxWidth: '400px' },
-                  { top: '55%', left: '8%', maxWidth: '390px' },
-                  { top: '75%', left: '60%', maxWidth: '385px' }
-                ];
-                
-                return (
-                  <div
-                    key={project.id}
-                    className="absolute transform hover:scale-105 hover:z-50 transition-all duration-500"
-                    style={{
-                      top: positions[idx].top,
-                      left: positions[idx].left,
-                      animation: `float ${4 + idx * 0.5}s ease-in-out infinite`,
-                      animationDelay: `${idx * 0.3}s`,
-                      maxWidth: positions[idx].maxWidth,
-                      width: '90%',
-                      zIndex: 10 + idx
-                    }}
-                  >
-                    <div className="relative group cursor-pointer">
-                      <div className="absolute inset-0 rounded-full blur-2xl opacity-60 group-hover:opacity-100 transition-opacity bg-[radial-gradient(circle,#26B6A2,transparent)] scale-110"></div>
-                      
-                      <div className="relative">
-                        <div className="w-56 h-56 md:w-64 md:h-64 rounded-full overflow-hidden shadow-2xl border-4 border-[#DAF55B] mx-auto mb-6 group-hover:border-8 transition-all duration-300">
-                          <img
-                            src={project.image}
-                            alt={project.title}
-                            className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-                          />
-                        </div>
+            <div className="relative" style={{ minHeight: '900px' }}>
+              {/* Desktop: Staggered floating layout */}
+              <div className="hidden md:block">
+                {projects.map((project, idx) => {
+                  const positions = [
+                    { top: '0%', left: '5%', maxWidth: '380px' },
+                    { top: '15%', left: '55%', maxWidth: '400px' },
+                    { top: '55%', left: '8%', maxWidth: '390px' },
+                    { top: '75%', left: '60%', maxWidth: '385px' }
+                  ];
+                  
+                  return (
+                    <div
+                      key={project.id}
+                      className="absolute transform hover:scale-105 hover:z-50 transition-all duration-500"
+                      style={{
+                        top: positions[idx].top,
+                        left: positions[idx].left,
+                        animation: `float ${4 + idx * 0.5}s ease-in-out infinite`,
+                        animationDelay: `${idx * 0.3}s`,
+                        maxWidth: positions[idx].maxWidth,
+                        width: '90%',
+                        zIndex: 10 + idx
+                      }}
+                    >
+                      <div className="relative group cursor-pointer">
+                        <div className="absolute inset-0 rounded-full blur-2xl opacity-60 group-hover:opacity-100 transition-opacity bg-[radial-gradient(circle,#26B6A2,transparent)] scale-110"></div>
                         
-                        <Card className="bg-white/95 backdrop-blur-md border-0 shadow-xl">
-                          <CardHeader>
-                            <span className="inline-block px-4 py-1 rounded-full text-xs font-bold mb-3 bg-[#DBF0F4] text-[#2C1B39]">
-                              {project.category}
-                            </span>
-                            <CardTitle className="text-2xl text-[#2C1B39]">
-                              {project.title}
-                            </CardTitle>
-                          </CardHeader>
-                          <CardContent>
-                            <CardDescription className="text-sm leading-relaxed mb-4 text-[#2C1B39]/80">
-                              {project.description}
-                            </CardDescription>
-                            <Button variant="ghost" className="text-[#26B6A2] hover:text-[#26B6A2] p-0 h-auto font-bold">
-                              Learn More
-                              <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
-                            </Button>
-                          </CardContent>
-                        </Card>
+                        <div className="relative">
+                          <div className="w-56 h-56 md:w-64 md:h-64 rounded-full overflow-hidden shadow-2xl border-4 border-[#DAF55B] mx-auto mb-6 group-hover:border-8 transition-all duration-300">
+                            <img
+                              src={project.image}
+                              alt={project.title}
+                              className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                            />
+                          </div>
+                          
+                          <Card className="bg-white/95 backdrop-blur-md border-0 shadow-xl">
+                            <CardHeader>
+                              <span className="inline-block px-4 py-1 rounded-full text-xs font-bold mb-3 bg-[#DBF0F4] text-[#2C1B39]">
+                                {project.category}
+                              </span>
+                              <CardTitle className="text-2xl text-[#2C1B39]">
+                                {project.title}
+                              </CardTitle>
+                            </CardHeader>
+                            <CardContent>
+                              <CardDescription className="text-sm leading-relaxed mb-4 text-[#2C1B39]/80">
+                                {project.description}
+                              </CardDescription>
+                              <Button variant="ghost" className="text-[#26B6A2] hover:text-[#26B6A2] p-0 h-auto font-bold">
+                                Learn More
+                                <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
+                              </Button>
+                            </CardContent>
+                          </Card>
+                        </div>
                       </div>
                     </div>
+                  );
+                })}
+              </div>
+
+              {/* Mobile/Narrow: 2x2 Grid */}
+              <div className="md:hidden grid grid-cols-2 gap-6 px-4">
+                {projects.map((project) => (
+                  <div
+                    key={project.id}
+                    className="relative group cursor-pointer"
+                  >
+                    <div className="relative">
+                      <div className="w-32 h-32 sm:w-40 sm:h-40 rounded-full overflow-hidden shadow-2xl border-4 border-[#DAF55B] mx-auto mb-4 group-hover:border-6 transition-all duration-300">
+                        <img
+                          src={project.image}
+                          alt={project.title}
+                          className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                        />
+                      </div>
+                      
+                      <Card className="bg-white/95 backdrop-blur-md border-0 shadow-xl">
+                        <CardHeader className="p-4">
+                          <span className="inline-block px-3 py-1 rounded-full text-xs font-bold mb-2 bg-[#DBF0F4] text-[#2C1B39]">
+                            {project.category}
+                          </span>
+                          <CardTitle className="text-lg text-[#2C1B39]">
+                            {project.title}
+                          </CardTitle>
+                        </CardHeader>
+                        <CardContent className="p-4 pt-0">
+                          <CardDescription className="text-xs leading-relaxed mb-3 text-[#2C1B39]/80">
+                            {project.description}
+                          </CardDescription>
+                          <Button variant="ghost" className="text-[#26B6A2] hover:text-[#26B6A2] p-0 h-auto font-bold text-xs">
+                            Learn More
+                            <ArrowRight className="ml-1 h-3 w-3" />
+                          </Button>
+                        </CardContent>
+                      </Card>
+                    </div>
                   </div>
-                );
-              })}
+                ))}
+              </div>
             </div>
 
             <div className="text-center mt-32">
@@ -400,20 +443,24 @@ export default function Home() {
         <footer className="relative py-20 px-4 overflow-hidden bg-gradient-to-br from-[#26B6A2] to-[#1a9080]">
           {mounted && (
             <div className="absolute inset-0 opacity-10">
-              {[...Array(30)].map((_, i) => (
-                <div
-                  key={i}
-                  className="absolute rounded-full"
-                  style={{
-                    width: Math.random() * 200 + 50 + 'px',
-                    height: Math.random() * 200 + 50 + 'px',
-                    left: Math.random() * 100 + '%',
-                    top: Math.random() * 100 + '%',
-                    background: 'radial-gradient(circle, #DAF55B, transparent)',
-                    animation: `float ${Math.random() * 15 + 10}s ease-in-out infinite`
-                  }}
-                />
-              ))}
+              {[...Array(30)].map((_, i) => {
+                const size = Math.random() * 8 + 3; // 3-11vw (responsive to viewport)
+                return (
+                  <div
+                    key={i}
+                    className="absolute rounded-full"
+                    style={{
+                      width: `${size}vw`,
+                      height: `${size}vw`,
+                      left: `${Math.random() * 100}%`,
+                      top: `${Math.random() * 100}%`,
+                      background: 'radial-gradient(circle, #DAF55B, transparent)',
+                      animation: `float ${Math.random() * 15 + 10}s ease-in-out infinite`,
+                      animationDelay: `${Math.random() * 5}s`
+                    }}
+                  />
+                );
+              })}
             </div>
           )}
           
