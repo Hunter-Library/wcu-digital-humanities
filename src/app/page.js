@@ -439,6 +439,9 @@ export default function Home() {
           </div>
         </section>
 
+        <iframe src="https://cdn.knightlab.com/libs/timeline3/latest/embed/index.html?source=1PzQuHJFkmkm41JzJOQd1HkuQdJE8wS2z2Shf7Dw7pk8&font=Default&lang=en&initial_zoom=2&height=650"
+          width='100%'    height='650' webkitallowfullscreen='' mozallowfullscreen='' frameborder='0'   ></iframe>
+
         {/* Footer */}
         <footer className="relative py-20 px-4 overflow-hidden bg-gradient-to-br from-[#26B6A2] to-[#1a9080]">
           {mounted && (
