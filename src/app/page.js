@@ -1,9 +1,10 @@
 'use client'
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, act } from 'react';
 import { Menu, X, ExternalLink, ChevronRight, Sparkles, ArrowRight } from 'lucide-react';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import Link from "next/link";
 
 export default function Home() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -51,24 +52,49 @@ export default function Home() {
 
   const ourWork = [
     {
-      title: "Digital Archives",
+      title: "Body Electricity: A Timeline",
       description: "We help institutions and communities preserve their cultural heritage through digitization, metadata creation, and sustainable digital repositories.",
-      link: "#digital-archives"
+      link: "https://cdn.knightlab.com/libs/timeline3/latest/embed/index.html?source=1PzQuHJFkmkm41JzJOQd1HkuQdJE8wS2z2Shf7Dw7pk8&font=Default&lang=en&initial_zoom=2&height=650"
     },
     {
-      title: "Interactive Exhibits",
+      title: "WCU Political Science Department History",
       description: "Creating engaging online exhibitions that bring history and culture to life through multimedia storytelling and innovative web technologies.",
-      link: "#interactive-exhibits"
+      link: "https://cdn.knightlab.com/libs/timeline3/latest/embed/index.html?source=11zSM2c4nkm3taxnhCvKeg4DFcAKii3jX627W5uCmpl8&font=Default&lang=en&timenav_position=top&initial_zoom=2&height=650"
     },
     {
-      title: "Data Visualization",
+      title: "WCU History",
       description: "Transforming complex humanities research into accessible, interactive visualizations that reveal patterns and insights.",
-      link: "#data-visualization"
+      link: "https://cdn.knightlab.com/libs/timeline3/latest/embed/index.html?source=1fabw6X1EFMvEA1DzgZS6GIemtMw2WSZvG2-Z0Msg4T4&font=Default&lang=en&initial_zoom=2&height=650"
     },
     {
-      title: "Mapping Projects",
+      title: "Travel WNC 1890s",
       description: "Developing spatial humanities projects that explore the geographic dimensions of historical and cultural phenomena.",
-      link: "#mapping-projects"
+      link: "https://s3.amazonaws.com/uploads.knightlab.com/storymapjs/3f1e4b58fe42b49bbc829f1eab941b85/travel-western-north-carolina-1/index.html"
+    },
+    {
+      title: "Travel WNC 1910s",
+      description: "Developing spatial humanities projects that explore the geographic dimensions of historical and cultural phenomena.",
+      link: "https://s3.amazonaws.com/uploads.knightlab.com/storymapjs/3f1e4b58fe42b49bbc829f1eab941b85/travel-western-north-carolina-1910s/index.html"
+    },
+    {
+      title: "Travel WNC 1930s",
+      description: "Developing spatial humanities projects that explore the geographic dimensions of historical and cultural phenomena.",
+      link: "https://s3.amazonaws.com/uploads.knightlab.com/storymapjs/3f1e4b58fe42b49bbc829f1eab941b85/travel-western-north-carolina-1/index.html"
+    },
+    {
+      title: "History Pin",
+      description: "Developing spatial humanities projects that explore the geographic dimensions of historical and cultural phenomena.",
+      link: "https://www.historypin.org/en/wcu-digital-collections-s-collection/geo/35.309046,-83.181241,15/bounds/35.299327,-83.208235,35.318763,-83.154247/paging/1/state/map"
+    },
+    {
+      title: "Recreating Campus Life: A Look back at WCU's campus",
+      description: "Developing spatial humanities projects that explore the geographic dimensions of historical and cultural phenomena.",
+      link: "https://www.historypin.org/en/wcu-digital-collections-s-collection/geo/35.309046,-83.181241,15/bounds/35.299327,-83.208235,35.318763,-83.154247/paging/1/state/map"
+    },
+    {
+      title: "A Comparison of Hurricane Helene and Hurricane Katrina",
+      description: "Developing spatial humanities projects that explore the geographic dimensions of historical and cultural phenomena.",
+      link: "https://digitalhumanities.wcu.edu/intern-projects/wieder-helene/"
     }
   ];
 
@@ -335,26 +361,28 @@ export default function Home() {
             </div>
             
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-              <div className="lg:col-span-4 space-y-3">
-                {ourWork.map((item, idx) => (
-                  <Button
-                    key={idx}
-                    onClick={() => setActiveTab(idx)}
-                    variant={activeTab === idx ? "default" : "outline"}
-                    className={`w-full justify-between text-left px-8 py-6 rounded-2xl transition-all duration-300 font-bold text-lg h-auto ${
-                      activeTab === idx 
-                        ? 'bg-[#26B6A2] text-white hover:bg-[#26B6A2]' 
-                        : 'border-2 hover:bg-gray-50'
-                    }`}
-                  >
-                    <span>{item.title}</span>
-                    <ChevronRight className={`transition-transform ${activeTab === idx ? 'translate-x-1' : ''}`} />
-                  </Button>
-                ))}
+              <div className="lg:col-span-4">
+                <div className='space-y-3 max-h-50 md:max-h-55 lg:max-h-140 xl:max-h-160 overflow-y-auto'>
+                  {ourWork.map((item, idx) => (
+                    <Button
+                      key={idx}
+                      onClick={() => setActiveTab(idx)}
+                      variant={activeTab === idx ? "default" : "outline"}
+                      className={`w-full justify-between overflow-hidden text-ellipsis text-left px-8 py-6 rounded-2xl transition-all duration-300 font-bold text-lg h-auto cursor-pointer ${
+                        activeTab === idx 
+                          ? 'bg-[#26B6A2] text-white hover:bg-[#26B6A2]' 
+                          : 'border-2 hover:bg-gray-50'
+                      }`}
+                    >
+                      <span className='w-full whitespace-nowrap overflow-hidden text-ellipsis'>{item.title}</span>
+                      <ChevronRight className={`flex-shrink-0 transition-transform ${activeTab === idx ? 'translate-x-1' : ''}`} />
+                    </Button>
+                  ))}
+                </div>
               </div>
 
-              <div className="lg:col-span-8">
-                <Card className="sticky top-24 border-0 shadow-xl bg-gradient-to-br from-[#DBF0F4] to-[#E5E6BD] overflow-hidden">
+              <div className="grid lg:col-span-8 sm:mt-10 md:mt-0 lg:mt-0 justify-items-center">
+                {/* <Card className="sticky top-24 border-0 shadow-xl bg-gradient-to-br from-[#DBF0F4] to-[#E5E6BD] overflow-hidden">
                   <div className="absolute top-0 right-0 w-64 h-64 rounded-full blur-3xl opacity-30 bg-[radial-gradient(circle,#26B6A2,transparent)]"></div>
                   
                   <CardHeader className="relative z-10">
@@ -377,14 +405,17 @@ export default function Home() {
                       <ExternalLink className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
                     </a>
                   </CardContent>
-                </Card>
+                </Card> */}
+                <span className='font-bold justify-center center-items text-2xl content-center'>{ourWork[activeTab].title}</span>
+                <iframe src={ourWork[activeTab].link}
+          width='100%'    height='650' webkitallowfullscreen='' mozallowfullscreen='' frameBorder='0'   ></iframe>
               </div>
             </div>
 
             <div className="text-center mt-20">
-              <Button size="lg" className="bg-[#26B6A2] text-white hover:bg-[#1a9080] rounded-full text-lg px-10 py-6 font-bold">
-                Browse All Projects
-              </Button>
+              <Link href="https://digitalhumanities.wcu.edu/omeka/" target='_blank' size="lg" className="bg-[#26B6A2] text-white hover:bg-[#1a9080] rounded-full text-lg px-10 py-6 font-bold">
+                Browse Omeka Projects
+              </Link>
             </div>
           </div>
         </section>
@@ -438,9 +469,6 @@ export default function Home() {
             </div>
           </div>
         </section>
-
-        <iframe src="https://cdn.knightlab.com/libs/timeline3/latest/embed/index.html?source=1PzQuHJFkmkm41JzJOQd1HkuQdJE8wS2z2Shf7Dw7pk8&font=Default&lang=en&initial_zoom=2&height=650"
-          width='100%'    height='650' webkitallowfullscreen='' mozallowfullscreen='' frameborder='0'   ></iframe>
 
         {/* Footer */}
         <footer className="relative py-20 px-4 overflow-hidden bg-gradient-to-br from-[#26B6A2] to-[#1a9080]">
