@@ -57,14 +57,14 @@ export default function Home() {
       link: "https://cdn.knightlab.com/libs/timeline3/latest/embed/index.html?source=1PzQuHJFkmkm41JzJOQd1HkuQdJE8wS2z2Shf7Dw7pk8&font=Default&lang=en&initial_zoom=2&height=650"
     },
     {
-      title: "WCU Political Science Department History",
-      description: "Creating engaging online exhibitions that bring history and culture to life through multimedia storytelling and innovative web technologies.",
-      link: "https://cdn.knightlab.com/libs/timeline3/latest/embed/index.html?source=11zSM2c4nkm3taxnhCvKeg4DFcAKii3jX627W5uCmpl8&font=Default&lang=en&timenav_position=top&initial_zoom=2&height=650"
+      title: "History Pin",
+      description: "Developing spatial humanities projects that explore the geographic dimensions of historical and cultural phenomena.",
+      link: "https://www.historypin.org/en/wcu-digital-collections-s-collection/geo/35.309046,-83.181241,15/bounds/35.299327,-83.208235,35.318763,-83.154247/paging/1/state/map"
     },
     {
-      title: "WCU History",
-      description: "Transforming complex humanities research into accessible, interactive visualizations that reveal patterns and insights.",
-      link: "https://cdn.knightlab.com/libs/timeline3/latest/embed/index.html?source=1fabw6X1EFMvEA1DzgZS6GIemtMw2WSZvG2-Z0Msg4T4&font=Default&lang=en&initial_zoom=2&height=650"
+      title: "A Comparison of Hurricane Helene and Hurricane Katrina",
+      description: "Developing spatial humanities projects that explore the geographic dimensions of historical and cultural phenomena.",
+      link: "https://digitalhumanities.wcu.edu/intern-projects/wieder-helene/"
     },
     {
       title: "Travel WNC 1890s",
@@ -82,19 +82,19 @@ export default function Home() {
       link: "https://s3.amazonaws.com/uploads.knightlab.com/storymapjs/3f1e4b58fe42b49bbc829f1eab941b85/travel-western-north-carolina-1/index.html"
     },
     {
-      title: "History Pin",
-      description: "Developing spatial humanities projects that explore the geographic dimensions of historical and cultural phenomena.",
-      link: "https://www.historypin.org/en/wcu-digital-collections-s-collection/geo/35.309046,-83.181241,15/bounds/35.299327,-83.208235,35.318763,-83.154247/paging/1/state/map"
-    },
-    {
       title: "Recreating Campus Life: A Look back at WCU's campus",
       description: "Developing spatial humanities projects that explore the geographic dimensions of historical and cultural phenomena.",
       link: "https://www.historypin.org/en/wcu-digital-collections-s-collection/geo/35.309046,-83.181241,15/bounds/35.299327,-83.208235,35.318763,-83.154247/paging/1/state/map"
     },
     {
-      title: "A Comparison of Hurricane Helene and Hurricane Katrina",
-      description: "Developing spatial humanities projects that explore the geographic dimensions of historical and cultural phenomena.",
-      link: "https://digitalhumanities.wcu.edu/intern-projects/wieder-helene/"
+      title: "WCU History",
+      description: "Transforming complex humanities research into accessible, interactive visualizations that reveal patterns and insights.",
+      link: "https://cdn.knightlab.com/libs/timeline3/latest/embed/index.html?source=1fabw6X1EFMvEA1DzgZS6GIemtMw2WSZvG2-Z0Msg4T4&font=Default&lang=en&initial_zoom=2&height=650"
+    },
+    {
+      title: "WCU Political Science Department History",
+      description: "Creating engaging online exhibitions that bring history and culture to life through multimedia storytelling and innovative web technologies.",
+      link: "https://cdn.knightlab.com/libs/timeline3/latest/embed/index.html?source=11zSM2c4nkm3taxnhCvKeg4DFcAKii3jX627W5uCmpl8&font=Default&lang=en&timenav_position=top&initial_zoom=2&height=650"
     }
   ];
 
@@ -472,7 +472,7 @@ export default function Home() {
 
         {/* Footer */}
         <footer className="relative py-20 px-4 overflow-hidden bg-gradient-to-br from-[#26B6A2] to-[#1a9080]">
-          {mounted && (
+          {/* {mounted && (
             <div className="absolute inset-0 opacity-10">
               {[...Array(30)].map((_, i) => {
                 const size = Math.random() * 8 + 3; // 3-11vw (responsive to viewport)
@@ -493,7 +493,7 @@ export default function Home() {
                 );
               })}
             </div>
-          )}
+          )} */}
           
           <div className="max-w-7xl mx-auto text-center relative z-10">
             <h3 className="text-4xl font-black mb-4 text-white">Get In Touch</h3>
