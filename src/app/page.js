@@ -64,7 +64,7 @@ export default function Home() {
     {
       title: "A Comparison of Hurricane Helene and Hurricane Katrina",
       description: "Developing spatial humanities projects that explore the geographic dimensions of historical and cultural phenomena.",
-      link: "https://digitalhumanities.wcu.edu/intern-projects/wieder-helene/"
+      link: "/WordpressPosts/weider-helene.html"
     },
     {
       title: "Travel WNC 1890s",
@@ -95,7 +95,12 @@ export default function Home() {
       title: "WCU Political Science Department History",
       description: "Creating engaging online exhibitions that bring history and culture to life through multimedia storytelling and innovative web technologies.",
       link: "https://cdn.knightlab.com/libs/timeline3/latest/embed/index.html?source=11zSM2c4nkm3taxnhCvKeg4DFcAKii3jX627W5uCmpl8&font=Default&lang=en&timenav_position=top&initial_zoom=2&height=650"
-    }
+    },
+    {
+      title: "Welcome to DegreePlus-Digital at Hunter Library!",
+      description: "Developing spatial humanities projects that explore the geographic dimensions of historical and cultural phenomena.",
+      link: "/WordpressPosts/degree-plus.html"
+    },
   ];
 
   const Navigation = () => (
