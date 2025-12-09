@@ -11,6 +11,7 @@ export default function Home() {
   const [activeTab, setActiveTab] = useState(0);
   const [scrollY, setScrollY] = useState(0);
   const [mounted, setMounted] = useState(false);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     setMounted(true);
@@ -18,6 +19,10 @@ export default function Home() {
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  useEffect(() => {
+    setLoading(true);
+  }, [activeTab])
 
   const projects = [
     {
@@ -396,34 +401,29 @@ export default function Home() {
               </div>
 
               <div className="grid lg:col-span-8 sm:mt-10 md:mt-0 lg:mt-0 justify-items-center">
-                {/* <Card className="sticky top-24 border-0 shadow-xl bg-gradient-to-br from-[#DBF0F4] to-[#E5E6BD] overflow-hidden">
-                  <div className="absolute top-0 right-0 w-64 h-64 rounded-full blur-3xl opacity-30 bg-[radial-gradient(circle,#26B6A2,transparent)]"></div>
-                  
-                  <CardHeader className="relative z-10">
-                    <span className="inline-block px-5 py-2 rounded-full text-xs font-bold mb-4 bg-white/80 text-[#2C1B39] w-fit">
-                      Service
-                    </span>
-                    <CardTitle className="text-4xl font-black text-[#2C1B39]">
-                      {ourWork[activeTab].title}
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent className="relative z-10">
-                    <p className="text-lg leading-relaxed mb-8 text-[#2C1B39]/90">
-                      {ourWork[activeTab].description}
-                    </p>
-                    <a
-                      href={ourWork[activeTab].link}
-                      className="inline-flex items-center gap-3 font-bold text-lg text-[#26B6A2] hover:gap-4 transition-all group"
-                    >
-                      Explore this service
-                      <ExternalLink className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
-                    </a>
-                  </CardContent>
-                </Card> */}
-                <span className='font-bold justify-center center-items text-2xl content-center'>{ourWork[activeTab].title}</span>
-                <iframe src={ourWork[activeTab].link}
-          width='100%'    height='650' webkitallowfullscreen='' mozallowfullscreen='' frameBorder='0'   ></iframe>
+  
+                <span className='font-bold justify-center center-items text-2xl content-center'>
+                  {ourWork[activeTab].title}
+                </span>
+
+                {loading && (
+                  <div className="flex justify-center items-center h-[650px] w-full">
+                    <div className="animate-spin rounded-full h-16 w-16 border-4 border-[#26B6A2] border-t-transparent"></div>
+                  </div>
+                )}
+
+                {/* Iframe */}
+                <iframe
+                  src={ourWork[activeTab].link}
+                  width="100%"
+                  height="650"
+                  frameBorder="0"
+                  style={{ display: loading ? "none" : "block" }}
+                  onLoad={() => setLoading(false)}
+                ></iframe>
+
               </div>
+
             </div>
 
             <div className="text-center mt-20">
