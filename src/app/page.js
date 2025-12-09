@@ -107,27 +107,35 @@ export default function Home() {
     <nav className={`fixed w-full top-0 z-50 transition-all duration-300 ${scrollY > 50 ? 'bg-white/95 backdrop-blur-md shadow-lg' : 'bg-white/80 backdrop-blur-sm'}`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-20">
-          <div className="flex-shrink-0 flex items-center gap-2">
-            <div className="w-10 h-10 rounded-lg flex items-center justify-center bg-gradient-to-br from-[#26B6A2] to-[#1a9080]">
-              <Sparkles size={24} color="white" />
+          <a href='/'>
+            <div className="flex-shrink-0 flex items-center gap-2 cursor-pointer hover:bg-[#d3d3d3]">
+              <div className="w-10 h-10 rounded-lg flex items-center justify-center bg-gradient-to-br from-[#26B6A2] to-[#1a9080]">
+                <Sparkles size={24} color="white" />
+              </div>
+              <div>
+                <h1 className="text-xl font-bold leading-tight text-[#2C1B39]">
+                  Digital Humanities
+                </h1>
+                <p className="text-xs opacity-60 text-[#2C1B39]">WCU</p>
+              </div>
             </div>
-            <div>
-              <h1 className="text-xl font-bold leading-tight text-[#2C1B39]">
-                Digital Humanities
-              </h1>
-              <p className="text-xs opacity-60 text-[#2C1B39]">WCU</p>
-            </div>
-          </div>
+          </a>
           
           <div className="hidden md:flex space-x-1">
-            {['Home', 'About', 'All Projects', 'Make Your Own'].map((item) => (
-              <Button
-                key={item}
-                variant="ghost"
-                className="rounded-full font-semibold hover:bg-[#26B6A2] hover:text-white transition-all"
-              >
-                {item}
-              </Button>
+            {[
+              { label: 'Home', href: '/' },
+              { label: 'About', href: '#about-section' },
+              { label: 'All Projects', href: '#our-work-section' },
+              { label: 'Make Your Own', href: '/create' },
+            ].map((item) => (
+              <Link key={item.label} href={item.href}>
+                <Button
+                  variant="ghost"
+                  className="rounded-full font-semibold hover:bg-[#26B6A2] hover:text-white transition-all cursor-pointer"
+                >
+                  {item.label}
+                </Button>
+              </Link>
             ))}
           </div>
 
@@ -354,7 +362,7 @@ export default function Home() {
         </section>
 
         {/* Our Work Section */}
-        <section className="py-32 px-4 relative overflow-hidden bg-white">
+        <section className="py-32 px-4 relative overflow-hidden bg-white" id="our-work-section">
           <div className="max-w-7xl mx-auto">
             <div className="text-center mb-16">
               <div className="inline-block mb-4 px-6 py-2 rounded-full text-sm font-bold bg-[#E5E6BD] text-[#2C1B39]">
@@ -426,7 +434,7 @@ export default function Home() {
         </section>
 
         {/* About Cards Section */}
-        <section className="py-32 px-4 relative overflow-hidden bg-gradient-to-b from-[#E5E6BD] to-[#DBF0F4]">
+        <section className="py-32 px-4 relative overflow-hidden bg-gradient-to-b from-[#E5E6BD] to-[#DBF0F4]" id="about-section">
           <div className="max-w-7xl mx-auto">
             <div className="text-center mb-16">
               <h3 className="text-5xl md:text-6xl font-black mb-6 text-[#2C1B39]">
