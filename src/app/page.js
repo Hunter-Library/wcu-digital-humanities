@@ -132,7 +132,7 @@ export default function Home() {
               { label: 'About', href: '#about-section' },
               { label: 'All Projects', href: '#our-work-section' },
               { label: 'Omeka Projects', href: 'https://digitalhumanities.wcu.edu/omeka/'},
-              { label: 'Make Your Own', href: '/create' },
+              { label: 'Make Your Own', href: '/make-your-own' },
             ].map((item) => (
               <Link key={item.label} href={item.href}>
                 <Button
