@@ -89,7 +89,7 @@ export default function Home() {
     {
       title: "Recreating Campus Life: A Look back at WCU's campus",
       description: "Developing spatial humanities projects that explore the geographic dimensions of historical and cultural phenomena.",
-      link: "https://www.historypin.org/en/wcu-digital-collections-s-collection/geo/35.309046,-83.181241,15/bounds/35.299327,-83.208235,35.318763,-83.154247/paging/1/state/map"
+      link: "https://storymaps.arcgis.com/stories/be0e108e544e42db96e414d0407f9fc4"
     },
     {
       title: "WCU History",
