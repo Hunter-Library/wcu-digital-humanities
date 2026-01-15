@@ -5,6 +5,7 @@ import { Menu, X, ExternalLink, ChevronRight, Sparkles, ArrowRight } from 'lucid
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import Link from "next/link";
+import { useRouter } from 'next/navigation';
 
 export default function Home() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -12,6 +13,7 @@ export default function Home() {
   const [scrollY, setScrollY] = useState(0);
   const [mounted, setMounted] = useState(false);
   const [loading, setLoading] = useState(true);
+  const router = useRouter();
 
   useEffect(() => {
     setMounted(true);
@@ -218,11 +220,17 @@ export default function Home() {
               Exploring the intersection of technology, culture, and scholarship in Western North Carolina
             </p>
             <div className="flex flex-wrap gap-4 justify-center">
-              <Button size="lg" className="bg-white text-[#26B6A2] hover:bg-gray-100 text-lg px-8 py-6 rounded-full font-bold">
+              <Button size="lg" className="bg-white text-[#26B6A2] hover:bg-gray-100 text-lg px-8 py-6 rounded-full font-bold cursor-pointer" onClick={() => {
+                document
+                  .getElementById('our-work-section')
+                  ?.scrollIntoView({ behavior: 'smooth' });
+              }}>
                 Explore Projects
                 <ChevronRight className="ml-2" />
               </Button>
-              <Button size="lg" variant="outline" className="border-2 border-white/30 bg-white/10 backdrop-blur-md text-white hover:bg-white/20 text-lg px-8 py-6 rounded-full font-bold">
+              <Button size="lg" variant="outline" className="border-2 border-white/30 bg-white/10 backdrop-blur-md text-white hover:bg-white/20 text-lg px-8 py-6 rounded-full font-bold cursor-pointer" onClick={() => {
+                router.push('/make-your-own');
+              }}>
                 Learn More
               </Button>
             </div>
