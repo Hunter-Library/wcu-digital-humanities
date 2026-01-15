@@ -74,7 +74,7 @@ export default function Home() {
     {
       title: "Travel WNC 1890s",
       description: "Developing spatial humanities projects that explore the geographic dimensions of historical and cultural phenomena.",
-      link: "https://s3.amazonaws.com/uploads.knightlab.com/storymapjs/3f1e4b58fe42b49bbc829f1eab941b85/travel-western-north-carolina-1/index.html"
+      link: "https://s3.amazonaws.com/uploads.knightlab.com/storymapjs/3f1e4b58fe42b49bbc829f1eab941b85/travel-western-north-carolina-1890s/index.html"
     },
     {
       title: "Travel WNC 1910s",
@@ -421,6 +421,18 @@ export default function Home() {
                   style={{ display: loading ? "none" : "block" }}
                   onLoad={() => setLoading(false)}
                 ></iframe>
+
+                <div className="mt-4 flex justify-end">
+                  <a
+                    href={ourWork[activeTab].link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-2 text-[#26B6A2] font-semibold hover:underline"
+                  >
+                    Open in New Window
+                    <ExternalLink size={16} />
+                  </a>
+                </div>
 
               </div>
 
