@@ -110,6 +110,10 @@ export default function Home() {
     },
   ];
 
+  const ScrollToSectionOnClick = (id) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+  };
+
   const Navigation = () => (
     <nav className={`fixed w-full top-0 z-50 transition-all duration-300 ${scrollY > 50 ? 'bg-white/95 backdrop-blur-md shadow-lg' : 'bg-white/80 backdrop-blur-sm'}`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -130,20 +134,29 @@ export default function Home() {
           
           <div className="hidden md:flex space-x-1">
             {[
-              { label: 'Home', href: '/' },
-              { label: 'About', href: '#about-section' },
-              { label: 'All Projects', href: '#our-work-section' },
-              { label: 'Make Your Own', href: '/make-your-own' },
-            ].map((item) => (
-              <Link key={item.label} href={item.href}>
-                <Button
+              { label: 'Home', type: 'page', href: '/' },
+              { label: 'About', type: 'section', id: 'about-section' },
+              { label: 'All Projects', type: 'section', id: 'our-work-section' },
+              { label: 'Make Your Own', type: 'page', href: '/make-your-own' },
+            ].map((item) => {
+              if(item.type === 'section') {
+                return <Button key={item.id}
                   variant="ghost"
-                  className="rounded-full font-semibold hover:bg-[#26B6A2] hover:text-white transition-all cursor-pointer"
-                >
+                  className="rounded-full font-semibold hover:bg-[#26B6A2] hover:text-white transition-all cursor-pointer" onClick={() => ScrollToSectionOnClick(item.id)}>
                   {item.label}
                 </Button>
-              </Link>
-            ))}
+              }
+              else if(item.type === 'page') {
+                return <Link key={item.label} href={item.href}>
+                  <Button key={item.id}
+                    variant="ghost"
+                    className="rounded-full font-semibold hover:bg-[#26B6A2] hover:text-white transition-all cursor-pointer"
+                  >
+                    {item.label}
+                  </Button>
+                </Link>
+              }
+          })}
           </div>
 
           <button
@@ -219,11 +232,7 @@ export default function Home() {
               Exploring the intersection of technology, culture, and scholarship in Western North Carolina
             </p>
             <div className="flex flex-wrap gap-4 justify-center">
-              <Button size="lg" className="bg-white text-[#26B6A2] hover:bg-gray-100 text-lg px-8 py-6 rounded-full font-bold cursor-pointer" onClick={() => {
-                document
-                  .getElementById('our-work-section')
-                  ?.scrollIntoView({ behavior: 'smooth' });
-              }}>
+              <Button size="lg" className="bg-white text-[#26B6A2] hover:bg-gray-100 text-lg px-8 py-6 rounded-full font-bold cursor-pointer" onClick={() => ScrollToSectionOnClick('our-work-section')}>
                 Explore Projects
                 <ChevronRight className="ml-2" />
               </Button>
