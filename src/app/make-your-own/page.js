@@ -1,26 +1,14 @@
 'use client'
 
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import { Mail, ExternalLink, ArrowRight, BookOpen, Users, Lightbulb, CheckCircle2, Sparkles, Menu, X } from 'lucide-react';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import Link from 'next/link';
+import { TopNav } from '@/components/ui/topnav';
+import { useScrollToSection } from '@/hooks/useScrollToSection';
 
 export default function MakeYourOwnPage() {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [scrollY, setScrollY] = useState(0);
-
-  useEffect(() => {
-    const handleScroll = () => setScrollY(window.scrollY);
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-  const navItems = [
-    { label: 'Home', href: '/' },
-    { label: 'About', href: '/about' },
-    { label: 'All Projects', href: '/projects' },
-    { label: 'Make Your Own', href: '/make-your-own' }
-  ];
+  useScrollToSection();
 
   const steps = [
     {
@@ -102,71 +90,6 @@ export default function MakeYourOwnPage() {
     "Free hosting and technical support"
   ];
 
-  const Navigation = () => (
-    <nav className={`fixed w-full top-0 z-50 transition-all duration-300 ${scrollY > 50 ? 'bg-white/95 backdrop-blur-md shadow-lg' : 'bg-white/80 backdrop-blur-sm'}`}>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-20">
-          <a href='/'>
-            <div className="flex-shrink-0 flex items-center gap-2 cursor-pointer hover:bg-[#d3d3d3]">
-              <div className="w-10 h-10 rounded-lg flex items-center justify-center bg-gradient-to-br from-[#26B6A2] to-[#1a9080]">
-                <Sparkles size={24} color="white" />
-              </div>
-              <div>
-                <h1 className="text-xl font-bold leading-tight text-[#2C1B39]">
-                  Digital Humanities
-                </h1>
-                <p className="text-xs opacity-60 text-[#2C1B39]">WCU</p>
-              </div>
-            </div>
-          </a>
-          
-          <div className="hidden md:flex space-x-1">
-            {[
-              { label: 'Home', href: '/' },
-              { label: 'About', href: '/#about-section' },
-              { label: 'All Projects', href: '/#our-work-section' },
-              { label: 'Make Your Own', href: '/make-your-own' },
-            ].map((item) => (
-              <Link key={item.label} href={item.href}>
-                <Button
-                  variant="ghost"
-                  className="rounded-full font-semibold hover:bg-[#26B6A2] hover:text-white transition-all cursor-pointer"
-                >
-                  {item.label}
-                </Button>
-              </Link>
-            ))}
-          </div>
-
-          <button
-            className="md:hidden p-2 rounded-lg hover:bg-gray-100 transition-colors"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            aria-label="Toggle menu"
-          >
-            {mobileMenuOpen ? <X size={24} color="#2C1B39" /> : <Menu size={24} color="#2C1B39" />}
-          </button>
-        </div>
-      </div>
-
-      {mobileMenuOpen && (
-        <div className="md:hidden bg-white/95 backdrop-blur-md border-t">
-          <div className="px-4 pt-2 pb-4 space-y-2">
-            {['Home', 'About', 'All Projects', 'Make Your Own'].map((item) => (
-              <Button
-                key={item}
-                variant="ghost"
-                className="w-full justify-start rounded-xl font-semibold"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                {item}
-              </Button>
-            ))}
-          </div>
-        </div>
-      )}
-    </nav>
-  );
-
   return (
     <div className="min-h-screen bg-white">
       <style jsx global>{`
@@ -176,11 +99,11 @@ export default function MakeYourOwnPage() {
         }
       `}</style>
       
-      <Navigation />
+      <TopNav/>
       
       <main className="pt-20">
       {/* Hero Section - Smaller */}
-      <section className="relative py-20 px-4 overflow-hidden bg-gradient-to-br from-[#26B6A2] via-[#1a9080] to-[#0d5850]">
+      <section className="relative py-20 px-4 overflow-hidden bg-gradient-to-br from-[#26B6A2] via-[#1a9080] to-[#0d5850] scroll-mt-20" id="make-your-own">
         <div className="absolute inset-0 opacity-10">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_2px_2px,white_1px,transparent_0)] bg-[length:40px_40px]"></div>
         </div>

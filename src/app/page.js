@@ -1,30 +1,21 @@
 'use client'
 
-import React, { useState, useEffect, act } from 'react';
-import { Menu, X, ExternalLink, ChevronRight, Sparkles, ArrowRight } from 'lucide-react';
+import React, { useState } from 'react';
+import {ExternalLink, ChevronRight, Sparkles, ArrowRight } from 'lucide-react';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import Link from "next/link";
 import { useRouter } from 'next/navigation';
+import { TopNav } from '@/components/ui/topnav';
+import { useScrollToSection } from '@/hooks/useScrollToSection';
 
 export default function Home() {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
   const [activeTab, setActiveTab] = useState(0);
-  const [scrollY, setScrollY] = useState(0);
-  const [mounted, setMounted] = useState(false);
   const [loading, setLoading] = useState(true);
   const router = useRouter();
 
-  useEffect(() => {
-    setMounted(true);
-    const handleScroll = () => setScrollY(window.scrollY);
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  useEffect(() => {
-    setLoading(true);
-  }, [activeTab])
+  useScrollToSection();
 
   const projects = [
     {
@@ -110,71 +101,6 @@ export default function Home() {
     },
   ];
 
-  const Navigation = () => (
-    <nav className={`fixed w-full top-0 z-50 transition-all duration-300 ${scrollY > 50 ? 'bg-white/95 backdrop-blur-md shadow-lg' : 'bg-white/80 backdrop-blur-sm'}`}>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-20">
-          <a href='/'>
-            <div className="flex-shrink-0 flex items-center gap-2 cursor-pointer hover:bg-[#d3d3d3]">
-              <div className="w-10 h-10 rounded-lg flex items-center justify-center bg-gradient-to-br from-[#26B6A2] to-[#1a9080]">
-                <Sparkles size={24} color="white" />
-              </div>
-              <div>
-                <h1 className="text-xl font-bold leading-tight text-[#2C1B39]">
-                  Digital Humanities
-                </h1>
-                <p className="text-xs opacity-60 text-[#2C1B39]">WCU</p>
-              </div>
-            </div>
-          </a>
-          
-          <div className="hidden md:flex space-x-1">
-            {[
-              { label: 'Home', href: '/' },
-              { label: 'About', href: '#about-section' },
-              { label: 'All Projects', href: '#our-work-section' },
-              { label: 'Make Your Own', href: '/make-your-own' },
-            ].map((item) => (
-              <Link key={item.label} href={item.href}>
-                <Button
-                  variant="ghost"
-                  className="rounded-full font-semibold hover:bg-[#26B6A2] hover:text-white transition-all cursor-pointer"
-                >
-                  {item.label}
-                </Button>
-              </Link>
-            ))}
-          </div>
-
-          <button
-            className="md:hidden p-2 rounded-lg hover:bg-gray-100 transition-colors"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            aria-label="Toggle menu"
-          >
-            {mobileMenuOpen ? <X size={24} color="#2C1B39" /> : <Menu size={24} color="#2C1B39" />}
-          </button>
-        </div>
-      </div>
-
-      {mobileMenuOpen && (
-        <div className="md:hidden bg-white/95 backdrop-blur-md border-t">
-          <div className="px-4 pt-2 pb-4 space-y-2">
-            {['Home', 'About', 'All Projects', 'Make Your Own'].map((item) => (
-              <Button
-                key={item}
-                variant="ghost"
-                className="w-full justify-start rounded-xl font-semibold"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                {item}
-              </Button>
-            ))}
-          </div>
-        </div>
-      )}
-    </nav>
-  );
-
   return (
     <div className="min-h-screen bg-white">
       <style jsx global>{`
@@ -184,11 +110,11 @@ export default function Home() {
         }
       `}</style>
       
-      <Navigation />
+      <TopNav activeTab={activeTab} onUseEffect={() => setLoading(true)}/>
       
       <main className="pt-20">
         {/* Hero Section */}
-        <section className="relative h-screen flex items-center justify-center overflow-hidden">
+        <section className="relative h-screen flex items-center justify-center overflow-hidden scroll-mt-20" id="home">
           {/* Video Background */}
           <div className="absolute inset-0">
             <video
@@ -219,11 +145,7 @@ export default function Home() {
               Exploring the intersection of technology, culture, and scholarship in Western North Carolina
             </p>
             <div className="flex flex-wrap gap-4 justify-center">
-              <Button size="lg" className="bg-white text-[#26B6A2] hover:bg-gray-100 text-lg px-8 py-6 rounded-full font-bold cursor-pointer" onClick={() => {
-                document
-                  .getElementById('our-work-section')
-                  ?.scrollIntoView({ behavior: 'smooth' });
-              }}>
+              <Button size="lg" className="bg-white text-[#26B6A2] hover:bg-gray-100 text-lg px-8 py-6 rounded-full font-bold cursor-pointer" onClick={() => document.getElementById('our-work-section')?.scrollIntoView({ behavior: 'smooth' })}>
                 Explore Projects
                 <ChevronRight className="ml-2" />
               </Button>
