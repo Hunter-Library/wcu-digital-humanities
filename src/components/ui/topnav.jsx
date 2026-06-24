@@ -59,11 +59,13 @@ export function TopNav({activeTab, onUseEffect}) {
                         </Button>
                     }
                     else {
-                        return <Link
-                            key={item.id} href={item.href}
-                            className={cn(buttonVariants({variant: "ghost"}), "rounded-full font-semibold hover:bg-[#26B6A2] hover:text-white transition-all cursor-pointer")}>
-                            {item.label}
-                        </Link>
+                        return <Button asChild key={item.id} 
+                        variant="ghost"
+                        className="rounded-full font-semibold hover:bg-[#26B6A2] hover:text-white transition-all cursor-pointer">
+                            <Link href={item.href}>
+                                {item.label}
+                            </Link>
+                        </Button>
                         }
                     }
                 )}
