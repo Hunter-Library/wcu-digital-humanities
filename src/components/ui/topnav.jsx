@@ -5,8 +5,6 @@ import { Menu, X, Sparkles } from 'lucide-react';
 import Link from 'next/link';
 import { Button } from "@/components/ui/button";
 import { usePathname } from "next/navigation";
-import { buttonVariants } from '@/components/ui/button';
-import { cn } from '@/lib/utils';
 
 export function TopNav({activeTab, onUseEffect}) {
 
@@ -23,7 +21,8 @@ export function TopNav({activeTab, onUseEffect}) {
 
     useEffect(() => {onUseEffect}, [activeTab])
 
-    return(<nav className={`fixed w-full top-0 z-50 transition-all duration-300 ${scrollY > 50 ? 'bg-white/95 backdrop-blur-md shadow-lg' : 'bg-white/80 backdrop-blur-sm'}`}>
+    return(
+    <nav className={`fixed w-full top-0 z-50 transition-all duration-300 ${scrollY > 50 ? 'bg-white/95 backdrop-blur-md shadow-lg' : 'bg-white/80 backdrop-blur-sm'}`}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-20">
             <a href='/'>
@@ -97,5 +96,6 @@ export function TopNav({activeTab, onUseEffect}) {
             </div>
         </div>
         )}
-    </nav>);
+    </nav>
+    );
 }
