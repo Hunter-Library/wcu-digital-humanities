@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { TopNav } from '@/components/ui/topnav';
 import { useScrollToSection } from '@/hooks/useScrollToSection';
-import { Carousel } from '@/components/ui/Carousel';
+import { Carousel } from '@/components/ui/carousel';
 
 export default function MakeYourOwnPage() {
   useScrollToSection();
