@@ -293,7 +293,7 @@ export default function Home() {
             </div>
 
             <div className="text-center mt-32">
-              <Button size="lg" className="bg-gradient-to-r from-[#26B6A2] to-[#1a9080] text-white hover:shadow-2xl rounded-full text-lg px-10 py-6 font-bold">
+              <Button size="lg" className="bg-gradient-to-r from-[#26B6A2] to-[#1a9080] text-white hover:shadow-2xl rounded-full text-lg px-10 py-6 font-bold cursor-pointer" onClick={() => document.getElementById('our-work-section')?.scrollIntoView({ behavior: 'smooth' })}>
                 View All Projects
                 <ChevronRight className="ml-2" />
               </Button>
@@ -373,7 +373,7 @@ export default function Home() {
             </div>
 
             <div className="text-center mt-20">
-              <Link href="https://digitalhumanities.wcu.edu/omeka/" target='_blank' size="lg" className="bg-[#26B6A2] text-white hover:bg-[#1a9080] rounded-full text-lg px-10 py-6 font-bold">
+              <Link href="https://digitalhumanities.wcu.edu/omeka/" target='_blank' size="lg" className="bg-gradient-to-r from-[#26B6A2] to-[#1a9080] text-white hover:shadow-2xl rounded-full text-lg px-10 py-6 font-bold cursor-pointer">
                 Browse Omeka Projects
               </Link>
             </div>
