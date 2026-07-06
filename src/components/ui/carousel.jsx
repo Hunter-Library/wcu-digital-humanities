@@ -7,17 +7,16 @@ import { useRef, useState } from "react";
 
 export function Carousel() {
     const sectionsRef = useRef([]);
-    const [currentSectionIdx, setCurrentSectionIdx] = useState(1);
+    const [currentSectionIdx, setCurrentSectionIdx] = useState(0);
 
     function scrollToNextCarouselSection() {
         const nextIdx = currentSectionIdx + 1;
-        console.log(nextIdx);
 
         if(nextIdx < sectionsRef.current.length) {
             sectionsRef.current[nextIdx].scrollIntoView({
                 behavior: "smooth",
                 block: "nearest",
-                inline: "center", 
+                inline: "nearest"
             });
             
             setCurrentSectionIdx(nextIdx);
@@ -26,12 +25,12 @@ export function Carousel() {
 
     function scrollToPrevCarouselSection() {
         const prevIdx = currentSectionIdx - 1;
-        console.log(prevIdx);
 
         if(prevIdx >= 0) {
             sectionsRef.current[prevIdx].scrollIntoView({
                 behavior: "smooth",
-                block: "nearest", 
+                block: "nearest",
+                inline: "nearest"
             });
 
             setCurrentSectionIdx(prevIdx);
@@ -40,7 +39,6 @@ export function Carousel() {
     
     const carouselItems = [
     {
-        "listIndex": 0,
         "tipBlurb": "About the Platform",
         "title": "What is Omeka?",
         "linkTitle": "Learn About Omeka",
@@ -57,7 +55,6 @@ export function Carousel() {
                         "Whether you're a faculty member, student, or community partner, Omeka provides the tools you need to share your research and cultural heritage with the world."]
     },
     {
-    "listIndex": 1,
     "tipBlurb": "About the Platform",
     "title": "What is Omeka?",
     "linkTitle": "Learn About Omeka",
@@ -74,7 +71,6 @@ export function Carousel() {
                     "Whether you're a faculty member, student, or community partner, Omeka provides the tools you need to share your research and cultural heritage with the world."]
     },
     {
-    "listIndex": 2,
     "tipBlurb": "About the Platform",
     "title": "What is Omeka?",
     "linkTitle": "Learn About Omeka",
@@ -91,7 +87,6 @@ export function Carousel() {
                     "Whether you're a faculty member, student, or community partner, Omeka provides the tools you need to share your research and cultural heritage with the world."]
     },
     {
-    "listIndex": 3,
     "tipBlurb": "About the Platform",
     "title": "What is Omeka?",
     "linkTitle": "Learn About Omeka",
@@ -108,7 +103,6 @@ export function Carousel() {
                     "Whether you're a faculty member, student, or community partner, Omeka provides the tools you need to share your research and cultural heritage with the world."]
     },
     {
-    "listIndex": 4,
     "tipBlurb": "About the Platform",
     "title": "What is Omeka?",
     "linkTitle": "Learn About Omeka",
@@ -127,26 +121,27 @@ export function Carousel() {
     ];
 
     return(
-        <div className="grid grid-cols-[5%_90%_5%] items-center justify-items-center">
-            <Button className="rounded-full font-semibold hover:bg-[#26B6A2] hover:text-white transition-all cursor-pointer" size="icon"
+        <div className="flex items-center py-[1vh]">
+            <Button className="rounded-full font-semibold hover:bg-[#26B6A2] hover:text-white transition-all cursor-pointer mx-[1vw]"
+            size="icon"
             onClick={() => scrollToPrevCarouselSection()}>
                 <ChevronLeft size={16}/>
             </Button>
 
-            <div className="flex overflow-hidden">
+            <div className="flex overflow-hidden snap-x">
                 {
-                carouselItems.map((item) => (
-                    <CarouselSection key={item.listIndex}
+                carouselItems.map((item, idx) => (
+                    <CarouselSection key={idx}
                     ref={(node) => {
-                        sectionsRef.current[item.listIndex] = node;
+                        sectionsRef.current[idx] = node;
                     }}
-                    listIndex={item.listIndex} tipBlurb={item.tipBlurb} title={item.title} linkTitle={item.linkTitle} linkHref={item.linkHref} features={item.features} infoSections={item.infoSections}/>
+                    tipBlurb={item.tipBlurb} title={item.title} linkTitle={item.linkTitle} linkHref={item.linkHref} features={item.features} infoSections={item.infoSections}/>
                     )
                 )
                 }
             </div>
 
-            <Button className="rounded-full font-semibold hover:bg-[#26B6A2] hover:text-white transition-all cursor-pointer"
+            <Button className="rounded-full font-semibold hover:bg-[#26B6A2] hover:text-white transition-all cursor-pointer mx-[1vw]"
             size="icon"
             onClick={() => scrollToNextCarouselSection()}>
                 <ChevronRight size={16}/>

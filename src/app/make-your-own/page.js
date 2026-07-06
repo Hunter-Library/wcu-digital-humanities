@@ -83,7 +83,7 @@ export default function MakeYourOwnPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen min-w-screen bg-white">
       <style jsx global>{`
         @keyframes float {
           0%, 100% { transform: translateY(0px); }
