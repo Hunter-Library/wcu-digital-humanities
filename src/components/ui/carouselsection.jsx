@@ -3,11 +3,13 @@
 import { Sparkles, ExternalLink, CheckCircle2 } from "lucide-react"
 import { Button } from "./button"
 import { Card, CardHeader, CardTitle, CardContent } from "./card"
+import { forwardRef } from "react"
 
-export function CarouselSection({features, tipBlurb, title, infoSections, linkTitle, linkHref}) {
+const CarouselSection = forwardRef(function CarouselSection(props, ref) {
+    const {features, tipBlurb, title, infoSections, linkTitle, linkHref} = props;
     return(
-    <section className="min-w-full max-w-full py-24 bg-white">
-        <div className="max-w-7xl">
+    <section ref={ref} className="min-w-full py-24 bg-white">
+        <div>
             <div className="grid grid-cols-[50%_50%] items-stretch justify-items-stretch">
                 <div>
                     <div className="inline-flex items-center gap-2 mb-4 px-6 py-2 rounded-full text-sm font-bold bg-[#DBF0F4] text-[#2C1B39]">
@@ -64,4 +66,6 @@ export function CarouselSection({features, tipBlurb, title, infoSections, linkTi
         </div>
     </section>
     );
-}
+});
+
+export default CarouselSection;
