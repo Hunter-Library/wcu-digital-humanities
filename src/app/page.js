@@ -20,31 +20,35 @@ export default function Home() {
   const projects = [
     {
       id: 1,
-      title: "Appalachian Oral Histories",
-      description: "Preserving and digitizing the voices and stories of Appalachian communities through interactive multimedia archives.",
+      title: "Cherokee Dalip",
+      description: "Digital tools and resources supporting the preservation and teaching of the Cherokee language.",
       image: "https://images.unsplash.com/photo-1516979187457-637abb4f9353?w=400&h=300&fit=crop",
-      category: "Archive"
+      category: "Archive",
+      link: "https://cherokeelanguage.wcu.edu/"
     },
     {
       id: 2,
-      title: "Cherokee Language Revitalization",
-      description: "Digital tools and resources supporting the preservation and teaching of the Cherokee language.",
+      title: "Carlyle Letters",
+      description: "A digital archive based on the Duke-Edinburgh edition of The Collected Letters of Thomas and Jane Welsh Carlyle.",
       image: "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=400&h=300&fit=crop",
-      category: "Education"
+      category: "Education",
+      link: "https://carlyleletters.wcu.edu/"
     },
     {
       id: 3,
-      title: "Historic Maps Digitization",
+      title: "Misemer-McFee Letters StoryMap",
       description: "Interactive mapping project showcasing the historical development of Western North Carolina.",
       image: "https://images.unsplash.com/photo-1524661135-423995f22d0b?w=400&h=300&fit=crop",
-      category: "Mapping"
+      category: "Mapping",
+      link: "https://storymaps.arcgis.com/stories/30e7a2078e5249ca8cca1cd1cf2660f2"
     },
     {
       id: 4,
-      title: "Community Memory Project",
-      description: "Collaborative digital storytelling platform connecting generations through shared memories.",
+      title: "Tree Map",
+      description: "Interactive map of trees on the WCU campus, including species, location, and historical significance.",
       image: "https://images.unsplash.com/photo-1511988617509-a57c8a288659?w=400&h=300&fit=crop",
-      category: "Community"
+      category: "Community",
+      link: "https://otm.wcu.edu/wcu/map/"
     }
   ];
 
@@ -207,6 +211,7 @@ export default function Home() {
                         width: '90%',
                         zIndex: 10 + idx
                       }}
+                      onClick={() => window.open(project.link, '_blank')}
                     >
                       <div className="relative group cursor-pointer">
                         <div className="absolute inset-0 rounded-full blur-2xl opacity-60 group-hover:opacity-100 transition-opacity bg-[radial-gradient(circle,#26B6A2,transparent)] scale-110"></div>
@@ -234,7 +239,7 @@ export default function Home() {
                                 {project.description}
                               </CardDescription>
                               <Button variant="ghost" className="text-[#26B6A2] hover:text-[#26B6A2] p-0 h-auto font-bold">
-                                Learn More
+                                View Project
                                 <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
                               </Button>
                             </CardContent>
