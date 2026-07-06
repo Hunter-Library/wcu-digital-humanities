@@ -145,7 +145,7 @@ export default function Home() {
               A showcase of digital projects from across WCU, and a starting point for your own
             </p>
             <div className="flex flex-wrap gap-4 justify-center">
-              <Button size="lg" className="bg-white text-[#26B6A2] hover:bg-gray-100 text-lg px-8 py-6 rounded-full font-bold cursor-pointer" onClick={() => document.getElementById('our-work-section')?.scrollIntoView({ behavior: 'smooth' })}>
+              <Button size="lg" className="bg-white text-[#26B6A2] hover:bg-gray-100 text-lg px-8 py-6 rounded-full font-bold cursor-pointer" onClick={() => document.getElementById('featured-projects-section')?.scrollIntoView({ behavior: 'smooth' })}>
                 Explore Projects
                 <ChevronRight className="ml-2" />
               </Button>
@@ -165,7 +165,7 @@ export default function Home() {
         </section>
 
         {/* Featured Projects Section */}
-        <section className="py-32 px-4 relative overflow-hidden bg-gradient-to-b from-[#E5E6BD] to-[#f5f5dc]">
+        <section className="py-32 px-4 relative overflow-hidden bg-gradient-to-b from-[#E5E6BD] to-[#f5f5dc]" id="featured-projects-section">
           <div className="absolute inset-0 opacity-5">
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_2px_2px,#2C1B39_1px,transparent_0)] bg-[length:40px_40px]"></div>
           </div>
