@@ -131,18 +131,18 @@ export default function Home() {
           </div>
           
           <div className="relative z-10 text-center text-white px-4 max-w-5xl mx-auto">
-            <div className="inline-block mb-6 px-6 py-2 rounded-full text-sm font-semibold bg-white/10 backdrop-blur-md border border-white/20">
-              Innovating at WCU
-            </div>
+            {/* <div className="inline-block mb-6 px-6 py-2 rounded-full text-sm font-semibold bg-white/10 backdrop-blur-md border border-white/20">
+              Digital Humanites and Scholarhips
+            </div> */}
             <h2 className="text-6xl md:text-7xl font-black mb-6 leading-tight">
-              Shaping Digital
+              Digital Humanites and Scholarhips at  
               <br />
               <span className="bg-gradient-to-r from-[#DAF55B] to-[#E5E6BD] bg-clip-text text-transparent">
-                Futures
+                WCU
               </span>
             </h2>
             <p className="text-xl md:text-2xl max-w-3xl mx-auto mb-12 opacity-90 leading-relaxed">
-              Exploring the intersection of technology, culture, and scholarship in Western North Carolina
+              A showcase of digital projects from across WCU, and a starting point for your own
             </p>
             <div className="flex flex-wrap gap-4 justify-center">
               <Button size="lg" className="bg-white text-[#26B6A2] hover:bg-gray-100 text-lg px-8 py-6 rounded-full font-bold cursor-pointer" onClick={() => document.getElementById('our-work-section')?.scrollIntoView({ behavior: 'smooth' })}>
