@@ -10,31 +10,33 @@ export function Carousel() {
     const [currentSectionIdx, setCurrentSectionIdx] = useState(0);
 
     function scrollToNextCarouselSection() {
-        const nextIdx = currentSectionIdx + 1;
+        let nextIdx = currentSectionIdx + 1;
 
-        if(nextIdx < sectionsRef.current.length) {
-            sectionsRef.current[nextIdx].scrollIntoView({
-                behavior: "smooth",
-                block: "nearest",
-                inline: "nearest"
-            });
-            
-            setCurrentSectionIdx(nextIdx);
+        if(nextIdx >= sectionsRef.current.length) {
+            nextIdx = 0;
         }
+        
+        sectionsRef.current[nextIdx].scrollIntoView({
+        behavior: "smooth",
+        block: "nearest",
+        inline: "nearest"});
+
+        setCurrentSectionIdx(nextIdx);
     }
 
     function scrollToPrevCarouselSection() {
-        const prevIdx = currentSectionIdx - 1;
+        let prevIdx = currentSectionIdx - 1;
 
-        if(prevIdx >= 0) {
-            sectionsRef.current[prevIdx].scrollIntoView({
-                behavior: "smooth",
-                block: "nearest",
-                inline: "nearest"
-            });
-
-            setCurrentSectionIdx(prevIdx);
+        if(prevIdx < 0) {
+            prevIdx = sectionsRef.current.length - 1;
         }
+        
+        sectionsRef.current[prevIdx].scrollIntoView({
+        behavior: "smooth",
+        block: "nearest",
+        inline: "nearest"});
+
+        setCurrentSectionIdx(prevIdx);
     }
     
     const carouselItems = [
@@ -121,14 +123,14 @@ export function Carousel() {
     ];
 
     return(
-        <div className="flex items-center py-[1vh]">
+        <section id="information-carousel" className="flex items-center py-[1vh]">
             <Button className="rounded-full font-semibold hover:bg-[#26B6A2] hover:text-white transition-all cursor-pointer mx-[1vw]"
             size="icon"
             onClick={() => scrollToPrevCarouselSection()}>
                 <ChevronLeft size={16}/>
             </Button>
 
-            <div className="flex overflow-hidden snap-x">
+            <div className="flex overflow-hidden snap-x flex-row flex-nowrap">
                 {
                 carouselItems.map((item, idx) => (
                     <CarouselSection key={idx}
@@ -146,6 +148,6 @@ export function Carousel() {
             onClick={() => scrollToNextCarouselSection()}>
                 <ChevronRight size={16}/>
             </Button>
-        </div>
+        </section>
     )
 }

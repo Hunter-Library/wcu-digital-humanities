@@ -8,14 +8,13 @@ import { forwardRef } from "react"
 const CarouselSection = forwardRef(function CarouselSection(props, ref) {
     const {features, tipBlurb, title, infoSections, linkTitle, linkHref} = props;
     return(
-    <section ref={ref} className="flex-row flex-nowrap basis-full shrink-0 snap-start mx-[1vw]">
-        <div className="grid grid-cols-2 grid-rows-4">
-             <div className="col-1 row-1 w-fit h-fit px-6 py-6 rounded-full text-sm font-bold bg-[#DBF0F4] text-[#2C1B39]">
+    <section ref={ref}  className="grid grid-cols-2 place-content-start snap-start shrink-0 basis-full mx-[1vw]">
+             <div className="flex place-items-center col-1 row-1 w-fit h-fit px-6 py-3 rounded-full text-sm font-bold bg-[#DBF0F4] text-[#2C1B39]">
                 <Sparkles size={16}/>
                 {tipBlurb}
             </div>
 
-            <h2 className="col-1 row-2 h-fit text-4xl md:text-5xl font-black text-[#2C1B39]">
+            <h2 className="col-1 row-2 text-4xl md:text-5xl font-black text-[#2C1B39]">
             {title}
             </h2>
             
@@ -30,37 +29,36 @@ const CarouselSection = forwardRef(function CarouselSection(props, ref) {
             <Button 
             size="lg"
             variant="outline"
-            className="col-1 row-4 w-fit border-[#26B6A2] text-[#26B6A2] hover:bg-[#26B6A2] hover:text-white rounded-full text-base font-bold"
+            className="row-4 col-span-2 mt-3 justify-self-center border-[#26B6A2] text-[#26B6A2] hover:bg-[#26B6A2] hover:text-white rounded-full text-base font-bold"
             asChild
             >
-            <a href={linkHref} target="_blank" rel="noopener noreferrer">
-                {linkTitle}
-                <ExternalLink className="ml-2" />
-            </a>
+                <a href={linkHref} target="_blank" rel="noopener noreferrer">
+                    {linkTitle}
+                    <ExternalLink className="ml-2" />
+                </a>
             </Button>
 
-            <Card className="col-2 row-span-4 bg-gradient-to-br from-[#DBF0F4] to-[#E5E6BD] border-0 shadow-xl">
+            <Card className="col-2 row-span-3 h-max bg-gradient-to-br from-[#DBF0F4] to-[#E5E6BD] border-0 shadow-xl">
                 <CardHeader>
                     <CardTitle className="text-2xl font-black text-[#2C1B39]">
                     Platform Features
                     </CardTitle>
                 </CardHeader>
                 <CardContent>
-                    <ul className="space-y-3">
+                    <ul className="flex flex-col space-y-3 items-start content-between">
                     {features.map((feature, idx) => (
-                        <li key={idx} className="flex items-start gap-3">
-                        <div className="w-6 h-6 rounded-full bg-[#26B6A2] flex items-center justify-center flex-shrink-0">
-                            <CheckCircle2 size={16} color="white" />
-                        </div>
-                        <span className="text-sm text-[#2C1B39]/90 leading-relaxed">
-                            {feature}
-                        </span>
+                        <li key={idx} className="flex gap-3">
+                            <div className="w-6 h-6 rounded-full bg-[#26B6A2] flex items-center justify-center flex-shrink-0">
+                                <CheckCircle2 size={16} color="white" />
+                            </div>
+                            <span className="text-sm text-[#2C1B39]/90 leading-relaxed">
+                                {feature}
+                            </span>
                         </li>
                     ))}
                     </ul>
                 </CardContent>
             </Card>
-        </div>
     </section>
     );
 });
