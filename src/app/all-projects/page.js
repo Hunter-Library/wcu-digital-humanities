@@ -1,0 +1,56 @@
+'use client'
+
+import React, {useState} from 'react';
+import { TopNav } from '@/components/ui/topnav';
+import { Sparkles, ArrowRight, BookOpen, ExternalLink } from 'lucide-react';
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { ProjectSection } from '@/components/ui/project-section';
+import {storyMapProjects} from '@/project-data/storyMapProjects';
+import {omekaProjects} from '@/project-data/omekaProjects';
+
+
+
+
+
+export default function AllProjectsPage() {
+    const [activeTab, setActiveTab] = useState(0);
+    
+    return (
+        <div className="min-h-screen bg-white">
+            <style jsx global>{`
+            @keyframes float {
+                0%, 100% { transform: translateY(0px); }
+                50% { transform: translateY(-20px); }
+            }
+            `}</style>
+              
+            <TopNav activeTab={activeTab} onUseEffect={() => setLoading(true)}/>
+
+            <main className="pt-20">
+                <section className="relative py-20 px-4 overflow-hidden bg-gradient-to-br from-[#26B6A2] via-[#1a9080] to-[#0d5850] scroll-mt-20" id="make-your-own">
+                    <div className="absolute inset-0 opacity-10">
+                    <div className="absolute inset-0 bg-[radial-gradient(circle_at_2px_2px,white_1px,transparent_0)] bg-[length:40px_40px]"></div>
+                    </div>
+                    
+                    <div className="max-w-5xl mx-auto text-center relative z-10">
+                    <h1 className="text-4xl md:text-5xl font-black text-white mb-4 leading-tight">
+                        See Our Work
+                    </h1>
+                    <p className="text-lg md:text-xl text-white/90 mb-1 leading-relaxed max-w-3xl mx-auto">
+                        Explore projects made through our digital humanities platform, showcasing the creativity and scholarship of our community.
+                    </p>
+                    </div>
+                </section>
+                {/* Example Projects Section - More Dynamic */}
+                <section className="py-24 px-4 bg-gradient-to-b from-[#E5E6BD] to-white">
+                    <ProjectSection projectList={storyMapProjects} header="StoryMap Projects" />
+                </section>
+
+                <section className="py-24 px-4 bg-gradient-to-b from-[#E5E6BD] to-white">
+                    <ProjectSection projectList={omekaProjects} header="Featured Omeka Projects" />
+                </section>
+            </main>
+        </div>
+    );
+}

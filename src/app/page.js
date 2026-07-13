@@ -20,35 +20,31 @@ export default function Home() {
   const projects = [
     {
       id: 1,
-      title: "Cherokee Dalip",
-      description: "Digital tools and resources supporting the preservation and teaching of the Cherokee language.",
+      title: "Appalachian Oral Histories",
+      description: "Preserving and digitizing the voices and stories of Appalachian communities through interactive multimedia archives.",
       image: "https://images.unsplash.com/photo-1516979187457-637abb4f9353?w=400&h=300&fit=crop",
-      category: "Archive",
-      link: "https://cherokeelanguage.wcu.edu/"
+      category: "Archive"
     },
     {
       id: 2,
-      title: "Carlyle Letters",
-      description: "A digital archive based on the Duke-Edinburgh edition of The Collected Letters of Thomas and Jane Welsh Carlyle.",
+      title: "Cherokee Language Revitalization",
+      description: "Digital tools and resources supporting the preservation and teaching of the Cherokee language.",
       image: "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=400&h=300&fit=crop",
-      category: "Education",
-      link: "https://carlyleletters.wcu.edu/"
+      category: "Education"
     },
     {
       id: 3,
-      title: "Misemer-McFee Letters StoryMap",
+      title: "Historic Maps Digitization",
       description: "Interactive mapping project showcasing the historical development of Western North Carolina.",
       image: "https://images.unsplash.com/photo-1524661135-423995f22d0b?w=400&h=300&fit=crop",
-      category: "Mapping",
-      link: "https://storymaps.arcgis.com/stories/30e7a2078e5249ca8cca1cd1cf2660f2"
+      category: "Mapping"
     },
     {
       id: 4,
-      title: "Tree Map",
-      description: "Interactive map of trees on the WCU campus, including species, location, and historical significance.",
+      title: "Community Memory Project",
+      description: "Collaborative digital storytelling platform connecting generations through shared memories.",
       image: "https://images.unsplash.com/photo-1511988617509-a57c8a288659?w=400&h=300&fit=crop",
-      category: "Community",
-      link: "https://otm.wcu.edu/wcu/map/"
+      category: "Community"
     }
   ];
 
@@ -135,21 +131,21 @@ export default function Home() {
           </div>
           
           <div className="relative z-10 text-center text-white px-4 max-w-5xl mx-auto">
-            {/* <div className="inline-block mb-6 px-6 py-2 rounded-full text-sm font-semibold bg-white/10 backdrop-blur-md border border-white/20">
-              Digital Humanites and Scholarhips
-            </div> */}
+            <div className="inline-block mb-6 px-6 py-2 rounded-full text-sm font-semibold bg-white/10 backdrop-blur-md border border-white/20">
+              Innovating at WCU
+            </div>
             <h2 className="text-6xl md:text-7xl font-black mb-6 leading-tight">
-              Digital Humanites and Scholarhips at  
+              Shaping Digital
               <br />
               <span className="bg-gradient-to-r from-[#DAF55B] to-[#E5E6BD] bg-clip-text text-transparent">
-                WCU
+                Futures
               </span>
             </h2>
             <p className="text-xl md:text-2xl max-w-3xl mx-auto mb-12 opacity-90 leading-relaxed">
-              A showcase of digital projects from across WCU, and a starting point for your own
+              Exploring the intersection of technology, culture, and scholarship in Western North Carolina
             </p>
             <div className="flex flex-wrap gap-4 justify-center">
-              <Button size="lg" className="bg-white text-[#26B6A2] hover:bg-gray-100 text-lg px-8 py-6 rounded-full font-bold cursor-pointer" onClick={() => document.getElementById('featured-projects-section')?.scrollIntoView({ behavior: 'smooth' })}>
+              <Button size="lg" className="bg-white text-[#26B6A2] hover:bg-gray-100 text-lg px-8 py-6 rounded-full font-bold cursor-pointer" onClick={() => document.getElementById('our-work-section')?.scrollIntoView({ behavior: 'smooth' })}>
                 Explore Projects
                 <ChevronRight className="ml-2" />
               </Button>
@@ -169,7 +165,7 @@ export default function Home() {
         </section>
 
         {/* Featured Projects Section */}
-        <section className="py-32 px-4 relative overflow-hidden bg-gradient-to-b from-[#E5E6BD] to-[#f5f5dc]" id="featured-projects-section">
+        <section className="py-32 px-4 relative overflow-hidden bg-gradient-to-b from-[#E5E6BD] to-[#f5f5dc]">
           <div className="absolute inset-0 opacity-5">
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_2px_2px,#2C1B39_1px,transparent_0)] bg-[length:40px_40px]"></div>
           </div>
@@ -211,7 +207,6 @@ export default function Home() {
                         width: '90%',
                         zIndex: 10 + idx
                       }}
-                      onClick={() => window.open(project.link, '_blank')}
                     >
                       <div className="relative group cursor-pointer">
                         <div className="absolute inset-0 rounded-full blur-2xl opacity-60 group-hover:opacity-100 transition-opacity bg-[radial-gradient(circle,#26B6A2,transparent)] scale-110"></div>
@@ -239,7 +234,7 @@ export default function Home() {
                                 {project.description}
                               </CardDescription>
                               <Button variant="ghost" className="text-[#26B6A2] hover:text-[#26B6A2] p-0 h-auto font-bold">
-                                View Project
+                                Learn More
                                 <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
                               </Button>
                             </CardContent>
@@ -293,7 +288,7 @@ export default function Home() {
             </div>
 
             <div className="text-center mt-32">
-              <Button size="lg" className="bg-gradient-to-r from-[#26B6A2] to-[#1a9080] text-white hover:shadow-2xl rounded-full text-lg px-10 py-6 font-bold cursor-pointer" onClick={() => document.getElementById('our-work-section')?.scrollIntoView({ behavior: 'smooth' })}>
+              <Button size="lg" className="bg-gradient-to-r from-[#26B6A2] to-[#1a9080] text-white hover:shadow-2xl rounded-full text-lg px-10 py-6 font-bold">
                 View All Projects
                 <ChevronRight className="ml-2" />
               </Button>
@@ -373,7 +368,7 @@ export default function Home() {
             </div>
 
             <div className="text-center mt-20">
-              <Link href="https://digitalhumanities.wcu.edu/omeka/" target='_blank' size="lg" className="bg-gradient-to-r from-[#26B6A2] to-[#1a9080] text-white hover:shadow-2xl rounded-full text-lg px-10 py-6 font-bold cursor-pointer">
+              <Link href="https://digitalhumanities.wcu.edu/omeka/" target='_blank' size="lg" className="bg-[#26B6A2] text-white hover:bg-[#1a9080] rounded-full text-lg px-10 py-6 font-bold">
                 Browse Omeka Projects
               </Link>
             </div>
