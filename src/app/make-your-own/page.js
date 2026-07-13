@@ -31,8 +31,8 @@ export default function MakeYourOwnPage() {
       title: "Start Creating",
       description: "Once your account is approved, access the Omeka platform and begin building your digital collection or exhibit.",
       icon: Lightbulb,
-      action: "Visit Omeka",
-      link: "https://digitalhumanities.wcu.edu/omeka/"
+      action: "View our tools",
+      link: "#tools-we-use-section"
     }
   ];
 
@@ -297,7 +297,7 @@ export default function MakeYourOwnPage() {
       </section>
 
       {/* What is Omeka Section - Side by Side */}
-      <section className="py-24 px-4 bg-white">
+      <section className="py-24 px-4 bg-white" id="tools-we-use-section">
         <div className="max-w-7xl mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
@@ -371,7 +371,7 @@ export default function MakeYourOwnPage() {
             Your Story Deserves to Be Told
           </h2>
           <p className="text-lg text-white/90 mb-10 leading-relaxed max-w-2xl mx-auto">
-            Join the community of scholars, students, and cultural organizations using Omeka to preserve and share digital collections.
+            Join the community of scholars, students, and cultural organizations working with us to preserve and share digital collections.
           </p>
           <div className="flex flex-wrap gap-4 justify-center">
             <Button 
