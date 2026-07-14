@@ -10,6 +10,8 @@ import {knightLabTimelineProjects} from '@/project-data/knightlabTimelineProject
 import {omekaProjects} from '@/project-data/omekaProjects';
 import {wordPressArticles} from '@/project-data/wordpressArticles';
 import {mappingProjects} from '@/project-data/mappingProjects';
+import Link from "next/link";
+
 
 
 
@@ -46,18 +48,24 @@ export default function AllProjectsPage() {
                 </section>
 
                 <section className="py-24 px-4 bg-gradient-to-b from-[#E5E6BD] to-white">
-                    <ProjectSection projectList={knightLabTimelineProjects} header="TimelineJS Projects" />
+                    <ProjectSection projectList={omekaProjects} header="Featured Omeka Projects" subheader="View a curated collection of our most impactful Omeka projects. Click the button at the bottom to see all our projects made through Omeka." />
+                    <div className="text-center mt-20">
+                        <Link href="https://digitalhumanities.wcu.edu/omeka/" target='_blank' size="lg" className="bg-[#26B6A2] text-white hover:bg-[#1a9080] rounded-full text-lg px-10 py-6 font-bold">
+                            See All Omeka Projects
+                        </Link>
+                    </div>
                 </section>
 
                 <section className="py-24 px-4 bg-gradient-to-b from-[#E5E6BD] to-white">
-                    <ProjectSection projectList={omekaProjects} header="Featured Omeka Projects" />
+                    <ProjectSection projectList={knightLabTimelineProjects} header="TimelineJS Projects" subheader="View our projects created through TimelineJS, offering an interactive way to explore historical archives and educational content." />
                 </section>
 
                 <section className="py-24 px-4 bg-gradient-to-b from-[#E5E6BD] to-white">
-                    <ProjectSection projectList={wordPressArticles} header="WordPress Articles" />
+                    <ProjectSection projectList={mappingProjects} header="Historical Mapping Projects" subheader="Explore our historical mapping projects that visualize the past in innovative ways, made through StoryMaps and History Pin." />
                 </section>
+
                 <section className="py-24 px-4 bg-gradient-to-b from-[#E5E6BD] to-white">
-                    <ProjectSection projectList={mappingProjects} header="Historical Mapping Projects" />
+                    <ProjectSection projectList={wordPressArticles} header="WordPress Articles" subheader="Read our latest articles and blog posts about digital humanities and related topics." />
                 </section>
             </main>
         </div>
