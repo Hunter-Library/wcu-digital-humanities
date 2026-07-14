@@ -44,7 +44,7 @@ export function TopNav({activeTab, onUseEffect}) {
                 {[
                     { label: 'Home', id: 'home', href: '/?section=home' },
                     { label: 'About', id: 'about-section', href: '/?section=about-section' },
-                    { label: 'All Projects', id: 'our-work-section', href: '/?section=our-work-section' },
+                    { label: 'All Projects', id: 'our-work-section', href: '/all-projects' },
                     { label: 'Make Your Own', id:'make-your-own', href: '/make-your-own?section=make-your-own' },
                 ].map((item) => {
                     const topLevelHref = item.href.split("?")[0];

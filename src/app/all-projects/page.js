@@ -6,8 +6,10 @@ import { Sparkles, ArrowRight, BookOpen, ExternalLink } from 'lucide-react';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { ProjectSection } from '@/components/ui/project-section';
-import {storyMapProjects} from '@/project-data/storyMapProjects';
+import {knightLabTimelineProjects} from '@/project-data/knightlabTimelineProjects';
 import {omekaProjects} from '@/project-data/omekaProjects';
+import {wordPressArticles} from '@/project-data/wordpressArticles';
+import {mappingProjects} from '@/project-data/mappingProjects';
 
 
 
@@ -42,13 +44,25 @@ export default function AllProjectsPage() {
                     </p>
                     </div>
                 </section>
+
+                <section className="py-24 px-4 bg-gradient-to-b from-[#E5E6BD] to-white">
+                    <ProjectSection projectList={knightLabTimelineProjects} header="TimelineJS Projects" />
+                </section>
+
                 {/* Example Projects Section - More Dynamic */}
                 <section className="py-24 px-4 bg-gradient-to-b from-[#E5E6BD] to-white">
-                    <ProjectSection projectList={storyMapProjects} header="StoryMap Projects" />
+                    <ProjectSection projectList={knightLabTimelineProjects} header="TimelineJS Projects" />
                 </section>
 
                 <section className="py-24 px-4 bg-gradient-to-b from-[#E5E6BD] to-white">
                     <ProjectSection projectList={omekaProjects} header="Featured Omeka Projects" />
+                </section>
+
+                <section className="py-24 px-4 bg-gradient-to-b from-[#E5E6BD] to-white">
+                    <ProjectSection projectList={wordPressArticles} header="WordPress Articles" />
+                </section>
+                <section className="py-24 px-4 bg-gradient-to-b from-[#E5E6BD] to-white">
+                    <ProjectSection projectList={mappingProjects} header="Historical Mapping Projects" />
                 </section>
             </main>
         </div>

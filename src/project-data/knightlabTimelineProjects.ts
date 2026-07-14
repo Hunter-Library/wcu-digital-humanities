@@ -1,4 +1,4 @@
-export const storyMapProjects = [
+export const knightLabTimelineProjects = [
         {
             title: "Body Electricity: A Timeline",
             description: "A descrption of the project goes here. This is a placeholder for the actual description of the project.",
