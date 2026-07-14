@@ -2,7 +2,7 @@
 
 import React, {useState} from 'react';
 import { TopNav } from '@/components/ui/topnav';
-import { Sparkles, ArrowRight, BookOpen, ExternalLink, ChevronRight } from 'lucide-react';
+import { Sparkles, ArrowRight, BookOpen, ExternalLink, ChevronRight, ChevronDown } from 'lucide-react';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { ProjectSection } from '@/components/ui/project-section';
@@ -59,6 +59,12 @@ export default function AllProjectsPage() {
                         <Button size="lg" variant="outline" className="border-2 border-white/30 bg-white/10 backdrop-blur-md text-white hover:bg-white/20 text-lg px-6 py-4 rounded-full font-bold cursor-pointer" onClick={() => document.getElementById('wordpress-articles')?.scrollIntoView({ behavior: 'smooth' })}>
                             WordPress Articles
                         </Button>
+                    </div>
+                    <div className="flex justify-center relative top-6">
+                        <div className="inline-block py-2 text-sm font-semibold justify-center text-white">
+                            Scroll down to see our projects 
+                        </div>
+                        <ChevronDown className="text-white ml-2 relative top-1.5"/>
                     </div>
                 </section>
 
