@@ -2,7 +2,7 @@
 
 import React, {useState} from 'react';
 import { TopNav } from '@/components/ui/topnav';
-import { Sparkles, ArrowRight, BookOpen, ExternalLink } from 'lucide-react';
+import { Sparkles, ArrowRight, BookOpen, ExternalLink, ChevronRight } from 'lucide-react';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { ProjectSection } from '@/components/ui/project-section';
@@ -44,10 +44,25 @@ export default function AllProjectsPage() {
                     <p className="text-lg md:text-xl text-white/90 mb-1 leading-relaxed max-w-3xl mx-auto">
                         Explore projects made through our digital humanities platform, showcasing the creativity and scholarship of our community.
                     </p>
+                    <h3 className="text-2xl md:text-2xl font-black text-white mb-6 leading-tight mt-8">Jump to section:</h3>
+                    </div>
+                    <div className="flex flex-wrap gap-4 justify-center">
+                        <Button size="lg" variant="outline" className="border-2 border-white/30 bg-white/10 backdrop-blur-md text-white hover:bg-white/20 text-lg px-6 py-4 rounded-full font-bold cursor-pointer" onClick={() => document.getElementById('omeka-projects')?.scrollIntoView({ behavior: 'smooth' })}>
+                            Featured Omeka Projects
+                        </Button>
+                        <Button size="lg" variant="outline" className="border-2 border-white/30 bg-white/10 backdrop-blur-md text-white hover:bg-white/20 text-lg px-6 py-4 rounded-full font-bold cursor-pointer" onClick={() => document.getElementById('timelinejs-projects')?.scrollIntoView({ behavior: 'smooth' })}>
+                            TimelineJS Projects
+                        </Button>
+                        <Button size="lg" variant="outline" className="border-2 border-white/30 bg-white/10 backdrop-blur-md text-white hover:bg-white/20 text-lg px-6 py-4 rounded-full font-bold cursor-pointer" onClick={() => document.getElementById('mapping-projects')?.scrollIntoView({ behavior: 'smooth' })}>
+                            Historical Mapping Projects
+                        </Button>
+                        <Button size="lg" variant="outline" className="border-2 border-white/30 bg-white/10 backdrop-blur-md text-white hover:bg-white/20 text-lg px-6 py-4 rounded-full font-bold cursor-pointer" onClick={() => document.getElementById('wordpress-articles')?.scrollIntoView({ behavior: 'smooth' })}>
+                            WordPress Articles
+                        </Button>
                     </div>
                 </section>
 
-                <section className="py-24 px-4 bg-gradient-to-b from-[#E5E6BD] to-white">
+                <section className="py-24 px-4 bg-gradient-to-b from-[#E5E6BD] to-white" id="omeka-projects">
                     <ProjectSection projectList={omekaProjects} header="Featured Omeka Projects" subheader="View a curated collection of our most impactful Omeka projects. Click the button at the bottom to see all our projects made through Omeka." />
                     <div className="text-center mt-20">
                         <Link href="https://digitalhumanities.wcu.edu/omeka/" target='_blank' size="lg" className="bg-[#26B6A2] text-white hover:bg-[#1a9080] rounded-full text-lg px-10 py-6 font-bold">
@@ -56,15 +71,15 @@ export default function AllProjectsPage() {
                     </div>
                 </section>
 
-                <section className="py-24 px-4 bg-gradient-to-b from-[#E5E6BD] to-white">
+                <section className="py-24 px-4 bg-gradient-to-b from-[#E5E6BD] to-white" id="timelinejs-projects">
                     <ProjectSection projectList={knightLabTimelineProjects} header="TimelineJS Projects" subheader="View our projects created through TimelineJS, offering an interactive way to explore historical archives and educational content." />
                 </section>
 
-                <section className="py-24 px-4 bg-gradient-to-b from-[#E5E6BD] to-white">
+                <section className="py-24 px-4 bg-gradient-to-b from-[#E5E6BD] to-white" id="mapping-projects">
                     <ProjectSection projectList={mappingProjects} header="Historical Mapping Projects" subheader="Explore our historical mapping projects that visualize the past in innovative ways, made through StoryMaps and History Pin." />
                 </section>
 
-                <section className="py-24 px-4 bg-gradient-to-b from-[#E5E6BD] to-white">
+                <section className="py-24 px-4 bg-gradient-to-b from-[#E5E6BD] to-white" id="wordpress-articles">
                     <ProjectSection projectList={wordPressArticles} header="WordPress Articles" subheader="Read our latest articles and blog posts about digital humanities and related topics." />
                 </section>
             </main>
