@@ -49,11 +49,6 @@ export default function AllProjectsPage() {
                     <ProjectSection projectList={knightLabTimelineProjects} header="TimelineJS Projects" />
                 </section>
 
-                {/* Example Projects Section - More Dynamic */}
-                <section className="py-24 px-4 bg-gradient-to-b from-[#E5E6BD] to-white">
-                    <ProjectSection projectList={knightLabTimelineProjects} header="TimelineJS Projects" />
-                </section>
-
                 <section className="py-24 px-4 bg-gradient-to-b from-[#E5E6BD] to-white">
                     <ProjectSection projectList={omekaProjects} header="Featured Omeka Projects" />
                 </section>
