@@ -64,7 +64,7 @@ export default function AllProjectsPage() {
                         <div className="inline-block py-2 text-sm font-semibold justify-center text-white">
                             Scroll down to see our projects 
                         </div>
-                        <ChevronDown className="text-white ml-2 relative top-1.5"/>
+                        <ChevronDown className="text-white ml-2 relative top-2.25 max-w-5 max-h-5"/>
                     </div>
                 </section>
 
