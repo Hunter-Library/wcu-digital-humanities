@@ -1,6 +1,6 @@
 import * as React from "react"
 import { Sparkles, ArrowRight, BookOpen, ExternalLink } from 'lucide-react';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { ProjectCard, ProjectCardHeader, ProjectCardTitle, ProjectCardContent, ProjectCardDescription } from "@/components/ui/project-card";
 
 
 export function ProjectSection({ projectList, header, subheader }) {
@@ -24,7 +24,7 @@ export function ProjectSection({ projectList, header, subheader }) {
                 rel="noopener noreferrer"
                 className="block group"
               >
-                <Card className="overflow-hidden border-0 shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 bg-white h-full">
+                <ProjectCard className="overflow-hidden border-0 shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 bg-white h-full">
                   <div className="relative overflow-hidden h-52">
                     <img 
                       src={project.image} 
@@ -44,17 +44,17 @@ export function ProjectSection({ projectList, header, subheader }) {
                       {project.category}
                     </div>
                   </div>
-                  <CardHeader className="">
-                    <CardTitle className="text-xl font-bold text-[#2C1B39] group-hover:text-[#26B6A2] transition-colors line-clamp-2">
+                  <ProjectCardHeader className="">
+                    <ProjectCardTitle className="text-xl font-bold text-[#2C1B39] group-hover:text-[#26B6A2] transition-colors line-clamp-2">
                       {project.title}
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <CardDescription className="text-sm leading-relaxed text-[#2C1B39]/80 line-clamp-3">
+                    </ProjectCardTitle>
+                  </ProjectCardHeader>
+                  <ProjectCardContent>
+                    <ProjectCardDescription className="text-sm leading-relaxed text-[#2C1B39]/80 line-clamp-3">
                       {project.description}
-                    </CardDescription>
-                  </CardContent>
-                </Card>
+                    </ProjectCardDescription>
+                  </ProjectCardContent>
+                </ProjectCard>
               </a>
             ))}
           </div>
