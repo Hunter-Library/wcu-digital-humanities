@@ -1,8 +1,8 @@
 'use client'
 
-import React, {useState} from 'react';
+import React, {useState, useEffect} from 'react';
 import { TopNav } from '@/components/ui/topnav';
-import { Sparkles, ArrowRight, BookOpen, ExternalLink, ChevronRight, ChevronDown } from 'lucide-react';
+import { Sparkles, ArrowRight, BookOpen, ExternalLink, ChevronRight, ChevronDown, ChevronUp } from 'lucide-react';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { ProjectSection } from '@/components/ui/project-section';
@@ -19,6 +19,23 @@ import Link from "next/link";
 
 export default function AllProjectsPage() {
     const [activeTab, setActiveTab] = useState(0);
+
+    // Get the button
+    let mybutton = typeof document !== "undefined" ? document.getElementById("scroll-to-top") : null;
+
+    useEffect(() => {
+        // When the user scrolls down 20px from the top of the document, show the button
+        window.onscroll = function() {scrollFunction()};
+    });
+
+    function scrollFunction() {
+        if (document.body.scrollTop > 400 || document.documentElement.scrollTop > 400) {
+            mybutton.style.display = "block";
+        } 
+        else {
+            mybutton.style.display = "none";
+        }   
+    }
     
     return (
         <div className="min-h-screen bg-white">
@@ -32,6 +49,9 @@ export default function AllProjectsPage() {
             <TopNav activeTab={activeTab} onUseEffect={() => setLoading(true)}/>
 
             <main className="pt-20">
+                <button id="scroll-to-top" title="Back to top" className="fixed hidden bottom-4 right-4 bg-[#26B6A2] text-white p-2 rounded-full shadow-lg hover:bg-[#1a9080] border-4 border-white/30 backdrop-blur-md transition-all duration-300 cursor-pointer z-50" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
+                    <ChevronUp />
+                </button>
                 <section className="relative py-20 px-4 overflow-hidden bg-gradient-to-br from-[#26B6A2] via-[#1a9080] to-[#0d5850] scroll-mt-20" id="make-your-own">
                     <div className="absolute inset-0 opacity-10">
                     <div className="absolute inset-0 bg-[radial-gradient(circle_at_2px_2px,white_1px,transparent_0)] bg-[length:40px_40px]"></div>
