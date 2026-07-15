@@ -20,15 +20,15 @@ import Link from "next/link";
 export default function AllProjectsPage() {
     const [activeTab, setActiveTab] = useState(0);
 
-    // Get the button
-    let mybutton = typeof document !== "undefined" ? document.getElementById("scroll-to-top") : null;
+    
 
     useEffect(() => {
+        // Get the button
+        let mybutton = document.getElementById("scroll-to-top");
         // When the user scrolls down 20px from the top of the document, show the button
         window.onscroll = function() {scrollFunction()};
-    });
 
-    function scrollFunction() {
+        function scrollFunction() {
         if (document.body.scrollTop > 400 || document.documentElement.scrollTop > 400) {
             mybutton.style.display = "block";
         } 
@@ -36,6 +36,9 @@ export default function AllProjectsPage() {
             mybutton.style.display = "none";
         }   
     }
+    });
+
+    
     
     return (
         <div className="min-h-screen bg-white">

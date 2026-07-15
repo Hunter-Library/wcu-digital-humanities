@@ -131,21 +131,20 @@ export default function Home() {
           </div>
           
           <div className="relative z-10 text-center text-white px-4 max-w-5xl mx-auto">
-            <div className="inline-block mb-6 px-6 py-2 rounded-full text-sm font-semibold bg-white/10 backdrop-blur-md border border-white/20">
-              Innovating at WCU
-            </div>
             <h2 className="text-6xl md:text-7xl font-black mb-6 leading-tight">
-              Shaping Digital
+              Digital Humanities and Scholarships at
               <br />
               <span className="bg-gradient-to-r from-[#DAF55B] to-[#E5E6BD] bg-clip-text text-transparent">
-                Futures
+                WCU
               </span>
             </h2>
             <p className="text-xl md:text-2xl max-w-3xl mx-auto mb-12 opacity-90 leading-relaxed">
-              Exploring the intersection of technology, culture, and scholarship in Western North Carolina
+              A showcase of digital projects from across WCU, and a starting point for your own.
             </p>
             <div className="flex flex-wrap gap-4 justify-center">
-              <Button size="lg" className="bg-white text-[#26B6A2] hover:bg-gray-100 text-lg px-8 py-6 rounded-full font-bold cursor-pointer" onClick={() => document.getElementById('our-work-section')?.scrollIntoView({ behavior: 'smooth' })}>
+              <Button size="lg" className="bg-white text-[#26B6A2] hover:bg-gray-100 text-lg px-8 py-6 rounded-full font-bold cursor-pointer" onClick={() => {
+                router.push('/all-projects');
+              }}>
                 Explore Projects
                 <ChevronRight className="ml-2" />
               </Button>
@@ -222,7 +221,7 @@ export default function Home() {
                           
                           <Card className="bg-white/95 backdrop-blur-md border-0 shadow-xl">
                             <CardHeader>
-                              <span className="inline-block px-4 py-1 rounded-full text-xs font-bold mb-3 bg-[#DBF0F4] text-[#2C1B39]">
+                              <span className="inline-block px-4 py-1 mt-2 rounded-full text-xs font-bold mb-3 bg-[#DBF0F4] text-[#2C1B39]">
                                 {project.category}
                               </span>
                               <CardTitle className="text-2xl text-[#2C1B39]">
@@ -234,7 +233,7 @@ export default function Home() {
                                 {project.description}
                               </CardDescription>
                               <Button variant="ghost" className="text-[#26B6A2] hover:text-[#26B6A2] p-0 h-auto font-bold">
-                                Learn More
+                                View Project
                                 <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
                               </Button>
                             </CardContent>
@@ -288,7 +287,9 @@ export default function Home() {
             </div>
 
             <div className="text-center mt-32">
-              <Button size="lg" className="bg-gradient-to-r from-[#26B6A2] to-[#1a9080] text-white hover:shadow-2xl rounded-full text-lg px-10 py-6 font-bold">
+              <Button size="lg" className="bg-gradient-to-r from-[#26B6A2] to-[#1a9080] text-white hover:shadow-2xl rounded-full text-lg px-10 py-6 font-bold cursor-pointer" onClick={() => {
+                router.push('/all-projects');
+              }}>
                 View All Projects
                 <ChevronRight className="ml-2" />
               </Button>
