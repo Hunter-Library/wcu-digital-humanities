@@ -1,11 +1,12 @@
 'use client'
 
 import React from 'react';
-import { Mail, ExternalLink, ArrowRight, BookOpen, Users, Lightbulb, CheckCircle2, Sparkles, Menu, X } from 'lucide-react';
+import { Mail, ExternalLink, ArrowRight, BookOpen, Users, Lightbulb, Sparkles } from 'lucide-react';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { TopNav } from '@/components/ui/topnav';
 import { useScrollToSection } from '@/hooks/useScrollToSection';
+import { Carousel } from '@/components/ui/carousel';
 
 export default function MakeYourOwnPage() {
   useScrollToSection();
@@ -81,17 +82,8 @@ export default function MakeYourOwnPage() {
     }
   ];
 
-  const features = [
-    "Easy-to-use content management system",
-    "Beautiful, customizable themes",
-    "Dublin Core metadata standards",
-    "Support for images, audio, video, and documents",
-    "Public or private collections",
-    "Free hosting and technical support"
-  ];
-
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen min-w-screen bg-white">
       <style jsx global>{`
         @keyframes float {
           0%, 100% { transform: translateY(0px); }
@@ -297,62 +289,7 @@ export default function MakeYourOwnPage() {
       </section>
 
       {/* What is Omeka Section - Side by Side */}
-      <section className="py-24 px-4 bg-white">
-        <div className="max-w-7xl mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <div>
-              <div className="inline-flex items-center gap-2 mb-4 px-6 py-2 rounded-full text-sm font-bold bg-[#DBF0F4] text-[#2C1B39]">
-                <Sparkles size={16} />
-                About the Platform
-              </div>
-              <h2 className="text-4xl md:text-5xl font-black text-[#2C1B39] mb-6">
-                What is Omeka?
-              </h2>
-              <p className="text-base text-[#2C1B39]/80 leading-relaxed mb-4">
-                Omeka is a free, open-source content management system designed specifically for digital humanities projects. It's perfect for creating digital collections, online exhibitions, and scholarly archives.
-              </p>
-              <p className="text-base text-[#2C1B39]/80 leading-relaxed mb-6">
-                Whether you're a faculty member, student, or community partner, Omeka provides the tools you need to share your research and cultural heritage with the world.
-              </p>
-              <Button 
-                size="lg"
-                variant="outline"
-                className="border-2 border-[#26B6A2] text-[#26B6A2] hover:bg-[#26B6A2] hover:text-white rounded-full text-base px-8 py-5 font-bold"
-                asChild
-              >
-                <a href="https://omeka.org" target="_blank" rel="noopener noreferrer">
-                  Learn About Omeka
-                  <ExternalLink className="ml-2" />
-                </a>
-              </Button>
-            </div>
-
-            <div>
-              <Card className="bg-gradient-to-br from-[#DBF0F4] to-[#E5E6BD] border-0 shadow-xl">
-                <CardHeader>
-                  <CardTitle className="text-2xl font-black text-[#2C1B39]">
-                    Platform Features
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <ul className="space-y-3">
-                    {features.map((feature, idx) => (
-                      <li key={idx} className="flex items-start gap-3">
-                        <div className="w-6 h-6 rounded-full bg-[#26B6A2] flex items-center justify-center flex-shrink-0 mt-0.5">
-                          <CheckCircle2 size={16} color="white" />
-                        </div>
-                        <span className="text-sm text-[#2C1B39]/90 leading-relaxed">
-                          {feature}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                </CardContent>
-              </Card>
-            </div>
-          </div>
-        </div>
-      </section>
+      <Carousel/>
 
       {/* CTA Section - More Engaging */}
       <section className="py-20 px-4 relative overflow-hidden">
