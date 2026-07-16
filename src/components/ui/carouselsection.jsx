@@ -8,13 +8,13 @@ import { forwardRef } from "react"
 const CarouselSection = forwardRef(function CarouselSection(props, ref) {
     const {features, tipBlurb, title, infoSections, linkTitle, linkHref} = props;
     return(
-    <section ref={ref}  className="grid grid-cols-2 place-content-start snap-start shrink-0 basis-full mx-[1vw]">
-             <div className="flex place-items-center col-1 row-1 w-fit h-fit px-6 py-3 rounded-full text-sm font-bold bg-[#DBF0F4] text-[#2C1B39]">
+    <section ref={ref} className="md:grid grid-cols-2 place-content-start snap-start shrink-0 basis-full mx-[1vw]">
+             <div className="flex place-items-center col-1 row-1 w-fit h-fit px-6 py-3 mb-3 rounded-full text-sm font-bold bg-[#DBF0F4] text-[#2C1B39]">
                 <Sparkles size={16}/>
                 {tipBlurb}
             </div>
 
-            <h2 className="col-1 row-2 text-4xl md:text-5xl font-black text-[#2C1B39]">
+            <h2 className="col-1 row-2 mb-3 text-4xl md:text-5xl font-black text-[#2C1B39]">
             {title}
             </h2>
             
@@ -29,7 +29,7 @@ const CarouselSection = forwardRef(function CarouselSection(props, ref) {
             <Button 
             size="lg"
             variant="outline"
-            className="row-4 col-span-2 mt-3 justify-self-center border-[#26B6A2] text-[#26B6A2] hover:bg-[#26B6A2] hover:text-white rounded-full text-base font-bold"
+            className="row-4 col-span-2 mb-3 justify-self-center border-[#26B6A2] text-[#26B6A2] hover:bg-[#26B6A2] hover:text-white rounded-full text-base font-bold"
             asChild
             >
                 <a href={linkHref} target="_blank" rel="noopener noreferrer">
@@ -38,7 +38,7 @@ const CarouselSection = forwardRef(function CarouselSection(props, ref) {
                 </a>
             </Button>
 
-            <Card className="col-2 row-span-3 h-max bg-gradient-to-br from-[#DBF0F4] to-[#E5E6BD] border-0 shadow-xl">
+            <Card className="col-2 row-span-3 mb-3 h-max bg-gradient-to-br from-[#DBF0F4] to-[#E5E6BD] border-0 shadow-xl">
                 <CardHeader>
                     <CardTitle className="text-2xl font-black text-[#2C1B39]">
                     Platform Features

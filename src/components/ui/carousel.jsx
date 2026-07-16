@@ -125,9 +125,9 @@ export function Carousel() {
     return(
         <section id="information-carousel" className="flex items-center py-[1vh]">
             <Button className="rounded-full font-semibold hover:bg-[#26B6A2] hover:text-white transition-all cursor-pointer mx-[1vw]"
-            size="icon"
+            size="icon-lg"
             onClick={() => scrollToPrevCarouselSection()}>
-                <ChevronLeft size={16}/>
+                <ChevronLeft className="!h-8 !w-8 -translate-x-0.5" color="#4A4A4A"/>
             </Button>
 
             <div className="flex overflow-hidden snap-x flex-row flex-nowrap">
@@ -144,9 +144,9 @@ export function Carousel() {
             </div>
 
             <Button className="rounded-full font-semibold hover:bg-[#26B6A2] hover:text-white transition-all cursor-pointer mx-[1vw]"
-            size="icon"
+            size="icon-lg"
             onClick={() => scrollToNextCarouselSection()}>
-                <ChevronRight size={16}/>
+                <ChevronRight className="!h-8 !w-8 translate-x-0.5" color="#4A4A4A"/>
             </Button>
         </section>
     )
