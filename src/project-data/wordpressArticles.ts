@@ -4,7 +4,7 @@ export const wordPressArticles = [
         description: "This article compares the impacts of Hurricane Helene and Hurricane Katrina, analyzing their effects on communities and the environment.",
         category: "Environmental Studies",
         link: "http://localhost:3000/WordpressPosts/weider-helene.html",
-        image: "https://digitalhumanities.wcu.edu/omeka/files/square_thumbnails/1e3cc59b06c901efb1a955ce1da4424c.jpg",
+        image: "/Images/ProjectCards/hurricane-helene.png",
         iframe: true
     },
 
@@ -13,7 +13,7 @@ export const wordPressArticles = [
         description: "This article introduces the DegreePlus-Digital program at Hunter Library, highlighting its resources and opportunities for students.",
         category: "Educational Resources",
         link: "http://localhost:3000/WordpressPosts/degree-plus.html",
-        image: "https://digitalhumanities.wcu.edu/omeka/files/square_thumbnails/1e3cc59b06c901efb1a955ce1da4424c.jpg",
+        image: "/Images/ProjectCards/degree-plus.png",
         iframe: true
     }
 ];
