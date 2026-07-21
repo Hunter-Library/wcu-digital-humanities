@@ -20,31 +20,35 @@ export default function Home() {
   const projects = [
     {
       id: 1,
-      title: "Appalachian Oral Histories",
-      description: "Preserving and digitizing the voices and stories of Appalachian communities through interactive multimedia archives.",
+      title: "Cherokee Dalip",
+      description: "Digital tools and resources supporting the preservation and teaching of the Cherokee language.",
       image: "https://images.unsplash.com/photo-1516979187457-637abb4f9353?w=400&h=300&fit=crop",
-      category: "Archive"
+      category: "Archive",
+      link: "https://cherokeelanguage.wcu.edu/"
     },
     {
       id: 2,
-      title: "Cherokee Language Revitalization",
-      description: "Digital tools and resources supporting the preservation and teaching of the Cherokee language.",
+      title: "Carlyle Letters",
+      description: "A digital archive based on the Duke-Edinburgh edition of The Collected Letters of Thomas and Jane Welsh Carlyle.",
       image: "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=400&h=300&fit=crop",
-      category: "Education"
+      category: "Education",
+      link: "https://carlyleletters.wcu.edu/"
     },
     {
       id: 3,
-      title: "Historic Maps Digitization",
+      title: "Misemer-McFee Letters StoryMap",
       description: "Interactive mapping project showcasing the historical development of Western North Carolina.",
       image: "https://images.unsplash.com/photo-1524661135-423995f22d0b?w=400&h=300&fit=crop",
-      category: "Mapping"
+      category: "Mapping",
+      link: "https://storymaps.arcgis.com/stories/30e7a2078e5249ca8cca1cd1cf2660f2"
     },
     {
       id: 4,
-      title: "Community Memory Project",
-      description: "Collaborative digital storytelling platform connecting generations through shared memories.",
+      title: "Tree Map",
+      description: "Interactive map of trees on the WCU campus, including species, location, and historical significance.",
       image: "https://images.unsplash.com/photo-1511988617509-a57c8a288659?w=400&h=300&fit=crop",
-      category: "Community"
+      category: "Community",
+      link: "https://otm.wcu.edu/wcu/map/"
     }
   ];
 
@@ -142,9 +146,7 @@ export default function Home() {
               A showcase of digital projects from across WCU, and a starting point for your own.
             </p>
             <div className="flex flex-wrap gap-4 justify-center">
-              <Button size="lg" className="bg-white text-[#26B6A2] hover:bg-gray-100 text-lg px-8 py-6 rounded-full font-bold cursor-pointer" onClick={() => {
-                router.push('/all-projects');
-              }}>
+              <Button size="lg" className="bg-white text-[#26B6A2] hover:bg-gray-100 text-lg px-8 py-6 rounded-full font-bold cursor-pointer" onClick={() => document.getElementById('featured-projects-section')?.scrollIntoView({ behavior: 'smooth' })}>
                 Explore Projects
                 <ChevronRight className="ml-2" />
               </Button>
@@ -164,7 +166,7 @@ export default function Home() {
         </section>
 
         {/* Featured Projects Section */}
-        <section className="py-32 px-4 relative overflow-hidden bg-gradient-to-b from-[#E5E6BD] to-[#f5f5dc]">
+        <section className="py-32 px-4 relative overflow-hidden bg-gradient-to-b from-[#E5E6BD] to-[#f5f5dc]" id="featured-projects-section">
           <div className="absolute inset-0 opacity-5">
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_2px_2px,#2C1B39_1px,transparent_0)] bg-[length:40px_40px]"></div>
           </div>
