@@ -8,11 +8,27 @@ export const mappingProjects = [
         iframe: false
     },
     {
+        title: "The Progress of the Rules",
+        description: "A History of the Development of Western Carolina University's Rules",
+        category: "WCU History",
+        link: "https://storymaps.arcgis.com/stories/5620d6cea22443ae964d40a207a1ca46",
+        image: "/Images/ProjectCards/progress-of-the-rules.png",
+        iframe: false
+    },
+    {
         title: "Recreating Campus Life: A look back at WCU's campus",
         description: "A mapping project that explores the history of Western Carolina University's campus and student life through historical photographs and stories.",
         category: "Historical Geography",
         link: "https://storymaps.arcgis.com/stories/be0e108e544e42db96e414d0407f9fc4",
         image: "/Images/ProjectCards/recreating-campus-life.png",
+        iframe: false
+    },
+    {
+        title: "The Tragedy of War",
+        description: "A Story of Brothers, Prisons, and the Worst Maritime Disaster in U.S. History",
+        category: "U.S. History",
+        link: "https://storymaps.arcgis.com/stories/8c25ce76a0ba40b3a0e3f56f2e21222e",
+        image: "/Images/ProjectCards/the-tragedy-of-war.png",
         iframe: false
     },
     {
