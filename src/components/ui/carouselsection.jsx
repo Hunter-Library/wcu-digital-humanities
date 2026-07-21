@@ -32,7 +32,7 @@ const CarouselSection = forwardRef(function CarouselSection(props, ref) {
             className="row-4 col-span-2 mb-3 justify-self-center border-[#26B6A2] text-[#26B6A2] hover:bg-[#26B6A2] hover:text-white rounded-full text-base font-bold"
             asChild
             >
-                <a href={linkHref} target="_blank" rel="noopener noreferrer">
+                <a href={linkHref} rel="noopener noreferrer">
                     {linkTitle}
                     <ExternalLink className="ml-2" />
                 </a>
