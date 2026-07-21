@@ -155,6 +155,7 @@ export default function Home() {
                         width: '90%',
                         zIndex: 10 + idx
                       }}
+                      onClick={() => window.open(project.link, '_blank')}
                     >
                       <div className="relative group cursor-pointer">
                         <div className="absolute inset-0 rounded-full blur-2xl opacity-60 group-hover:opacity-100 transition-opacity bg-[radial-gradient(circle,#26B6A2,transparent)] scale-110"></div>
