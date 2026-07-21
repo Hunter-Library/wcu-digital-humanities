@@ -95,7 +95,7 @@ export default function AllProjectsPage() {
                     </div>
                 </section>
 
-                <section className="py-24 px-4 bg-gradient-to-b from-[#E5E6BD] to-white" id="sadc-section">
+                {/* <section className="py-24 px-4 bg-gradient-to-b from-[#E5E6BD] to-white" id="sadc-section">
                     <div className="max-w-7xl mx-auto">
                         <div className="text-center mb-16">
                             <h2 className="text-4xl md:text-5xl font-black text-[#2C1B39] mb-4">Southern Appalachian Digital Collections</h2>
@@ -121,7 +121,7 @@ export default function AllProjectsPage() {
                             </div>
                         </div>
                     </div>
-                </section>
+                </section> */}
 
                 <section className="py-24 px-4 bg-gradient-to-b from-[#E5E6BD] to-white" id="our-websites">
                     <ProjectSection projectList={ourWebsites} header="Our Websites" subheader="View websites made within our Digital Humanities department, showcasing the history of our community." />
