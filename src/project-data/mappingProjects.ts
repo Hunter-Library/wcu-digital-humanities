@@ -1,10 +1,10 @@
 export const mappingProjects = [
     {
-        title: "History Pin",
-        description: "A mapping project that uses History Pin to showcase historical photographs and stories from Western North Carolina.",
-        category: "Historical Geography",
-        link:"https://www.historypin.org/collections/37844/",
-        image: "/Images/ProjectCards/history-pin.png",
+        title: "Historic Upper Campus of WCU",
+        description: "This StoryMap serves as a window into the past to show the history and growth of Western Carolina University",
+        category: "WCU History",
+        link: "https://storymaps.arcgis.com/stories/30e7a2078e5249ca8cca1cd1cf2660f2",
+        image: "/Images/ProjectCards/upper-campus.png",
         iframe: false
     },
     {

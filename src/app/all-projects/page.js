@@ -10,6 +10,7 @@ import {knightLabTimelineProjects} from '@/project-data/knightlabTimelineProject
 import {omekaProjects} from '@/project-data/omekaProjects';
 import {wordPressArticles} from '@/project-data/wordpressArticles';
 import {mappingProjects} from '@/project-data/mappingProjects';
+import {ourWebsites} from '@/project-data/ourWebsites';
 import Link from "next/link";
 
 
@@ -70,8 +71,8 @@ export default function AllProjectsPage() {
                     <h3 className="text-2xl md:text-2xl font-black text-white mb-6 leading-tight mt-8">Jump to section:</h3>
                     </div>
                     <div className="flex flex-wrap gap-4 justify-center">
-                        <Button size="lg" variant="outline" className="border-2 border-white/30 bg-white/10 backdrop-blur-md text-white hover:bg-white/20 text-lg px-6 py-4 rounded-full font-bold cursor-pointer" onClick={() => document.getElementById('sadc-section')?.scrollIntoView({ behavior: 'smooth' })}>
-                            Southern Appalachian Digital Collections
+                        <Button size="lg" variant="outline" className="border-2 border-white/30 bg-white/10 backdrop-blur-md text-white hover:bg-white/20 text-lg px-6 py-4 rounded-full font-bold cursor-pointer" onClick={() => document.getElementById('our-websites')?.scrollIntoView({ behavior: 'smooth' })}>
+                            Our Websites
                         </Button>
                         <Button size="lg" variant="outline" className="border-2 border-white/30 bg-white/10 backdrop-blur-md text-white hover:bg-white/20 text-lg px-6 py-4 rounded-full font-bold cursor-pointer" onClick={() => document.getElementById('omeka-projects')?.scrollIntoView({ behavior: 'smooth' })}>
                             Featured Omeka Projects
@@ -120,6 +121,10 @@ export default function AllProjectsPage() {
                             </div>
                         </div>
                     </div>
+                </section>
+
+                <section className="py-24 px-4 bg-gradient-to-b from-[#E5E6BD] to-white" id="our-websites">
+                    <ProjectSection projectList={ourWebsites} header="Our Websites" subheader="View websites made within our Digital Humanities department, showcasing the history of our community." />
                 </section>
 
                 <section className="py-24 px-4 bg-gradient-to-b from-[#E5E6BD] to-white" id="omeka-projects">
