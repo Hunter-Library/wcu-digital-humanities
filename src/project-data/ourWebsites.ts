@@ -23,6 +23,14 @@ export const ourWebsites = [
         link: "https://southernappalachiandigitalcollections.org/",
         image: "/Images/ProjectCards/sadc.png",
         iframe: false
+    },
+    {
+        title: "Tree Map",
+        description: "A mapping project that showcases the locations and information about trees on WCU's campus.",
+        category: "Environmental Studies",
+        link: "https://otm.wcu.edu/wcu/map/",
+        image: "/Images/ProjectCards/tree-map.png",
+        iframe: false
     }
 
 ]
