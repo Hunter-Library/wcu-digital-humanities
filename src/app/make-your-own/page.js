@@ -290,7 +290,7 @@ export default function MakeYourOwnPage() {
 
       {/* What is Omeka Section - Side by Side */}
       <Carousel/>
-      <section className="py-24 px-4 bg-white" id="tools-we-use-section">
+      {/* <section className="py-24 px-4 bg-white" id="tools-we-use-section">
         <div className="max-w-7xl mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
@@ -345,7 +345,7 @@ export default function MakeYourOwnPage() {
             </div>
           </div>
         </div>
-      </section>
+      </section> */}
 
       {/* CTA Section - More Engaging */}
       <section className="py-20 px-4 relative overflow-hidden">
