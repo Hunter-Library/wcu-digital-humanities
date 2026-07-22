@@ -265,7 +265,7 @@ export default function MakeYourOwnPage() {
               className="border-2 border-white text-white hover:bg-white/10 text-base px-8 py-5 rounded-full font-bold"
               asChild
             >
-              <a href="https://digitalhumanities.wcu.edu/omeka/" target="_blank" rel="noopener noreferrer">
+              <a href="/all-projects" target="_blank" rel="noopener noreferrer">
                 View All Projects
                 <ExternalLink className="ml-2" />
               </a>
