@@ -10,7 +10,7 @@ export const ourWebsites = [
     },
     {
         title: "History Pin",
-        description: "A mapping project that uses History Pin to showcase historical photographs and stories from Western North Carolina.",
+        description: "Showcases historical photographs and stories from Western North Carolina.",
         category: "Historical Geography",
         link:"https://www.historypin.org/collections/37844/",
         image: "/Images/ProjectCards/history-pin.png",
