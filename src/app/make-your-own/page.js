@@ -213,139 +213,21 @@ export default function MakeYourOwnPage() {
         </div>
       </section>
 
-      {/* Example Projects Section - More Dynamic */}
-      <section className="py-24 px-4 bg-gradient-to-b from-[#E5E6BD] to-white">
+      {/* What is Omeka Section - Side by Side */}
+      <section className="py-15 px-4 g-gradient-to-b from-[#E5E6BD] to-white">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
-            <div className="inline-flex items-center gap-2 mb-4 px-6 py-2 rounded-full text-sm font-bold bg-white text-[#2C1B39] shadow-md">
-              <BookOpen size={16} />
-              Current Projects
-            </div>
             <h2 className="text-4xl md:text-5xl font-black text-[#2C1B39] mb-4">
-              Explore Student & Faculty Work
+              The Tools We Use
             </h2>
             <p className="text-lg text-[#2C1B39]/70 max-w-2xl mx-auto">
-              See what others have created with Omeka at WCU
+              Use the left and right arrows to scroll through the platforms you could use to create your own digital project.
             </p>
           </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
-            {exampleProjects.map((project, idx) => (
-              <a 
-                key={idx} 
-                href={project.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="block group"
-              >
-                <Card className="overflow-hidden border-0 shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 bg-white h-full">
-                  <div className="relative overflow-hidden h-52">
-                    <img 
-                      src={project.image} 
-                      alt={project.title}
-                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-                      onError={(e) => {
-                        e.target.src = 'https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=600&h=400&fit=crop';
-                      }}
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
-                      <span className="text-white font-bold flex items-center gap-2">
-                        View Project
-                        <ExternalLink size={16} />
-                      </span>
-                    </div>
-                    <div className="absolute top-3 right-3 px-3 py-1 rounded-full text-xs font-bold bg-white/95 text-[#2C1B39] backdrop-blur-sm shadow-md">
-                      {project.category}
-                    </div>
-                  </div>
-                  <CardHeader className="pb-3">
-                    <CardTitle className="text-xl font-bold text-[#2C1B39] group-hover:text-[#26B6A2] transition-colors line-clamp-2">
-                      {project.title}
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <CardDescription className="text-sm leading-relaxed text-[#2C1B39]/80 line-clamp-3">
-                      {project.description}
-                    </CardDescription>
-                  </CardContent>
-                </Card>
-              </a>
-            ))}
-          </div>
-
-          <div className="text-center">
-            <Button 
-              size="lg"
-              className="bg-gradient-to-r from-[#26B6A2] to-[#1a9080] text-white hover:shadow-2xl rounded-full text-base px-8 py-5 font-bold"
-              asChild
-            >
-              <a href="https://digitalhumanities.wcu.edu/omeka/" target="_blank" rel="noopener noreferrer">
-                Browse All Projects
-                <ExternalLink className="ml-2" />
-              </a>
-            </Button>
-          </div>
         </div>
+        <Carousel/>
       </section>
-
-      {/* What is Omeka Section - Side by Side */}
-      <Carousel/>
-      {/* <section className="py-24 px-4 bg-white" id="tools-we-use-section">
-        <div className="max-w-7xl mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <div>
-              <div className="inline-flex items-center gap-2 mb-4 px-6 py-2 rounded-full text-sm font-bold bg-[#DBF0F4] text-[#2C1B39]">
-                <Sparkles size={16} />
-                About the Platform
-              </div>
-              <h2 className="text-4xl md:text-5xl font-black text-[#2C1B39] mb-6">
-                What is Omeka?
-              </h2>
-              <p className="text-base text-[#2C1B39]/80 leading-relaxed mb-4">
-                Omeka is a free, open-source content management system designed specifically for digital humanities projects. It's perfect for creating digital collections, online exhibitions, and scholarly archives.
-              </p>
-              <p className="text-base text-[#2C1B39]/80 leading-relaxed mb-6">
-                Whether you're a faculty member, student, or community partner, Omeka provides the tools you need to share your research and cultural heritage with the world.
-              </p>
-              <Button 
-                size="lg"
-                variant="outline"
-                className="border-2 border-[#26B6A2] text-[#26B6A2] hover:bg-[#26B6A2] hover:text-white rounded-full text-base px-8 py-5 font-bold"
-                asChild
-              >
-                <a href="https://omeka.org" target="_blank" rel="noopener noreferrer">
-                  Learn About Omeka
-                  <ExternalLink className="ml-2" />
-                </a>
-              </Button>
-            </div>
-
-            <div>
-              <Card className="bg-gradient-to-br from-[#DBF0F4] to-[#E5E6BD] border-0 shadow-xl">
-                <CardHeader>
-                  <CardTitle className="text-2xl font-black text-[#2C1B39]">
-                    Platform Features
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <ul className="space-y-3">
-                    {features.map((feature, idx) => (
-                      <li key={idx} className="flex items-start gap-3">
-                        <div className="w-6 h-6 rounded-full bg-[#26B6A2] flex items-center justify-center flex-shrink-0 mt-0.5">
-                          <CheckCircle2 size={16} color="white" />
-                        </div>
-                        <span className="text-sm text-[#2C1B39]/90 leading-relaxed">
-                          {feature}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                </CardContent>
-              </Card>
-            </div>
-          </div>
-        </div>
-      </section> */}
+      
 
       {/* CTA Section - More Engaging */}
       <section className="py-20 px-4 relative overflow-hidden">
