@@ -9,6 +9,8 @@ export function Carousel() {
     const sectionsRef = useRef([]);
     const [currentSectionIdx, setCurrentSectionIdx] = useState(0);
 
+    setInterval(() => scrollToNextCarouselSection(), 500);
+
     function scrollToNextCarouselSection() {
         let nextIdx = currentSectionIdx + 1;
 
