@@ -3,16 +3,27 @@
 import CarouselSection from "./carouselsection";
 import { Button } from "./button";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export function Carousel() {
     const sectionsRef = useRef([]);
     const [currentSectionIdx, setCurrentSectionIdx] = useState(0);
 
-    setInterval(() => scrollToNextCarouselSection(), 500);
+    useEffect(() => {
+        const interval = setInterval(() => scrollToNextCarouselSection(), 5000);
+
+        return () => {
+            clearInterval(interval);
+        }
+    }, [currentSectionIdx]);
+
+    //setInterval(() => scrollToNextCarouselSection(), 5000);
+
 
     function scrollToNextCarouselSection() {
         let nextIdx = currentSectionIdx + 1;
+
+        console.log("nextIdx: ", nextIdx);
 
         if(nextIdx >= sectionsRef.current.length) {
             nextIdx = 0;
