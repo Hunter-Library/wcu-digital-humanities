@@ -9,6 +9,7 @@ export const knightLabTimelineProjects = [
         },
         {
             title: "WCU Political Science Department History",
+            mobileTitle: "WCU Political Science Dept. History",
             description: "A descrption of the project goes here. This is a placeholder for the actual description of the project.",
             category: "Archival",
             link: "https://cdn.knightlab.com/libs/timeline3/latest/embed/index.html?source=11zSM2c4nkm3taxnhCvKeg4DFcAKii3jX627W5uCmpl8&font=Default&lang=en&timenav_position=top&initial_zoom=2&height=650",

@@ -45,12 +45,15 @@ export function ProjectSection({ projectList, header, subheader }) {
                     </div>
                   </div>
                   <ProjectCardHeader className="">
-                    <ProjectCardTitle className="text-lg md:text-xl font-bold text-[#2C1B39] group-hover:text-[#26B6A2] transition-colors line-clamp-2">
+                    <ProjectCardTitle className="hidden md:block md:leading-snug md:text-xl md:font-bold md:text-[#2C1B39] md:group-hover:text-[#26B6A2] md:transition-colors">
                       {project.title}
+                    </ProjectCardTitle>
+                    <ProjectCardTitle className="md:hidden text-sm md:text-lg md:text-xl font-bold text-[#2C1B39] group-hover:text-[#26B6A2] transition-colors line-clamp-2">
+                      {project.mobileTitle ?? project.title}
                     </ProjectCardTitle>
                   </ProjectCardHeader>
                   <ProjectCardContent>
-                    <ProjectCardDescription className="text-sm leading-relaxed text-[#2C1B39]/80 line-clamp-3">
+                    <ProjectCardDescription className="text-xs md:text-sm leading-relaxed text-[#2C1B39]/80 line-clamp-3">
                       {project.description}
                     </ProjectCardDescription>
                   </ProjectCardContent>
