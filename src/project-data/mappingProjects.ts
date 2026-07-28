@@ -17,6 +17,7 @@ export const mappingProjects = [
     },
     {
         title: "Recreating Campus Life: A look back at WCU's campus",
+        mobileTitle: "Recreating Campus Life",
         description: "Western Carolina University's campus has changed in many ways over the years. This StoryMap explores the different ways that the campus has transformed.",
         category: "Historical Geography",
         link: "https://storymaps.arcgis.com/stories/be0e108e544e42db96e414d0407f9fc4",

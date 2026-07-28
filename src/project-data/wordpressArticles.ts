@@ -1,6 +1,7 @@
 export const wordPressArticles = [
     {
         title: "A comparison of Hurricane Helene and Hurricane Katrina",
+        mobileTitle: "Hurricane Helene vs. Hurricane Katrina",
         description: "This article compares the impacts of Hurricane Helene and Hurricane Katrina, analyzing their effects on communities and the environment.",
         category: "Environmental Studies",
         link: "http://localhost:3000/WordpressPosts/weider-helene.html",
