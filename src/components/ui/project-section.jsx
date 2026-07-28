@@ -1,5 +1,5 @@
 import * as React from "react"
-import { Sparkles, ArrowRight, BookOpen, ExternalLink } from 'lucide-react';
+import { Sparkles, ArrowRight, BookOpen, ExternalLink, ArrowUpRight } from 'lucide-react';
 import { ProjectCard, ProjectCardHeader, ProjectCardTitle, ProjectCardContent, ProjectCardDescription } from "@/components/ui/project-card";
 
 
@@ -24,12 +24,17 @@ export function ProjectSection({ projectList, header, subheader }) {
                 rel="noopener noreferrer"
                 className="block group"
               >
-                <ProjectCard className="overflow-hidden border-0 shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 bg-white h-full">
-                  <div className="relative overflow-hidden h-52">
-                    <img 
-                      src={project.image} 
+                <ProjectCard className="overflow-hidden border-0 shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 bg-white h-full flex flex-col gap-0">
+                  <div className="px-2.5 pt-2.5 md:px-4 md:pt-4 pb-2 md:pb-3">
+                    <span className="inline-block max-w-full truncate px-2.5 py-1 rounded-full text-[10px] md:text-xs font-bold bg-[#DBF0F4] text-[#2C1B39]">
+                      {project.category}
+                    </span>
+                  </div>
+                  <div className="relative overflow-hidden h-36 sm:h-44 md:h-52 bg-[#f3f4f6]">
+                    <img
+                      src={project.image}
                       alt={project.title}
-                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                      className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"
                       onError={(e) => {
                         e.target.src = 'https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=600&h=400&fit=crop';
                       }}
@@ -40,22 +45,23 @@ export function ProjectSection({ projectList, header, subheader }) {
                         <ExternalLink size={16} />
                       </span>
                     </div>
-                    <div className="absolute top-3 right-3 px-3 py-1 rounded-full text-xs font-bold bg-white/95 text-[#2C1B39] backdrop-blur-sm shadow-md">
-                      {project.category}
-                    </div>
                   </div>
-                  <ProjectCardHeader className="">
+                  <ProjectCardHeader className="pt-3 md:pt-4">
                     <ProjectCardTitle className="hidden md:block md:leading-snug md:text-xl md:font-bold md:text-[#2C1B39] md:group-hover:text-[#26B6A2] md:transition-colors">
                       {project.title}
                     </ProjectCardTitle>
-                    <ProjectCardTitle className="md:hidden text-sm md:text-lg md:text-xl font-bold text-[#2C1B39] group-hover:text-[#26B6A2] transition-colors line-clamp-2">
+                    <ProjectCardTitle className="md:hidden text-sm md:text-lg md:text-xl font-bold text-[#2C1B39] group-hover:text-[#26B6A2] transition-colors">
                       {project.mobileTitle ?? project.title}
                     </ProjectCardTitle>
                   </ProjectCardHeader>
-                  <ProjectCardContent>
+                  <ProjectCardContent className="flex-1 flex flex-col pt-1 md:pt-2 pb-3 md:pb-4">
                     <ProjectCardDescription className="text-xs md:text-sm leading-relaxed text-[#2C1B39]/80 line-clamp-3">
                       {project.description}
                     </ProjectCardDescription>
+                    <span className="md:hidden mt-3 inline-flex items-center gap-1 text-[#0d5850] font-bold text-xs">
+                      View Project
+                      <ArrowUpRight size={14} className="group-hover:translate-x-0.5 transition-transform" />
+                    </span>
                   </ProjectCardContent>
                 </ProjectCard>
               </a>

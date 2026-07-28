@@ -18,10 +18,11 @@ export const ourWebsites = [
     },
     {
         title: "Southern Appalachian Digital Collections",
+        mobileTitle: "Southern Appalachian Collections",
         description: "A digital collection of historical photographs, documents, and other materials related to the Southern Appalachian region.",
         category: "Digital Archives",
         link: "https://southernappalachiandigitalcollections.org/",
-        image: "/Images/ProjectCards/sadc.png",
+        image: "/Images/ProjectCards/sadc-letter.jpg",
         iframe: false
     },
     {
