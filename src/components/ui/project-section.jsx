@@ -15,7 +15,7 @@ export function ProjectSection({ projectList, header, subheader }) {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+          <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 mb-12">
             {projectList.map((project, idx) => (
               <a 
                 key={idx} 
@@ -45,7 +45,7 @@ export function ProjectSection({ projectList, header, subheader }) {
                     </div>
                   </div>
                   <ProjectCardHeader className="">
-                    <ProjectCardTitle className="text-xl font-bold text-[#2C1B39] group-hover:text-[#26B6A2] transition-colors line-clamp-2">
+                    <ProjectCardTitle className="text-lg md:text-xl font-bold text-[#2C1B39] group-hover:text-[#26B6A2] transition-colors line-clamp-2">
                       {project.title}
                     </ProjectCardTitle>
                   </ProjectCardHeader>
