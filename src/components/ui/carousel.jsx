@@ -8,6 +8,7 @@ import { useEffect, useRef, useState } from "react";
 export function Carousel() {
     const sectionsRef = useRef([]);
     const [currentSectionIdx, setCurrentSectionIdx] = useState(0);
+    const containerRef = useRef(null);
 
     useEffect(() => {
         const interval = setInterval(() => scrollToNextCarouselSection(), 5000);
@@ -29,10 +30,12 @@ export function Carousel() {
             nextIdx = 0;
         }
         
-        sectionsRef.current[nextIdx].scrollIntoView({
-        behavior: "smooth",
-        block: "nearest",
-        inline: "nearest"});
+        const section = sectionsRef.current[nextIdx];
+
+        containerRef.current.scrollTo({
+            left: section.offsetLeft,
+            behavior: "smooth",
+        });
 
         setCurrentSectionIdx(nextIdx);
     }
@@ -44,10 +47,12 @@ export function Carousel() {
             prevIdx = sectionsRef.current.length - 1;
         }
         
-        sectionsRef.current[prevIdx].scrollIntoView({
-        behavior: "smooth",
-        block: "nearest",
-        inline: "nearest"});
+        const section = sectionsRef.current[prevIdx];
+
+        containerRef.current.scrollTo({
+            left: section.offsetLeft,
+            behavior: "smooth",
+        });
 
         setCurrentSectionIdx(prevIdx);
     }
@@ -110,8 +115,7 @@ export function Carousel() {
             onClick={() => scrollToPrevCarouselSection()}>
                 <ChevronLeft className="!h-8 !w-8 -translate-x-0.5" color="#4A4A4A"/>
             </Button>
-
-            <div className="flex overflow-hidden snap-x flex-row flex-nowrap">
+            <div className="flex overflow-hidden snap-x flex-row flex-nowrap" ref={containerRef}>
                 {
                 carouselItems.map((item, idx) => (
                     <CarouselSection key={idx}
