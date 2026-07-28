@@ -45,7 +45,7 @@ export function ProjectSection({ projectList, header, subheader }) {
                     </div>
                   </div>
                   <ProjectCardHeader className="">
-                    <ProjectCardTitle className="text-xl font-bold text-[#2C1B39] group-hover:text-[#26B6A2] transition-colors line-clamp-2">
+                    <ProjectCardTitle className="text-xl font-bold text-[#2C1B39] group-hover:text-[#0d5850] transition-colors line-clamp-2">
                       {project.title}
                     </ProjectCardTitle>
                   </ProjectCardHeader>

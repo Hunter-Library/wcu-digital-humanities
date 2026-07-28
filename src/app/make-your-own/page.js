@@ -13,7 +13,7 @@ export default function MakeYourOwnPage() {
 
   const steps = [
     {
-      number: "01",
+      number: "1",
       title: "Request Your Account",
       description: "Email our Digital Humanities coordinator to schedule a consultation and request your Omeka account.",
       icon: Mail,
@@ -21,14 +21,14 @@ export default function MakeYourOwnPage() {
       link: "mailto:kcarpenter@email.wcu.edu"
     },
     {
-      number: "02",
+      number: "2",
       title: "Meet & Plan",
       description: "Discuss your project goals, timeline, and resources. We'll help you plan your digital humanities project from start to finish.",
       icon: Users,
       action: "Learn More"
     },
     {
-      number: "03",
+      number: "3",
       title: "Start Creating",
       description: "Once your account is approved, access the Omeka platform and begin building your digital collection or exhibit.",
       icon: Lightbulb,
@@ -83,7 +83,7 @@ export default function MakeYourOwnPage() {
   ];
 
   return (
-    <div className="min-h-screen min-w-screen bg-white">
+    <div className="min-h-screen min-w-screen bg-transparent">
       <style jsx global>{`
         @keyframes float {
           0%, 100% { transform: translateY(0px); }
@@ -113,7 +113,7 @@ export default function MakeYourOwnPage() {
           </p>
           <Button 
             size="lg" 
-            className="bg-white text-[#26B6A2] hover:bg-gray-100 text-base px-8 py-5 rounded-full font-bold"
+            className="bg-white text-[#0d5850] hover:bg-gray-100 text-base px-8 py-5 rounded-full font-bold"
             asChild
           >
             <a href="mailto:kcarpenter@email.wcu.edu">
@@ -128,7 +128,7 @@ export default function MakeYourOwnPage() {
       <section className="py-24 px-4 bg-gradient-to-b from-white to-[#DBF0F4]">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
-            <div className="inline-flex items-center gap-2 mb-4 px-6 py-2 rounded-full text-sm font-bold bg-[#26B6A2]/10 text-[#26B6A2]">
+            <div className="inline-flex items-center gap-2 mb-4 px-6 py-2 rounded-full text-sm font-bold bg-[#26B6A2]/10 text-[#0d5850]">
               <Sparkles size={16} />
               Simple Process
             </div>
@@ -151,7 +151,7 @@ export default function MakeYourOwnPage() {
               return (
                 <Card key={idx} className="relative overflow-hidden border-0 shadow-xl hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 group bg-white">
                   <div className={`absolute top-0 left-0 w-full h-2 bg-gradient-to-r ${gradients[idx]}`}></div>
-                  <div className="absolute -top-10 -right-10 text-[140px] font-black text-[#DBF0F4]/30 leading-none">
+                  <div className="absolute top-2 right-4 text-[140px] font-black text-[#26B6A2]/15 leading-none pointer-events-none">
                     {step.number}
                   </div>
                   <CardHeader className="relative z-10 pt-8">
@@ -169,7 +169,7 @@ export default function MakeYourOwnPage() {
                     {step.link && (
                       <Button 
                         variant="ghost" 
-                        className="text-[#26B6A2] hover:text-[#26B6A2] p-0 h-auto font-bold text-sm"
+                        className="text-[#0d5850] hover:text-[#0d5850] p-0 h-auto font-bold text-sm"
                         asChild
                       >
                         <a href={step.link}>
@@ -185,7 +185,7 @@ export default function MakeYourOwnPage() {
           </div>
 
           {/* Contact Card - More Prominent */}
-          <Card className="relative overflow-hidden border-0 shadow-2xl">
+          <Card className="relative overflow-hidden border-0 shadow-2xl bg-[#0d5850]">
             <div className="absolute inset-0 bg-gradient-to-br from-[#26B6A2] to-[#1a9080]"></div>
             <div className="absolute top-0 right-0 w-96 h-96 bg-white/10 rounded-full blur-3xl"></div>
             <CardContent className="relative z-10 p-10 text-center">
@@ -200,7 +200,7 @@ export default function MakeYourOwnPage() {
               </p>
               <Button 
                 size="lg"
-                className="bg-white text-[#26B6A2] hover:bg-gray-100 rounded-full text-base px-8 py-5 font-bold shadow-xl"
+                className="bg-white text-[#0d5850] hover:bg-gray-100 rounded-full text-base px-8 py-5 font-bold shadow-xl"
                 asChild
               >
                 <a href="mailto:kcarpenter@email.wcu.edu">
@@ -230,7 +230,7 @@ export default function MakeYourOwnPage() {
       
 
       {/* CTA Section - More Engaging */}
-      <section className="py-20 px-4 relative overflow-hidden">
+      <section className="py-20 px-4 relative overflow-hidden bg-[#0d5850]">
         <div className="absolute inset-0 bg-gradient-to-br from-[#26B6A2] to-[#0d5850]"></div>
         <div className="absolute inset-0 opacity-20">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,white_1px,transparent_1px)] bg-[length:30px_30px]"></div>
@@ -251,7 +251,7 @@ export default function MakeYourOwnPage() {
           <div className="flex flex-wrap gap-4 justify-center">
             <Button 
               size="lg"
-              className="bg-white text-[#26B6A2] hover:bg-gray-100 text-base px-8 py-5 rounded-full font-bold shadow-xl"
+              className="bg-white text-[#0d5850] hover:bg-gray-100 text-base px-8 py-5 rounded-full font-bold shadow-xl"
               asChild
             >
               <a href="mailto:kcarpenter@email.wcu.edu">
@@ -262,7 +262,7 @@ export default function MakeYourOwnPage() {
             <Button 
               size="lg"
               variant="outline"
-              className="border-2 border-white text-white hover:bg-white/10 text-base px-8 py-5 rounded-full font-bold"
+              className="border-2 border-white bg-transparent text-white hover:bg-white/10 text-base px-8 py-5 rounded-full font-bold"
               asChild
             >
               <a href="/all-projects" target="_blank" rel="noopener noreferrer">

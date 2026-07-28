@@ -112,6 +112,7 @@ export function Carousel() {
         <section id="information-carousel" className="flex items-center py-[1vh]">
             <Button className="rounded-full font-semibold hover:bg-[#26B6A2] hover:text-white transition-all cursor-pointer mx-[1vw]"
             size="icon-lg"
+            aria-label="Previous platform"
             onClick={() => scrollToPrevCarouselSection()}>
                 <ChevronLeft className="!h-8 !w-8 -translate-x-0.5" color="#4A4A4A"/>
             </Button>
@@ -130,6 +131,7 @@ export function Carousel() {
 
             <Button className="rounded-full font-semibold hover:bg-[#26B6A2] hover:text-white transition-all cursor-pointer mx-[1vw]"
             size="icon-lg"
+            aria-label="Next platform"
             onClick={() => scrollToNextCarouselSection()}>
                 <ChevronRight className="!h-8 !w-8 translate-x-0.5" color="#4A4A4A"/>
             </Button>

@@ -42,7 +42,7 @@ export default function AllProjectsPage() {
     
     
     return (
-        <div className="min-h-screen bg-white">
+        <div className="min-h-screen bg-transparent">
             <style jsx global>{`
             @keyframes float {
                 0%, 100% { transform: translateY(0px); }
@@ -53,7 +53,7 @@ export default function AllProjectsPage() {
             <TopNav activeTab={activeTab} onUseEffect={() => setLoading(true)}/>
 
             <main className="pt-20">
-                <button id="scroll-to-top" title="Back to top" className="fixed hidden bottom-4 right-4 bg-[#26B6A2] text-white p-2 rounded-full shadow-lg hover:bg-[#1a9080] border-4 border-white/30 backdrop-blur-md transition-all duration-300 cursor-pointer z-50" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
+                <button id="scroll-to-top" title="Back to top" className="fixed hidden bottom-4 right-4 bg-[#0d5850] text-white p-2 rounded-full shadow-lg hover:bg-[#1a9080] border-4 border-white/30 backdrop-blur-md transition-all duration-300 cursor-pointer z-50" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
                     <ChevronUp />
                 </button>
                 <section className="relative py-20 px-4 overflow-hidden bg-gradient-to-br from-[#26B6A2] via-[#1a9080] to-[#0d5850] scroll-mt-20" id="make-your-own">
@@ -130,7 +130,7 @@ export default function AllProjectsPage() {
                 <section className="py-24 px-4 bg-gradient-to-b from-[#E5E6BD] to-white" id="omeka-projects">
                     <ProjectSection projectList={omekaProjects} header="Featured Omeka Projects" subheader="View a curated collection of our most impactful Omeka projects. Click the button at the bottom to see all our projects made through Omeka." />
                     <div className="text-center mt-20">
-                        <Link href="https://digitalhumanities.wcu.edu/omeka/" target='_blank' size="lg" className="bg-[#26B6A2] text-white hover:bg-[#1a9080] rounded-full text-lg px-10 py-6 font-bold">
+                        <Link href="https://digitalhumanities.wcu.edu/omeka/" target='_blank' size="lg" className="bg-[#0d5850] text-white hover:bg-[#1a9080] rounded-full text-lg px-10 py-6 font-bold">
                             See All Omeka Projects
                         </Link>
                     </div>

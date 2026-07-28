@@ -29,7 +29,7 @@ const CarouselSection = forwardRef(function CarouselSection(props, ref) {
             <Button 
             size="lg"
             variant="outline"
-            className="row-4 col-span-2 mb-3 justify-self-center border-[#26B6A2] text-[#26B6A2] hover:bg-[#26B6A2] hover:text-white rounded-full text-base font-bold"
+            className="row-4 col-span-2 mb-3 justify-self-center border-[#0d5850] text-[#0d5850] hover:bg-[#0d5850] hover:text-white rounded-full text-base font-bold"
             asChild
             >
                 <a href={linkHref} rel="noopener noreferrer" className="mt-4">

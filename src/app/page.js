@@ -53,7 +53,7 @@ export default function Home() {
   ];
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-transparent">
       <style jsx global>{`
         @keyframes float {
           0%, 100% { transform: translateY(0px); }
@@ -65,7 +65,7 @@ export default function Home() {
       
       <main className="pt-20">
         {/* Hero Section */}
-        <section className="relative h-screen flex items-center justify-center overflow-hidden scroll-mt-20" id="home">
+        <section className="relative h-screen flex items-center justify-center overflow-hidden scroll-mt-20 bg-[#0d5850]" id="home">
           {/* Video Background */}
           <div className="absolute inset-0">
             <video
@@ -82,18 +82,18 @@ export default function Home() {
           </div>
           
           <div className="relative z-10 text-center text-white px-4 max-w-5xl mx-auto">
-            <h2 className="text-6xl md:text-7xl font-black mb-6 leading-tight">
+            <h2 className="text-4xl sm:text-5xl md:text-7xl font-black mb-6 leading-tight break-words">
               Digital Humanities and Scholarships at
               <br />
               <span className="bg-gradient-to-r from-[#DAF55B] to-[#E5E6BD] bg-clip-text text-transparent">
                 WCU
               </span>
             </h2>
-            <p className="text-xl md:text-2xl max-w-3xl mx-auto mb-12 opacity-90 leading-relaxed">
+            <p className="text-lg sm:text-xl md:text-2xl max-w-3xl mx-auto mb-12 opacity-90 leading-relaxed">
               A showcase of digital projects from across WCU, and a starting point for your own.
             </p>
             <div className="flex flex-wrap gap-4 justify-center">
-              <Button size="lg" className="bg-white text-[#26B6A2] hover:bg-gray-100 text-lg px-8 py-6 rounded-full font-bold cursor-pointer" onClick={() => document.getElementById('featured-projects-section')?.scrollIntoView({ behavior: 'smooth' })}>
+              <Button size="lg" className="bg-white text-[#0d5850] hover:bg-gray-100 text-lg px-8 py-6 rounded-full font-bold cursor-pointer" onClick={() => document.getElementById('featured-projects-section')?.scrollIntoView({ behavior: 'smooth' })}>
                 Explore Projects
                 <ChevronRight className="ml-2" />
               </Button>
@@ -131,9 +131,9 @@ export default function Home() {
               </p>
             </div>
             
-            <div className="relative" style={{ minHeight: '900px' }}>
+            <div className="relative min-h-[900px] lg:min-h-[1000px]">
               {/* Desktop: Staggered floating layout */}
-              <div className="hidden md:block">
+              <div className="hidden lg:block">
                 {projects.map((project, idx) => {
                   const positions = [
                     { top: '0%', left: '5%', maxWidth: '380px' },
@@ -182,7 +182,7 @@ export default function Home() {
                               <CardDescription className="text-sm leading-relaxed mb-4 text-[#2C1B39]/80">
                                 {project.description}
                               </CardDescription>
-                              <Button variant="ghost" className="text-[#26B6A2] hover:text-[#26B6A2] p-0 h-auto font-bold">
+                              <Button variant="ghost" className="text-[#0d5850] hover:text-[#0d5850] p-0 h-auto font-bold">
                                 View Project
                                 <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
                               </Button>
@@ -196,7 +196,7 @@ export default function Home() {
               </div>
 
               {/* Mobile/Narrow: 2x2 Grid */}
-              <div className="md:hidden grid grid-cols-2 gap-6 px-4">
+              <div className="lg:hidden grid grid-cols-2 gap-6 px-4">
                 {projects.map((project) => (
                   <div
                     key={project.id}
@@ -224,7 +224,7 @@ export default function Home() {
                           <CardDescription className="text-xs leading-relaxed mb-3 text-[#2C1B39]/80">
                             {project.description}
                           </CardDescription>
-                          <Button variant="ghost" className="text-[#26B6A2] hover:text-[#26B6A2] p-0 h-auto font-bold text-xs">
+                          <Button variant="ghost" className="text-[#0d5850] hover:text-[#0d5850] p-0 h-auto font-bold text-xs">
                             Learn More
                             <ArrowRight className="ml-1 h-3 w-3" />
                           </Button>
@@ -236,7 +236,7 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="text-center mt-32">
+            <div className="text-center mt-16 lg:mt-32">
               <Button size="lg" className="bg-gradient-to-r from-[#26B6A2] to-[#1a9080] text-white hover:shadow-2xl rounded-full text-lg px-10 py-6 font-bold cursor-pointer" onClick={() => {
                 router.push('/all-projects');
               }}>
@@ -267,12 +267,12 @@ export default function Home() {
                 {
                   title: "Our Services",
                   text: "We offer digitization, archiving, web development, data visualization, and consultation services to help bring your humanities projects into the digital age.",
-                  gradient: "from-[#DAF55B] to-[#b8d145]"
+                  gradient: "from-[#1a9080] to-[#0d5850]"
                 },
                 {
                   title: "Collaborate With Us",
                   text: "Whether you're a faculty member, student, or community partner, we're here to help you explore the possibilities of digital scholarship and public engagement.",
-                  gradient: "from-[#2C1B39] to-[#1a1123]"
+                  gradient: "from-[#0d5850] to-[#083a34]"
                 }
               ].map((card, idx) => (
                 <Card
@@ -328,7 +328,7 @@ export default function Home() {
             <p className="text-xl mb-10 text-white/80">Have a project idea or question? We'd love to hear from you.</p>
             <Button
               size="lg"
-              className="bg-white text-[#26B6A2] hover:bg-gray-100 rounded-full text-lg px-10 py-6 font-bold"
+              className="bg-white text-[#0d5850] hover:bg-gray-100 rounded-full text-lg px-10 py-6 font-bold"
               asChild
             >
               <a href="https://forms.microsoft.com" target="_blank" rel="noopener noreferrer">
