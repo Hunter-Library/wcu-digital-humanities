@@ -25,10 +25,10 @@ export function ProjectSection({ projectList, header, subheader }) {
                 className="block group"
               >
                 <ProjectCard className="overflow-hidden border-0 shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 bg-white h-full flex flex-col gap-0">
-                  <div className="px-2.5 pt-2.5 md:px-4 md:pt-4 pb-2 md:pb-3">
-                    <span className="inline-block max-w-full truncate px-2.5 py-1 rounded-full text-[10px] md:text-xs font-bold bg-[#DBF0F4] text-[#2C1B39]">
+                  <div className="flex justify-start px-2 py-2 md:py-0 md:pt-3 pt-3">
+                    <div className="px-2 py-1 rounded-full text-xs md:text-sm bg-[#84C3D1] font-semibold text-black backdrop-blur-dark shadow-md">
                       {project.category}
-                    </span>
+                    </div>
                   </div>
                   <div className="relative overflow-hidden h-36 sm:h-44 md:h-52 bg-[#f3f4f6]">
                     <img
@@ -54,11 +54,11 @@ export function ProjectSection({ projectList, header, subheader }) {
                       {project.mobileTitle ?? project.title}
                     </ProjectCardTitle>
                   </ProjectCardHeader>
-                  <ProjectCardContent className="flex-1 flex flex-col pt-1 md:pt-2 pb-3 md:pb-4">
-                    <ProjectCardDescription className="text-xs md:text-sm leading-relaxed text-[#2C1B39]/80 line-clamp-3">
+                  <ProjectCardContent className="flex-1 flex flex-col pt-1 md:pt-1 pb-3 md:pb-5">
+                    <ProjectCardDescription className="text-xs md:text-sm leading-relaxed text-[#2C1B39]/80 line-clamp-3 md:mb-2 md:-mt-3">
                       {project.description}
                     </ProjectCardDescription>
-                    <span className="md:hidden mt-3 inline-flex items-center gap-1 text-[#0d5850] font-bold text-xs">
+                    <span className="mt-3 md:mt-auto inline-flex items-center gap-1 text-[#0d5850] font-bold text-xs md:text-sm">
                       View Project
                       <ArrowUpRight size={14} className="group-hover:translate-x-0.5 transition-transform" />
                     </span>

@@ -85,26 +85,6 @@ export default function AllProjectsPage() {
                     <p className="text-lg md:text-xl text-white/90 mb-1 leading-relaxed max-w-3xl mx-auto">
                         Explore projects made through our digital humanities platform, showcasing the creativity and scholarship of our community.
                     </p>
-                    <h3 className="text-2xl md:text-2xl font-black text-white mb-6 leading-tight mt-8">Jump to section:</h3>
-                    <div className="grid grid-cols-2 gap-3 max-w-md mx-auto sm:flex sm:flex-wrap sm:gap-4 sm:max-w-none justify-center px-2">
-                        {[
-                            { id: 'our-websites', label: 'Our Websites' },
-                            { id: 'omeka-projects', label: 'Featured Omeka Projects' },
-                            { id: 'timelinejs-projects', label: 'TimelineJS Projects' },
-                            { id: 'mapping-projects', label: 'Historical Mapping Projects' },
-                            { id: 'wordpress-articles', label: 'WordPress Articles' },
-                        ].map((section) => (
-                            <Button
-                                key={section.id}
-                                size="lg"
-                                variant="outline"
-                                className="w-full sm:w-auto h-auto min-h-14 whitespace-normal border-2 border-white/30 bg-white/10 backdrop-blur-md text-white hover:bg-white/20 text-sm md:text-lg px-4 md:px-6 py-3 md:py-4 rounded-full font-bold cursor-pointer"
-                                onClick={() => document.getElementById(section.id)?.scrollIntoView({ behavior: 'smooth' })}
-                            >
-                                {section.label}
-                            </Button>
-                        ))}
-                    </div>
                     <div className="flex justify-center relative top-6">
                         <div className="inline-block py-2 text-sm font-semibold justify-center text-white">
                             Scroll down to see our projects
