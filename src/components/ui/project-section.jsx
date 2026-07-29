@@ -55,10 +55,10 @@ export function ProjectSection({ projectList, header, subheader }) {
                     </ProjectCardTitle>
                   </ProjectCardHeader>
                   <ProjectCardContent className="flex-1 flex flex-col pt-1 md:pt-1 pb-3 md:pb-5">
-                    <ProjectCardDescription className="text-xs md:text-sm leading-relaxed text-[#2C1B39]/80 line-clamp-3 md:mb-2 md:-mt-3">
+                    <ProjectCardDescription className="text-xs md:text-sm leading-relaxed text-[#2C1B39]/80 line-clamp-3 pb-1 md:mb-2 md:-mt-3">
                       {project.description}
                     </ProjectCardDescription>
-                    <span className="mt-3 md:mt-auto inline-flex items-center gap-1 text-[#0d5850] font-bold text-xs md:text-sm">
+                    <span className="mt-auto inline-flex items-center gap-1 text-[#0d5850] font-bold text-xs md:text-sm">
                       View Project
                       <ArrowUpRight size={14} className="group-hover:translate-x-0.5 transition-transform" />
                     </span>
