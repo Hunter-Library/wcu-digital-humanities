@@ -7,8 +7,9 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { TopNav } from '@/components/ui/topnav';
 import { useScrollToSection } from '@/hooks/useScrollToSection';
 import { Carousel } from '@/components/ui/carousel';
+import { Suspense } from 'react';
 
-export default function MakeYourOwnPage() {
+function MakeYourOwnContent() {
   useScrollToSection();
 
   const steps = [
@@ -275,5 +276,12 @@ export default function MakeYourOwnPage() {
       </section>
       </main>
     </div>
+  );
+}
+export default function MakeYourOwnPage() {
+  return (
+    <Suspense fallback={null}>
+      <MakeYourOwnContent />
+    </Suspense>
   );
 }
