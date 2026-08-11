@@ -17,8 +17,8 @@ export default function MakeYourOwnPage() {
       title: "Request Your Account",
       description: "Email our Digital Humanities coordinator to schedule a consultation and request your Omeka account.",
       icon: Mail,
-      action: "Email Now",
-      link: "mailto:kcarpenter@email.wcu.edu"
+      action: "Request an Account now",
+      link: "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=WluzxdUWFESO4XvecFQ_G3yAPeGrCAxBuG45UiHdA6ZUMVI5QTVBQlI3WkpSTDdZT0ZFUDNSRExCWC4u&r23e1b3fc0d104c78b6de275b04945531=%22I%20need%20account%20approval%22"
     },
     {
       number: "2",
@@ -109,15 +109,15 @@ export default function MakeYourOwnPage() {
             Make Your Own Digital Project
           </h1>
           <p className="text-lg md:text-xl text-white/90 mb-6 leading-relaxed max-w-3xl mx-auto">
-            Create digital collections and online exhibitions using Omeka
+            Create digital collections and online exhibitions using our tools
           </p>
           <Button 
             size="lg" 
             className="bg-white text-[#0d5850] hover:bg-gray-100 text-base px-8 py-5 rounded-full font-bold"
             asChild
           >
-            <a href="mailto:kcarpenter@email.wcu.edu">
-              Request an Account
+            <a href="https://forms.cloud.microsoft/r/XWNGMHkd0P" target="_blank" rel="noopener noreferrer">
+              Submit a Request
               <ArrowRight className="ml-2" />
             </a>
           </Button>
@@ -196,16 +196,16 @@ export default function MakeYourOwnPage() {
                 Ready to Begin?
               </h3>
               <p className="text-base text-white/90 mb-6 max-w-2xl mx-auto">
-                Contact our Digital Humanities Coordinator: <strong>kcarpenter@email.wcu.edu</strong>
+                Click the button below to submit a request, and we'll be with you as soon as possible.
               </p>
               <Button 
                 size="lg"
                 className="bg-white text-[#0d5850] hover:bg-gray-100 rounded-full text-base px-8 py-5 font-bold shadow-xl"
                 asChild
               >
-                <a href="mailto:kcarpenter@email.wcu.edu">
-                  Send Email
-                  <Mail className="ml-2" />
+                <a href="https://forms.cloud.microsoft/r/XWNGMHkd0P" target="_blank" rel="noopener noreferrer">
+                  Submit a Form
+                  <ExternalLink className="ml-2" />
                 </a>
               </Button>
             </CardContent>
@@ -214,7 +214,7 @@ export default function MakeYourOwnPage() {
       </section>
 
       {/* What is Omeka Section - Side by Side */}
-      <section className="py-15 px-4 g-gradient-to-b from-[#E5E6BD] to-white">
+      <section className="py-15 px-4 g-gradient-to-b from-[#E5E6BD] to-white" id="tools-we-use-section">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
             <h2 className="text-4xl md:text-5xl font-black text-[#2C1B39] mb-4">
@@ -254,9 +254,9 @@ export default function MakeYourOwnPage() {
               className="bg-white text-[#0d5850] hover:bg-gray-100 text-base px-8 py-5 rounded-full font-bold shadow-xl"
               asChild
             >
-              <a href="mailto:kcarpenter@email.wcu.edu">
-                Request an Account
-                <Mail className="ml-2" />
+              <a href="https://forms.cloud.microsoft/r/XWNGMHkd0P" target="_blank" rel="noopener noreferrer">
+                Submit a Request
+                <ExternalLink className="ml-2" />
               </a>
             </Button>
             <Button 
