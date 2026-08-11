@@ -6,11 +6,12 @@ import { Sparkles, ArrowRight, BookOpen, ExternalLink, ChevronLeft, ChevronRight
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { ProjectSection } from '@/components/ui/project-section';
-import {knightLabTimelineProjects} from '@/project-data/knightlabTimelineProjects';
 import {omekaProjects} from '@/project-data/omekaProjects';
-import {wordPressArticles} from '@/project-data/wordpressArticles';
-import {mappingProjects} from '@/project-data/mappingProjects';
-import {ourWebsites} from '@/project-data/ourWebsites';
+import {digitalArchivesProjects} from '@/project-data/digitalArchives';
+import {educationalProjects} from '@/project-data/educational';
+import {environmentalStudiesProjects} from '@/project-data/environmentalStudies';
+import {historicalMappingProjects} from '@/project-data/historicalMapping';
+import {wcuHistoryProjects} from '@/project-data/wcuHistory';
 import Link from "next/link";
 
 
@@ -114,11 +115,12 @@ export default function AllProjectsPage() {
                             >
                                 <span className="shrink-0 text-sm font-bold text-[#0d5850] pr-1 hidden sm:inline">Jump to:</span>
                                 {[
-                                    { id: 'our-websites', label: 'Our Websites' },
+                                    { id: 'digital-archives', label: 'Digital Archives' },
+                                    { id: 'educational-projects', label: 'Educational Projects' },
+                                    { id: 'environmental-studies', label: 'Environmental Studies' },
                                     { id: 'omeka-projects', label: 'Omeka Projects' },
-                                    { id: 'timelinejs-projects', label: 'TimelineJS' },
-                                    { id: 'mapping-projects', label: 'Mapping' },
-                                    { id: 'wordpress-articles', label: 'WordPress Articles' },
+                                    { id: 'historical-mapping', label: 'Historical Mapping' },
+                                    { id: 'wcu-history', label: 'WCU History' }
                                 ].map((section) => (
                                     <button
                                         key={section.id}
@@ -143,8 +145,16 @@ export default function AllProjectsPage() {
                     </div>
                 </nav>
 
-                <section className="py-24 px-4 scroll-mt-36 bg-gradient-to-b from-[#E5E6BD] to-white" id="our-websites">
-                    <ProjectSection projectList={ourWebsites} header="Our Websites" subheader="View websites made within our Digital Humanities department, showcasing the history of our community." />
+                <section className="py-24 px-4 scroll-mt-36 bg-gradient-to-b from-[#E5E6BD] to-white" id="digital-archives">
+                    <ProjectSection projectList={digitalArchivesProjects} header="Digital Archives Projects" subheader="View websites made within our Digital Humanities department, showcasing important historical documents." />
+                </section>
+
+                <section className="py-24 px-4 scroll-mt-36 bg-gradient-to-b from-[#E5E6BD] to-white" id="educational-projects">
+                    <ProjectSection projectList={educationalProjects} header="Educational Projects" subheader="View our projects created to offer an interactive way to explore historical archives and educational content." />
+                </section>
+
+                <section className="py-24 px-4 scroll-mt-36 bg-gradient-to-b from-[#E5E6BD] to-white" id="environmental-studies">
+                    <ProjectSection projectList={environmentalStudiesProjects} header="Environmental Studies Projects" subheader="View our projects related to environmental studies, showcasing the intersection of digital humanities and environmental research." />
                 </section>
 
                 <section className="py-24 px-4 scroll-mt-36 bg-gradient-to-b from-[#E5E6BD] to-white" id="omeka-projects">
@@ -156,16 +166,12 @@ export default function AllProjectsPage() {
                     </div>
                 </section>
 
-                <section className="py-24 px-4 scroll-mt-36 bg-gradient-to-b from-[#E5E6BD] to-white" id="timelinejs-projects">
-                    <ProjectSection projectList={knightLabTimelineProjects} header="TimelineJS Projects" subheader="View our projects created through TimelineJS, offering an interactive way to explore historical archives and educational content." />
+                <section className="py-24 px-4 scroll-mt-36 bg-gradient-to-b from-[#E5E6BD] to-white" id="historical-mapping">
+                    <ProjectSection projectList={historicalMappingProjects} header="Historical Mapping Projects" subheader="Explore our historical mapping projects that visualize the past in innovative ways, made through StoryMaps and History Pin." />
                 </section>
 
-                <section className="py-24 px-4 scroll-mt-36 bg-gradient-to-b from-[#E5E6BD] to-white" id="mapping-projects">
-                    <ProjectSection projectList={mappingProjects} header="Historical Mapping Projects" subheader="Explore our historical mapping projects that visualize the past in innovative ways, made through StoryMaps and History Pin." />
-                </section>
-
-                <section className="py-24 px-4 scroll-mt-36 bg-gradient-to-b from-[#E5E6BD] to-white" id="wordpress-articles">
-                    <ProjectSection projectList={wordPressArticles} header="WordPress Articles" subheader="Read our latest articles and blog posts about digital humanities and related topics." />
+                <section className="py-24 px-4 scroll-mt-36 bg-gradient-to-b from-[#E5E6BD] to-white" id="wcu-history">
+                    <ProjectSection projectList={wcuHistoryProjects} header="WCU History Projects" subheader="Explore our projects that highlight the history of Western Carolina University, showcasing the institution's evolution over time." />
                 </section>
             </main>
         </div>
