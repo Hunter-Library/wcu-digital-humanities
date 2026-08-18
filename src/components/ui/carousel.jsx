@@ -78,7 +78,7 @@ export function Carousel() {
     "tipBlurb": "About the Platform",
     "title": "What is Storymap?",
     "linkTitle": "View our StoryMap Projects",
-    "linkHref": "/all-projects#mapping-projects",
+    "linkHref": "/all-projects#historical-mapping",
 
     "features": ["Easy-to-use content management system",
                 "Beautiful, customizable themes",
@@ -94,7 +94,7 @@ export function Carousel() {
     "tipBlurb": "About the Platform",
     "title": "What is TimelineJS?",
     "linkTitle": "View our TimelineJS Projects",
-    "linkHref": "/all-projects#timelinejs-projects",
+    "linkHref": "/all-projects#educational-projects",
 
     "features": ["Easy-to-use content management system",
                 "Beautiful, customizable themes",
