@@ -7,7 +7,10 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { TopNav } from '@/components/ui/topnav';
 import { useScrollToSection } from '@/hooks/useScrollToSection';
 import { Carousel } from '@/components/ui/carousel';
+import DropdownMenu from '@/components/ui/dropdownmenu';
 import { Suspense } from 'react';
+import { tools } from '@/project-data/tools';
+import { type } from 'node:os';
 
 function MakeYourOwnContent() {
   useScrollToSection();
@@ -226,9 +229,19 @@ function MakeYourOwnContent() {
             </p>
           </div>
         </div>
-        <Carousel/>
+
+        <Carousel tools={tools}/>
+
+        <div>
+          {
+            tools.map((item, idx) => (
+                <DropdownMenu key={idx}
+                tipBlurb={item.tipBlurb} title={item.title} linkTitle={item.linkTitle} linkHref={item.linkHref} features={item.features} infoSections={item.infoSections}/>  
+              )
+            )
+          }
+        </div>
       </section>
-      
 
       {/* CTA Section - More Engaging */}
       <section className="py-20 px-4 relative overflow-hidden bg-[#0d5850]">
