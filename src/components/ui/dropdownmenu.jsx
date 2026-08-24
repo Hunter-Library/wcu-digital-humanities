@@ -2,29 +2,44 @@
 
 import { ExternalLink, CheckCircle2 } from "lucide-react"
 import { Button } from "./button"
-
-function DisplayDropdown(div_id) {
-    const dropdownDiv = document.getElementById(div_id);
-
-    dropdownDiv.shouldDisplay = !dropdownDiv.shouldDisplay;
-
-    if(dropdownDiv.shouldDisplay) {
-        dropdownDiv.className = "";
-    } else {
-        dropdownDiv.className = "hidden";
-    }
-}
+import { useRef, useState } from "react";
 
 function DropdownMenu(props) {
-    const {uniqueId, features, title, infoSections, linkTitle, linkHref} = props;
+    const {features, title, infoSections, linkTitle, linkHref} = props;
+
+    const [isInfoExpanded, setIsInfoExpanded] = useState(false);
+    const [isFeaturesExpanded, setIsFeaturesExpanded] = useState(false);
+
+    const infoDropdown = useRef();
+    const featuresDropdown = useRef();
+
+    const expandInfoDropdown = () => {
+        if(!isInfoExpanded) {
+            infoDropdown.current.className = "";
+        } else {
+            infoDropdown.current.className = "hidden";
+        }
+
+        setIsInfoExpanded(!isInfoExpanded);
+    }
+
+    const expandFeaturesDropdown = () => {
+        if(!isFeaturesExpanded) {
+            featuresDropdown.current.className = "";
+        } else {
+            featuresDropdown.current.className = "hidden";
+        }
+
+        setIsFeaturesExpanded(!isFeaturesExpanded);
+    }
 
     return(
         <section className="md:hidden">
-            <Button className="block" onClick={DisplayDropdown("infoSections-" + uniqueId.toString())}>
+            <Button className="block" onClick={expandInfoDropdown}>
                 {title}
             </Button>
             
-            <div id={"infoSections-" + {uniqueId}} shouldDisplay={false}>
+            <div className="hidden" ref={infoDropdown}>
                 {infoSections.map((infoSection, idx) => (
                     <p key={idx}>
                         {infoSection}
@@ -33,17 +48,19 @@ function DropdownMenu(props) {
                 }
             </div>
             
-            <Button className="block">
+            <Button className="block" onClick={expandFeaturesDropdown}>
                 Platform Features
             </Button>
 
-            <ul className="list-disc">
-                {features.map((feature, idx) => (
+            <div className="hidden" ref={featuresDropdown}>
+                <ul className="list-disc" ref={featuresDropdown}>
+                    {features.map((feature, idx) => (
                     <li key={idx}>
                         {feature}
                     </li>
                 ))}
-            </ul>
+                </ul>
+            </div>
 
             <Button 
                 size="lg"
