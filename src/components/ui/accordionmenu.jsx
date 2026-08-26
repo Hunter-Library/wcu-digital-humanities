@@ -1,49 +1,76 @@
 "use client"
 
 import { ExternalLink, CheckCircle2, ChevronDown } from "lucide-react"
-import { Button } from "./button"
+import { Button, buttonVariants } from "./button"
 import { useState } from "react";
 import clsx from "clsx";
+import { info } from "node:console";
 
 function AccordionMenu(props) {
-    const {features, title, infoSections, linkTitle, linkHref} = props;
+    const {toolName, features, title, infoSections, linkTitle, linkHref} = props;
 
     const [isInfoExpanded, setIsInfoExpanded] = useState(false);
     const [isFeaturesExpanded, setIsFeaturesExpanded] = useState(false);
 
     return(
-        <section className="md:hidden mb-4 border-2 border-solid">
+        <section className="md:hidden mb-3 border-2 border-solid border-[#dbdbdb]">
+            <div className="flex justify-around bg-[#dbdbdb] items-center">
+                <h2 className="text-md font-black text-[#2C1B39]">{toolName}</h2>
+            </div>
+            
             <Button variant="outline" className="block w-full text-left rounded-none" onClick={() => setIsInfoExpanded(!isInfoExpanded)}>
-                <div className="flex justify-between">
+                <div className="flex items-center justify-between">
                     <h2 className="text-md font-black text-[#2C1B39]">{title}</h2>
                     <ChevronDown size={16}></ChevronDown>
                 </div>
             </Button>
             
             <div className={clsx("bg-gradient-to-br from-[#DBF0F4] to-[#E5E6BD] border-0 shadow-xl p-4", {"hidden" : !isInfoExpanded})}>
-                {infoSections.map((infoSection, idx) => (
+{/*                 {infoSections.map((infoSection, idx) => (
                     <p className="text-base text-[#2C1B39]/80 leading-relaxed mb-4" key={idx}>
                         {infoSection}
                     </p>
                 ))
-                }
+                } */}
 
-                <Button 
-                    size="lg"
-                    variant="outline"
-                    className="border-[#0d5850] text-[#0d5850] hover:bg-[#0d5850] hover:text-white rounded-none text-base font-bold w-full mt-4"
-                    asChild
-                    >
+                {infoSections.map((infoSection, idx) => {
+                    let section = infoSection;
 
-                    <a href={linkHref} rel="noopener noreferrer">
-                        {linkTitle}
-                        <ExternalLink />
-                    </a>
-                </Button>
+                    if(idx===1) {
+                        return(
+                            <p className="text-base text-[#2C1B39]/80 leading-relaxed mb-4" key={idx}>
+                                {infoSection}
+
+                                <Button 
+                                    size="lg"
+                                    variant="outline"
+                                    className="border-[#0d5850] text-[#0d5850] hover:bg-[#0d5850] hover:text-white rounded-none text-base font-bold w-full mt-4"
+                                    asChild
+                                    >
+
+                                    <a href={linkHref} rel="noopener noreferrer">
+                                        {linkTitle}
+                                        <ExternalLink />
+                                    </a>
+                                </Button>
+                            </p>
+                        )
+                    } else {
+                        return(
+                             <p className="text-base text-[#2C1B39]/80 leading-relaxed mb-4" key={idx}>
+                                {infoSection}
+                            </p>
+                        )
+                    }
+                })}
+
+                <p className="text-base text-[#2C1B39]/80 leading-relaxed mb-4" key={idx}>
+                    {infoSection}
+                </p>
             </div>
             
             <Button variant="outline" className="block w-full text-left rounded-none" onClick={() => setIsFeaturesExpanded(!isFeaturesExpanded)}>
-                <div className="flex justify-between">
+                <div className="flex items-center justify-between">
                     <h2 className="text-md font-black text-[#2C1B39]">Platform Features</h2>
                     <ChevronDown size={16}></ChevronDown>
                 </div>

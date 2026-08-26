@@ -1,5 +1,6 @@
 export const tools = [
     {
+        "toolName": "Omeka",
         "tipBlurb": "About the Platform",
         "title": "What is Omeka?",
         "linkTitle": "View our Omeka Projects",
@@ -16,8 +17,9 @@ export const tools = [
                         "Whether you're a faculty member, student, or community partner, Omeka provides the tools you need to share your research and cultural heritage with the world."]
     },
     {
+        "toolName": "StoryMap",
         "tipBlurb": "About the Platform",
-        "title": "What is Storymap?",
+        "title": "What is StoryMap?",
         "linkTitle": "View our StoryMap Projects",
         "linkHref": "/all-projects#historical-mapping",
 
@@ -32,6 +34,7 @@ export const tools = [
                         "Whether you're a faculty member, student, or community partner, Storymap provides the tools you need to share your research and cultural heritage with the world."]
     },
     {
+        "toolName": "TimelineJS",
         "tipBlurb": "About the Platform",
         "title": "What is TimelineJS?",
         "linkTitle": "View our TimelineJS Projects",

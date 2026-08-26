@@ -233,7 +233,7 @@ function MakeYourOwnContent() {
           {
             tools.map((item, idx) => (
                 <AccordionMenu key={idx}
-                tipBlurb={item.tipBlurb} title={item.title} linkTitle={item.linkTitle} linkHref={item.linkHref} features={item.features} infoSections={item.infoSections}/>  
+                toolName={item.toolName} tipBlurb={item.tipBlurb} title={item.title} linkTitle={item.linkTitle} linkHref={item.linkHref} features={item.features} infoSections={item.infoSections}/>  
               )
             )
           }
