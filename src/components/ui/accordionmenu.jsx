@@ -4,7 +4,6 @@ import { ExternalLink, CheckCircle2, ChevronDown } from "lucide-react"
 import { Button, buttonVariants } from "./button"
 import { useState } from "react";
 import clsx from "clsx";
-import { info } from "node:console";
 
 function AccordionMenu(props) {
     const {toolName, features, title, infoSections, linkTitle, linkHref} = props;
@@ -26,47 +25,31 @@ function AccordionMenu(props) {
             </Button>
             
             <div className={clsx("bg-gradient-to-br from-[#DBF0F4] to-[#E5E6BD] border-0 shadow-xl p-4", {"hidden" : !isInfoExpanded})}>
-{/*                 {infoSections.map((infoSection, idx) => (
-                    <p className="text-base text-[#2C1B39]/80 leading-relaxed mb-4" key={idx}>
-                        {infoSection}
-                    </p>
+                {infoSections.map((infoSection, idx) => (
+                    <div key={idx}>
+                        <p className="text-base text-[#2C1B39]/80 leading-relaxed mb-2">
+                            {infoSection}
+                        </p>
+
+                        {(idx === 0) ?
+                            <Button 
+                                size="lg"
+                                variant="outline"
+                                className="border-[#0d5850] text-[#0d5850] hover:bg-[#0d5850] hover:text-white rounded-none text-base font-bold w-full mb-2"
+                                asChild
+                                >
+
+                                <a href={linkHref} rel="noopener noreferrer">
+                                    {linkTitle}
+                                    <ExternalLink />
+                                </a>
+                            </Button>
+                        :
+                            null       
+                        }
+                    </div>
                 ))
-                } */}
-
-                {infoSections.map((infoSection, idx) => {
-                    let section = infoSection;
-
-                    if(idx===1) {
-                        return(
-                            <p className="text-base text-[#2C1B39]/80 leading-relaxed mb-4" key={idx}>
-                                {infoSection}
-
-                                <Button 
-                                    size="lg"
-                                    variant="outline"
-                                    className="border-[#0d5850] text-[#0d5850] hover:bg-[#0d5850] hover:text-white rounded-none text-base font-bold w-full mt-4"
-                                    asChild
-                                    >
-
-                                    <a href={linkHref} rel="noopener noreferrer">
-                                        {linkTitle}
-                                        <ExternalLink />
-                                    </a>
-                                </Button>
-                            </p>
-                        )
-                    } else {
-                        return(
-                             <p className="text-base text-[#2C1B39]/80 leading-relaxed mb-4" key={idx}>
-                                {infoSection}
-                            </p>
-                        )
-                    }
-                })}
-
-                <p className="text-base text-[#2C1B39]/80 leading-relaxed mb-4" key={idx}>
-                    {infoSection}
-                </p>
+                }
             </div>
             
             <Button variant="outline" className="block w-full text-left rounded-none" onClick={() => setIsFeaturesExpanded(!isFeaturesExpanded)}>
@@ -77,15 +60,11 @@ function AccordionMenu(props) {
             </Button>
 
             <div className={clsx("bg-gradient-to-br from-[#DBF0F4] to-[#E5E6BD] border-0 shadow-xl p-4", {"hidden" : !isFeaturesExpanded})}>
-                <ul className="list-none space-y-2">
+                <ul className="list-none">
                     {features.map((feature, idx) => (
-                    <li className="flex flex-row gap-3" key={idx}>
-                        <div className="w-6 h-6 rounded-full bg-[#26B6A2] flex items-center justify-center flex-shrink-0">
-                            <CheckCircle2 size={16} color="white" />
-                        </div>
-                        <span className="text-sm text-[#2C1B39]/90 leading-relaxed">
+                    <li className="flex flex-row gap-3 justify-start items-center border-b-2 border-solid border-[#bfbfbf] py-2" key={idx}>
+                            <CheckCircle2 size={16} color="white" className="w-6 h-6 rounded-full bg-[#26B6A2] flex items-center justify-between flex-shrink-0" />
                             {feature}
-                        </span>
                     </li>
                 ))}
                 </ul>
