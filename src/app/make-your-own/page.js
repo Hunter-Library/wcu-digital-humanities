@@ -218,10 +218,10 @@ function MakeYourOwnContent() {
       </section>
 
       {/* What is Omeka Section - Side by Side */}
-      <section className="py-15 px-4 g-gradient-to-b from-[#E5E6BD] to-white" id="tools-we-use-section">
+      <section className="px-4 g-gradient-to-b from-[#E5E6BD] to-white" id="tools-we-use-section">
         <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-black text-[#2C1B39] mb-4">
+          <div className="text-center">
+            <h2 className="text-4xl md:text-5xl font-black text-[#2C1B39] mt-4 mb-4">
               The Tools We Use
             </h2>
           </div>
