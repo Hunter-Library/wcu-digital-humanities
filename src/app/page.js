@@ -74,6 +74,7 @@ function HomeContent() {
               muted
               playsInline
               className="w-full h-full object-cover"
+              aria-label="Three people hiking a mountain trail"
             >
               <source src="/hero-video.mp4" type="video/mp4" />
             </video>
