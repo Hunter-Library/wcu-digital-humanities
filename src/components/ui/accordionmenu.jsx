@@ -62,10 +62,19 @@ function AccordionMenu(props) {
             <div className={clsx("bg-gradient-to-br from-[#DBF0F4] to-[#E5E6BD] border-0 shadow-xl p-4", {"hidden" : !isFeaturesExpanded})}>
                 <ul className="list-none">
                     {features.map((feature, idx) => (
-                    <li className="flex flex-row gap-3 justify-start items-center border-b-2 border-solid border-[#bfbfbf] py-2" key={idx}>
-                            <CheckCircle2 size={16} color="white" className="w-6 h-6 rounded-full bg-[#26B6A2] flex items-center justify-between flex-shrink-0" />
-                            {feature}
-                    </li>
+                        <div key={idx}>
+                            {(idx != (features.length - 1)) ?
+                                <li className="flex flex-row gap-3 justify-start items-center border-b-2 border-solid border-[#bfbfbf] py-2" key={idx}>
+                                    <CheckCircle2 size={16} color="white" className="w-6 h-6 rounded-full bg-[#26B6A2] flex items-center justify-between flex-shrink-0" />
+                                    {feature}
+                                </li>
+                                :
+                                <li className="flex flex-row gap-3 justify-start items-center py-2" key={idx}>
+                                    <CheckCircle2 size={16} color="white" className="w-6 h-6 rounded-full bg-[#26B6A2] flex items-center justify-between flex-shrink-0" />
+                                    {feature}
+                                </li>
+                            }
+                        </div>
                 ))}
                 </ul>
             </div>
