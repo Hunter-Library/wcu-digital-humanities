@@ -7,7 +7,10 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { TopNav } from '@/components/ui/topnav';
 import { useScrollToSection } from '@/hooks/useScrollToSection';
 import { Carousel } from '@/components/ui/carousel';
+import AccordionMenu from '@/components/ui/accordionmenu';
 import { Suspense } from 'react';
+import { tools } from '@/project-data/tools';
+import { type } from 'node:os';
 
 function MakeYourOwnContent() {
   useScrollToSection();
@@ -221,14 +224,21 @@ function MakeYourOwnContent() {
             <h2 className="text-4xl md:text-5xl font-black text-[#2C1B39] mb-4">
               The Tools We Use
             </h2>
-            <p className="text-lg text-[#2C1B39]/70 max-w-2xl mx-auto">
-              Use the left and right arrows to scroll through the platforms you could use to create your own digital project.
-            </p>
           </div>
         </div>
-        <Carousel/>
+
+        <Carousel tools={tools}/>
+
+        <div>
+          {
+            tools.map((item, idx) => (
+                <AccordionMenu key={idx}
+                toolName={item.toolName} tipBlurb={item.tipBlurb} title={item.title} linkTitle={item.linkTitle} linkHref={item.linkHref} features={item.features} infoSections={item.infoSections}/>  
+              )
+            )
+          }
+        </div>
       </section>
-      
 
       {/* CTA Section - More Engaging */}
       <section className="py-20 px-4 relative overflow-hidden bg-[#0d5850]">
