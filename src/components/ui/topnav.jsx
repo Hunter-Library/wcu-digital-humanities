@@ -107,8 +107,8 @@ export function TopNav({ activeTab, onUseEffect }) {
                                     <Button
                                         key={item.id}
                                         variant="ghost"
-                                        className={BASE_CLASSES}
-                                        onClick={() => { document.getElementById(item.id)?.scrollIntoView({ behavior: 'smooth' }) }}>
+                                        className={clsx(BASE_CLASSES, "bg-[#26B6A2] text-white")}
+                                        onClick={() => {document.getElementById(item.id)?.scrollIntoView({ behavior: 'smooth' })}}>
                                         {item.label}
                                     </Button>
                                     :
@@ -139,68 +139,68 @@ export function TopNav({ activeTab, onUseEffect }) {
             </div>
         </nav>
 
-        <div className="md:hidden">
-                <div
-                    onClick={closeMenu}
-                    aria-hidden="true"
-                    className={`fixed inset-0 z-[55] bg-[#2C1B39]/60 backdrop-blur-sm transition-opacity duration-300 motion-reduce:transition-none ${open ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'}`}
-                />
+        <nav className="md:hidden">
+            <div
+                onClick={closeMenu}
+                aria-hidden="true"
+                className={`fixed inset-0 z-[55] bg-[#2C1B39]/60 backdrop-blur-sm transition-opacity duration-300 motion-reduce:transition-none ${open ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'}`}
+            />
 
-                <div
-                    ref={panelRef}
-                    id="mobile-menu"
-                    role="dialog"
-                    aria-modal="true"
-                    aria-label="Main menu"
-                    onKeyDown={handlePanelKeyDown}
-                    className={`fixed top-0 right-0 z-[60] h-full w-4/5 max-w-xs flex flex-col bg-gradient-to-b from-[#0d5850] to-[#2C1B39] shadow-2xl transition-transform duration-300 ease-out motion-reduce:transition-none ${open ? 'translate-x-0' : 'translate-x-full'}`}
-                >
-                    <div className="flex items-center justify-between px-5 h-20 border-b border-white/15">
-                        <div className="flex items-center gap-2">
-                            <div className="w-9 h-9 rounded-lg flex items-center justify-center bg-white/15">
-                                <Sparkles size={20} color="white" />
-                            </div>
-                            <div>
-                                <p className="text-base font-bold leading-tight text-white">Digital Humanities</p>
-                                <p className="text-xs text-white/60">WCU</p>
-                            </div>
+            <div
+                ref={panelRef}
+                id="mobile-menu"
+                role="dialog"
+                aria-modal="true"
+                aria-label="Main menu"
+                onKeyDown={handlePanelKeyDown}
+                className={`fixed top-0 right-0 z-[60] h-full w-4/5 max-w-xs flex flex-col bg-gradient-to-b from-[#0d5850] to-[#2C1B39] shadow-2xl transition-transform duration-300 ease-out motion-reduce:transition-none ${open ? 'translate-x-0' : 'translate-x-full'}`}
+            >
+                <div className="flex items-center justify-between px-5 h-20 border-b border-white/15">
+                    <div className="flex items-center gap-2">
+                        <div className="w-9 h-9 rounded-lg flex items-center justify-center bg-white/15">
+                            <Sparkles size={20} color="white" />
                         </div>
-                        <button
-                            ref={closeBtnRef}
-                            onClick={closeMenu}
-                            aria-label="Close navigation menu"
-                            className="p-2 rounded-lg text-white hover:bg-white/10 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DAF55B]"
-                        >
-                            <X size={24} />
-                        </button>
+                        <div>
+                            <p className="text-base font-bold leading-tight text-white">Digital Humanities</p>
+                            <p className="text-xs text-white/60">WCU</p>
+                        </div>
                     </div>
-
-                    {/* MOBILE NAVIGATION BAR */}
-                        <ul aria-label="Primary" className="hidden md:flex space-x-1">
-                            {NAV_ITEMS.map((item, idx) => (
-                                <li key={idx}>
-                                    {(currentPath === item.href) ? 
-                                        <Button
-                                            key={item.id}
-                                            variant="ghost"
-                                            className={BASE_CLASSES}
-                                            onClick={() => { document.getElementById(item.id)?.scrollIntoView({ behavior: 'smooth' }) }}>
-                                            {item.label}
-                                        </Button>
-                                        :
-                                        <Button asChild key={item.id}
-                                            variant="ghost"
-                                            className={BASE_CLASSES}>
-                                            <Link href={item.href}>
-                                            {item.label}
-                                            </Link>
-                                        </Button>
-                                    }
-                                </li>
-                        ))}
-                    </ul>
+                    <button
+                        ref={closeBtnRef}
+                        onClick={closeMenu}
+                        aria-label="Close navigation menu"
+                        className="p-2 rounded-lg text-white hover:bg-white/10 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DAF55B]"
+                    >
+                        <X size={24} />
+                    </button>
                 </div>
+
+                {/* MOBILE NAVIGATION BAR */}
+                    <ul aria-label="Primary" className="space-y-1">
+                        {NAV_ITEMS.map((item, idx) => (
+                            <li key={idx}>
+                                {(currentPath === item.href) ? 
+                                    <Button
+                                        key={item.id}
+                                        variant="ghost"
+                                        className={clsx(BASE_CLASSES_MOBILE, "bg-white/10 border-l-4 border-[#DAF55B]")}
+                                        onClick={() => { document.getElementById(item.id)?.scrollIntoView({ behavior: 'smooth' }) }}>
+                                        {item.label}
+                                    </Button>
+                                    :
+                                    <Button asChild key={item.id}
+                                        variant="ghost"
+                                        className={BASE_CLASSES_MOBILE}>
+                                        <Link href={item.href}>
+                                        {item.label}
+                                        </Link>
+                                    </Button>
+                                }
+                            </li>
+                    ))}
+                </ul>
             </div>
-        </div>
+        </nav>
+    </div>
     );
 }
