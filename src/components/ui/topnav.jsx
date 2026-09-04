@@ -5,13 +5,17 @@ import { Menu, X, Sparkles } from 'lucide-react';
 import Link from 'next/link';
 import { Button } from "@/components/ui/button";
 import { usePathname } from "next/navigation";
+import clsx from 'clsx';
 
 const NAV_ITEMS = [
-    { label: 'Home', id: 'home', href: '/?section=home' },
-    { label: 'About', id: 'about-section', href: '/?section=about-section' },
-    { label: 'All Projects', id: 'our-work-section', href: '/all-projects' },
-    { label: 'Make Your Own', id: 'make-your-own', href: '/make-your-own?section=make-your-own' },
+    { label: 'Home', href: '/' },
+    { label: 'About', href: '/about' },
+    { label: 'All Projects', href: '/all-projects' },
+    { label: 'Make Your Own', href: '/make-your-own' },
 ];
+
+const BASE_CLASSES = "rounded-full font-semibold hover:bg-[#26B6A2] hover:text-white transition-all cursor-pointer";
+const BASE_CLASSES_MOBILE = "flex items-center w-full px-4 py-3.5 rounded-xl text-lg font-semibold text-white transition-colors hover:bg-white/10 active:bg-[#DAF55B] active:text-[#2C1B39] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DAF55B]";
 
 export function TopNav({ activeTab, onUseEffect }) {
 
@@ -77,7 +81,7 @@ export function TopNav({ activeTab, onUseEffect }) {
     };
 
     return (
-        <>
+        <div>
         <nav className={`fixed w-full top-0 z-50 transition-all duration-300 ${scrollY > 50 ? 'bg-white/95 backdrop-blur-md shadow-lg' : 'bg-white/80 backdrop-blur-sm'}`}>
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="flex justify-between items-center h-20">
@@ -95,30 +99,29 @@ export function TopNav({ activeTab, onUseEffect }) {
                         </div>
                     </a>
 
-                    <div className="hidden md:flex space-x-1">
-                        {NAV_ITEMS.map((item) => {
-                            const topLevelHref = item.href.split("?")[0];
-
-                            if (currentPath === topLevelHref) {
-                                return <Button
-                                    key={item.id}
-                                    variant="ghost"
-                                    className="rounded-full font-semibold hover:bg-[#26B6A2] hover:text-white transition-all cursor-pointer"
-                                    onClick={() => { document.getElementById(item.id)?.scrollIntoView({ behavior: 'smooth' }) }}>
-                                    {item.label}
-                                </Button>
-                            }
-                            else {
-                                return <Button asChild key={item.id}
-                                    variant="ghost"
-                                    className="rounded-full font-semibold hover:bg-[#26B6A2] hover:text-white transition-all cursor-pointer">
-                                    <Link href={item.href}>
+                    {/* DESKTOP NAVIGATION BAR */}
+                    <div aria-label="Primary" className="hidden md:flex space-x-1">
+                        {NAV_ITEMS.map((item, idx) => (
+                            <span key={idx}>
+                                {(currentPath === item.href) ? 
+                                    <Button
+                                        key={item.id}
+                                        variant="ghost"
+                                        className={BASE_CLASSES}
+                                        onClick={() => { document.getElementById(item.id)?.scrollIntoView({ behavior: 'smooth' }) }}>
                                         {item.label}
-                                    </Link>
-                                </Button>
-                            }
-                        }
-                        )}
+                                    </Button>
+                                    :
+                                    <Button asChild key={item.id}
+                                        variant="ghost"
+                                        className={BASE_CLASSES}>
+                                        <Link href={item.href}>
+                                        {item.label}
+                                        </Link>
+                                    </Button>
+                                    }
+                            </span>
+                        ))}
                     </div>
 
                     <button
@@ -172,45 +175,32 @@ export function TopNav({ activeTab, onUseEffect }) {
                         </button>
                     </div>
 
-                    <nav aria-label="Primary" className="flex-1 overflow-y-auto px-4 py-6">
-                        <ul className="space-y-2">
-                            {NAV_ITEMS.map((item) => {
-                                const topLevelHref = item.href.split("?")[0];
-                                const isCurrent = currentPath === topLevelHref;
-                                const baseClasses = "flex items-center w-full px-4 py-3.5 rounded-xl text-lg font-semibold text-white transition-colors hover:bg-white/10 active:bg-[#DAF55B] active:text-[#2C1B39] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DAF55B]";
-
-                                if (isCurrent) {
-                                    return (
-                                        <li key={item.id}>
-                                            <button
-                                                aria-current="page"
-                                                onClick={() => {
-                                                    document.getElementById(item.id)?.scrollIntoView({ behavior: 'smooth' });
-                                                    closeMenu();
-                                                }}
-                                                className={`${baseClasses} bg-white/10 border-l-4 border-[#DAF55B]`}
-                                            >
-                                                {item.label}
-                                            </button>
-                                        </li>
-                                    );
-                                }
-                                return (
-                                    <li key={item.id}>
-                                        <Link
-                                            href={item.href}
-                                            onClick={closeMenu}
-                                            className={baseClasses}
-                                        >
+                    {/* MOBILE NAVIGATION BAR */}
+                        <ul aria-label="Primary" className="hidden md:flex space-x-1">
+                            {NAV_ITEMS.map((item, idx) => (
+                                <li key={idx}>
+                                    {(currentPath === item.href) ? 
+                                        <Button
+                                            key={item.id}
+                                            variant="ghost"
+                                            className={BASE_CLASSES}
+                                            onClick={() => { document.getElementById(item.id)?.scrollIntoView({ behavior: 'smooth' }) }}>
                                             {item.label}
-                                        </Link>
-                                    </li>
-                                );
-                            })}
-                        </ul>
-                    </nav>
+                                        </Button>
+                                        :
+                                        <Button asChild key={item.id}
+                                            variant="ghost"
+                                            className={BASE_CLASSES}>
+                                            <Link href={item.href}>
+                                            {item.label}
+                                            </Link>
+                                        </Button>
+                                    }
+                                </li>
+                        ))}
+                    </ul>
                 </div>
             </div>
-        </>
+        </div>
     );
 }
