@@ -1,18 +1,15 @@
 'use client'
 
-import React, { Suspense, useState } from 'react';
+import React, { Suspense } from 'react';
 import {ChevronRight, ArrowRight } from 'lucide-react';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
-import { TopNav } from '@/components/ui/topnav';
 import { useScrollToSection } from '@/hooks/useScrollToSection';
 
 function HomeContent() {
 
-  const [activeTab, setActiveTab] = useState(0);
-  const [loading, setLoading] = useState(true);
   const router = useRouter();
 
   useScrollToSection();
@@ -60,9 +57,7 @@ function HomeContent() {
           50% { transform: translateY(-20px); }
         }
       `}</style>
-      
-      <TopNav activeTab={activeTab} onUseEffect={() => setLoading(true)}/>
-      
+            
       <main className="pt-20">
         {/* Hero Section */}
         <section className="relative h-screen flex items-center justify-center overflow-hidden scroll-mt-20 bg-[#0d5850]" id="home">
@@ -250,49 +245,6 @@ function HomeContent() {
             </div>
           </div>
         </section>
-
-        {/* Footer */}
-        <footer className="relative py-20 px-4 overflow-hidden bg-gradient-to-br from-[#26B6A2] to-[#1a9080]">
-          {/* {mounted && (
-            <div className="absolute inset-0 opacity-10">
-              {[...Array(30)].map((_, i) => {
-                const size = Math.random() * 8 + 3; // 3-11vw (responsive to viewport)
-                return (
-                  <div
-                    key={i}
-                    className="absolute rounded-full"
-                    style={{
-                      width: `${size}vw`,
-                      height: `${size}vw`,
-                      left: `${Math.random() * 100}%`,
-                      top: `${Math.random() * 100}%`,
-                      background: 'radial-gradient(circle, #DAF55B, transparent)',
-                      animation: `float ${Math.random() * 15 + 10}s ease-in-out infinite`,
-                      animationDelay: `${Math.random() * 5}s`
-                    }}
-                  />
-                );
-              })}
-            </div>
-          )} */}
-          
-          <div className="max-w-7xl mx-auto text-center relative z-10">
-            <h3 className="text-4xl font-black mb-4 text-white">Get In Touch</h3>
-            <p className="text-xl mb-10 text-white/80">Have a project idea or question? We'd love to hear from you.</p>
-            <Button
-              size="lg"
-              className="bg-white text-[#0d5850] hover:bg-gray-100 rounded-full text-lg px-10 py-6 font-bold"
-              asChild
-            >
-              <a href="https://forms.microsoft.com" target="_blank" rel="noopener noreferrer">
-                Contact Us
-              </a>
-            </Button>
-            <div className="mt-16 text-sm text-white/60">
-              <p>© 2025 Western Carolina University Digital Humanities</p>
-            </div>
-          </div>
-        </footer>
       </main>
     </div>
   );

@@ -17,7 +17,7 @@ const NAV_ITEMS = [
 const BASE_CLASSES = "rounded-full font-semibold hover:bg-[#26B6A2] hover:text-white transition-all cursor-pointer";
 const BASE_CLASSES_MOBILE = "flex items-center w-full px-4 py-3.5 rounded-xl text-lg font-semibold text-white transition-colors hover:bg-white/10 active:bg-[#DAF55B] active:text-[#2C1B39] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DAF55B]";
 
-export function TopNav({ activeTab, onUseEffect }) {
+export function TopNav() {
 
     const [open, setOpen] = useState(false);
     const [scrollY, setScrollY] = useState(0);
@@ -34,8 +34,6 @@ export function TopNav({ activeTab, onUseEffect }) {
         window.addEventListener('scroll', handleScroll);
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
-
-    useEffect(() => { onUseEffect }, [activeTab]);
 
     const openMenu = () => setOpen(true);
     const closeMenu = () => setOpen(false);

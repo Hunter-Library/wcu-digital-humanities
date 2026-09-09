@@ -2,9 +2,7 @@
 
 import React, {useState, useEffect, useRef} from 'react';
 import { TopNav } from '@/components/ui/topnav';
-import { Sparkles, ArrowRight, BookOpen, ExternalLink, ChevronLeft, ChevronRight, ChevronDown, ChevronUp } from 'lucide-react';
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { ChevronLeft, ChevronRight, ChevronDown, ChevronUp } from 'lucide-react';
 import { ProjectSection } from '@/components/ui/project-section';
 import {omekaProjects} from '@/project-data/omekaProjects';
 import {digitalArchivesProjects} from '@/project-data/digitalArchives';
@@ -14,14 +12,7 @@ import {historicalMappingProjects} from '@/project-data/historicalMapping';
 import {wcuHistoryProjects} from '@/project-data/wcuHistory';
 import Link from "next/link";
 
-
-
-
-
-
 export default function AllProjectsPage() {
-    const [activeTab, setActiveTab] = useState(0);
-
     const navScrollRef = useRef(null);
     const [canScrollLeft, setCanScrollLeft] = useState(false);
     const [canScrollRight, setCanScrollRight] = useState(false);
@@ -67,8 +58,6 @@ export default function AllProjectsPage() {
                 50% { transform: translateY(-20px); }
             }
             `}</style>
-              
-            <TopNav activeTab={activeTab} onUseEffect={() => setLoading(true)}/>
 
             <main className="pt-20">
                 <button id="scroll-to-top" title="Back to top" className="fixed hidden bottom-4 right-4 bg-[#0d5850] text-white p-2 rounded-full shadow-lg hover:bg-[#1a9080] border-4 border-white/30 backdrop-blur-md transition-all duration-300 cursor-pointer z-50" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>

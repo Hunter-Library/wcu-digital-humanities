@@ -10,7 +10,6 @@ import { Carousel } from '@/components/ui/carousel';
 import AccordionMenu from '@/components/ui/accordionmenu';
 import { Suspense } from 'react';
 import { tools } from '@/project-data/tools';
-import { type } from 'node:os';
 
 function MakeYourOwnContent() {
   useScrollToSection();
@@ -94,8 +93,6 @@ function MakeYourOwnContent() {
           50% { transform: translateY(-20px); }
         }
       `}</style>
-      
-      <TopNav/>
       
       <main className="pt-20">
       {/* Hero Section - Smaller */}
