@@ -1,10 +1,11 @@
 'use client'
 
 import React, { Suspense, useState } from 'react';
-import {ChevronRight, Sparkles, ArrowRight } from 'lucide-react';
+import {ChevronRight, ArrowRight } from 'lucide-react';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 import { TopNav } from '@/components/ui/topnav';
 import { useScrollToSection } from '@/hooks/useScrollToSection';
 
@@ -81,7 +82,7 @@ function HomeContent() {
             <div className="absolute inset-0 bg-gradient-to-br from-[#26B6A2]/80 via-[#1a9080]/70 to-[#0d5850]/80"></div>
           </div>
           
-          <div className="relative z-10 text-center text-white px-4 max-w-5xl mx-auto">
+          <div className="relative z-10 h-fit text-center text-white px-4 max-w-5xl mx-auto">
             <h2 className="text-4xl sm:text-5xl md:text-7xl font-black mb-6 leading-tight break-words">
               Digital Humanities and Scholarships at
               <br />
@@ -92,16 +93,25 @@ function HomeContent() {
             <p className="text-lg sm:text-xl md:text-2xl max-w-3xl mx-auto mb-12 opacity-90 leading-relaxed">
               A showcase of digital projects from across WCU, and a starting point for your own.
             </p>
-            <div className="flex flex-wrap gap-4 justify-center">
+            <div className="flex flex-col flex-wrap gap-4 justify-center w-fit mx-auto">
               <Button size="lg" className="bg-white text-[#0d5850] hover:bg-gray-100 text-lg px-8 py-6 rounded-full font-bold cursor-pointer" onClick={() => document.getElementById('featured-projects-section')?.scrollIntoView({ behavior: 'smooth' })}>
                 Explore Projects
                 <ChevronRight className="ml-2" />
               </Button>
-              <Button size="lg" variant="outline" className="border-2 border-white/30 bg-white/10 backdrop-blur-md text-white hover:bg-white/20 text-lg px-8 py-6 rounded-full font-bold cursor-pointer" onClick={() => {
-                router.push('/make-your-own');
-              }}>
-                Learn More
-              </Button>
+
+              <div className="flex flex-wrap gap-4 justify-center">
+                <Button asChild size="lg" variant="outline" className="border-2 border-white/30 bg-white/10 backdrop-blur-md text-white hover:bg-white/20 text-lg px-8 py-6 rounded-full font-bold cursor-pointer">
+                  <Link href="/make-your-own">
+                    Make Your Own
+                  </Link>
+                </Button>
+
+                <Button asChild size="lg" variant="outline" className="border-2 border-white/30 bg-white/10 backdrop-blur-md text-white hover:bg-white/20 text-lg px-8 py-6 rounded-full font-bold cursor-pointer">
+                  <Link href="/about">
+                    Learn More
+                  </Link>
+                </Button>
+              </div>
             </div>
           </div>
         </section>

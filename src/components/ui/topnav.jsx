@@ -85,7 +85,7 @@ export function TopNav({ activeTab, onUseEffect }) {
         <nav className={`fixed w-full top-0 z-50 transition-all duration-300 ${scrollY > 50 ? 'bg-white/95 backdrop-blur-md shadow-lg' : 'bg-white/80 backdrop-blur-sm'}`}>
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="flex justify-between items-center h-20">
-                    <a href='/' className="rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#26B6A2] focus-visible:ring-offset-2">
+                    <Link href='/' className="rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#26B6A2] focus-visible:ring-offset-2">
                         <div className="flex-shrink-0 flex items-center gap-2 cursor-pointer">
                             <div className="w-10 h-10 rounded-lg flex items-center justify-center bg-gradient-to-br from-[#26B6A2] to-[#1a9080]">
                                 <Sparkles size={24} color="white" />
@@ -97,7 +97,7 @@ export function TopNav({ activeTab, onUseEffect }) {
                                 <p className="text-xs opacity-60 text-[#2C1B39]">WCU</p>
                             </div>
                         </div>
-                    </a>
+                    </Link>
 
                     {/* DESKTOP NAVIGATION BAR */}
                     <div aria-label="Primary" className="hidden md:flex space-x-1">
@@ -176,7 +176,7 @@ export function TopNav({ activeTab, onUseEffect }) {
                 </div>
 
                 {/* MOBILE NAVIGATION BAR */}
-                    <ul aria-label="Primary" className="space-y-1">
+                    <ul aria-label="Primary" className="space-y-1 mx-5">
                         {NAV_ITEMS.map((item, idx) => (
                             <li key={idx}>
                                 {(currentPath === item.href) ? 
