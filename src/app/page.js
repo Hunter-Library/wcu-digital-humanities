@@ -20,11 +20,11 @@ function HomeContent() {
   const projects = [
     {
       id: 1,
-      title: "Cherokee Dalip",
-      description: "Digital tools and resources supporting the preservation and teaching of the Cherokee language.",
+      title: "Southern Appalachian Digital Collections",
+      description: "A digital collection of historical photographs, documents, and other materials related to the Southern Appalachian region.",
       image: "https://images.unsplash.com/photo-1516979187457-637abb4f9353?w=400&h=300&fit=crop",
       category: "Archive",
-      link: "https://cherokeelanguage.wcu.edu/"
+      link: "https://southernappalachiandigitalcollections.org/"
     },
     {
       id: 2,
