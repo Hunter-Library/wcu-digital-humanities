@@ -22,7 +22,7 @@ function HomeContent() {
       id: 1,
       title: "Southern Appalachian Digital Collections",
       description: "A digital collection of historical photographs, documents, and other materials related to the Southern Appalachian region.",
-      image: "https://images.unsplash.com/photo-1516979187457-637abb4f9353?w=400&h=300&fit=crop",
+      image: "/Images/ProjectCards/sadc-letter.jpg",
       category: "Archive",
       link: "https://southernappalachiandigitalcollections.org/"
     },
@@ -30,15 +30,15 @@ function HomeContent() {
       id: 2,
       title: "Carlyle Letters",
       description: "A digital archive based on the Duke-Edinburgh edition of The Collected Letters of Thomas and Jane Welsh Carlyle.",
-      image: "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=400&h=300&fit=crop",
+      image: "/Images/ProjectCards/CarlyleLetters.png",
       category: "Education",
       link: "https://carlyleletters.wcu.edu/"
     },
     {
       id: 3,
-      title: "Misemer-McFee Letters StoryMap",
+      title: "Misemer-McFee Letters StoryMap on WCU History",
       description: "Interactive mapping project showcasing the historical development of Western North Carolina.",
-      image: "https://images.unsplash.com/photo-1524661135-423995f22d0b?w=400&h=300&fit=crop",
+      image: "/Images/ProjectCards/wcu-history-timeline.png",
       category: "Mapping",
       link: "https://storymaps.arcgis.com/stories/30e7a2078e5249ca8cca1cd1cf2660f2"
     },
@@ -46,7 +46,7 @@ function HomeContent() {
       id: 4,
       title: "Tree Map",
       description: "Interactive map of trees on the WCU campus, including species, location, and historical significance.",
-      image: "https://images.unsplash.com/photo-1511988617509-a57c8a288659?w=400&h=300&fit=crop",
+      image: "/Images/ProjectCards/tree-map.png",
       category: "Community",
       link: "https://otm.wcu.edu/wcu/map/"
     }
