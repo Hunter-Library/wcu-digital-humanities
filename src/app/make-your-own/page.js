@@ -2,17 +2,14 @@
 
 import React from 'react';
 import { Mail, ExternalLink, ArrowRight, BookOpen, Users, Lightbulb, Sparkles } from 'lucide-react';
-import { Button } from "@/components/ui/button";
+import Button from "@/components/ui/button";
+  
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { TopNav } from '@/components/ui/topnav';
-import { useScrollToSection } from '@/hooks/useScrollToSection';
-import { Carousel } from '@/components/ui/carousel';
-import AccordionMenu from '@/components/ui/accordionmenu';
 import { Suspense } from 'react';
 import { tools } from '@/project-data/tools';
+import ToolsMenu from '@/components/ui/tools-menu/tools-menu';
 
 function MakeYourOwnContent() {
-  useScrollToSection();
 
   const steps = [
     {
@@ -224,17 +221,8 @@ function MakeYourOwnContent() {
           </div>
         </div>
 
-        <Carousel tools={tools}/>
+        <ToolsMenu></ToolsMenu>
 
-        <div>
-          {
-            tools.map((item, idx) => (
-                <AccordionMenu key={idx}
-                toolName={item.toolName} tipBlurb={item.tipBlurb} title={item.title} linkTitle={item.linkTitle} linkHref={item.linkHref} features={item.features} infoSections={item.infoSections}/>  
-              )
-            )
-          }
-        </div>
       </section>
 
       {/* CTA Section - More Engaging */}

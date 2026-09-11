@@ -3,7 +3,8 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Menu, X, Sparkles } from 'lucide-react';
 import Link from 'next/link';
-import { Button } from "@/components/ui/button";
+import Button from "@/components/ui/button";
+  
 import { usePathname } from "next/navigation";
 import clsx from 'clsx';
 
@@ -17,7 +18,7 @@ const NAV_ITEMS = [
 const BASE_CLASSES = "rounded-full font-semibold hover:bg-[#26B6A2] hover:text-white transition-all cursor-pointer";
 const BASE_CLASSES_MOBILE = "flex items-center w-full px-4 py-3.5 rounded-xl text-lg font-semibold text-white transition-colors hover:bg-white/10 active:bg-[#DAF55B] active:text-[#2C1B39] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DAF55B]";
 
-export function TopNav() {
+function NavigationBar() {
 
     const [open, setOpen] = useState(false);
     const [scrollY, setScrollY] = useState(0);
@@ -202,3 +203,5 @@ export function TopNav() {
     </div>
     );
 }
+
+export default NavigationBar;

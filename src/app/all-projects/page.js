@@ -1,16 +1,17 @@
 'use client'
 
 import React, {useState, useEffect, useRef} from 'react';
-import { TopNav } from '@/components/ui/topnav';
-import { ChevronLeft, ChevronRight, ChevronDown, ChevronUp } from 'lucide-react';
-import { ProjectSection } from '@/components/ui/project-section';
-import {omekaProjects} from '@/project-data/omekaProjects';
-import {digitalArchivesProjects} from '@/project-data/digitalArchives';
-import {educationalProjects} from '@/project-data/educational';
-import {environmentalStudiesProjects} from '@/project-data/environmentalStudies';
-import {historicalMappingProjects} from '@/project-data/historicalMapping';
-import {wcuHistoryProjects} from '@/project-data/wcuHistory';
 import Link from "next/link";
+import { ChevronLeft, ChevronRight, ChevronDown, ChevronUp } from 'lucide-react';
+
+import { ProjectSection } from '@/components/ui/project-section';
+
+import {omekaProjects} from '@/project-data/omeka-projects';
+import {digitalArchivesProjects} from '@/project-data/digital-archives';
+import {educationalProjects} from '@/project-data/educational';
+import {environmentalStudiesProjects} from '@/project-data/environmental-studies';
+import {historicalMappingProjects} from '@/project-data/historical-mapping';
+import {wcuHistoryProjects} from '@/project-data/wcu-history';
 
 export default function AllProjectsPage() {
     const navScrollRef = useRef(null);

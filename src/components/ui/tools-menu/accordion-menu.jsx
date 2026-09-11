@@ -1,7 +1,8 @@
 "use client"
 
 import { ExternalLink, CheckCircle2, ChevronDown } from "lucide-react"
-import { Button, buttonVariants } from "./button"
+import Button from "@/components/ui/button";
+  
 import { useState } from "react";
 import clsx from "clsx";
 
