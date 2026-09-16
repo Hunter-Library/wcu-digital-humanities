@@ -1,33 +1,34 @@
-"use client"
+'use client';
 
-import Link from "next/link";
-import Button from "@/components/ui/button";
+import { navItems } from '@/project-data/nav-items';
+import Link from 'next/link';
 
 function Footer() {
-    return(
-        <footer className="relative py-20 px-4 overflow-hidden bg-gradient-to-br from-[#26B6A2] to-[#1a9080]">
-            <div className="max-w-7xl mx-auto text-center relative z-10">
-            
-            <h3 className="text-4xl font-black mb-4 text-white">Get In Touch</h3>
-            
-            <p className="text-xl mb-10 text-white/80">Have a project idea or question? We'd love to hear from you.</p>
-            
-            <Button
-                size="lg"
-                className="bg-white text-[#0d5850] hover:bg-gray-100 rounded-full text-lg px-10 py-6 font-bold"
-                asChild>
-                <Link href="https://forms.microsoft.com" target="_blank" rel="noopener noreferrer">
-                Contact Us
-                </Link>
-            </Button>
-            
-            <div className="mt-16 text-sm text-white/60">
-                <p>© 2025 Western Carolina University Digital Humanities</p>
-            </div>
-            
-            </div>
-        </footer>
-    );
+  return (
+    <footer className="relative py-5 px-4 text-center overflow-hidden bg-gradient-to-br from-[#26B6A2] to-[#1a9080]">
+      <div className="flex flex-row w-fit space-x-4 max-w-7xl mx-auto text-center relative z-10">
+        {navItems.map((item, idx) => (
+          <Link
+            key={idx}
+            href={item.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-sm text-white/60"
+          >
+            {item.label}
+          </Link>
+        ))}
+
+        <Link href="" target="_blank" rel="noopener noreferrer" className="text-sm text-white/60">
+          Contact Us
+        </Link>
+      </div>
+
+      <div className="mt-3 text-sm text-white/60">
+        <p>© 2025 Western Carolina University Digital Humanities</p>
+      </div>
+    </footer>
+  );
 }
 
 export default Footer;

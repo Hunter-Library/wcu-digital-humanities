@@ -1,30 +1,37 @@
-'use client'
+'use client';
 
-import React, { Suspense } from 'react';
-import { ChevronRight, ArrowRight } from 'lucide-react';
-import Button from "@/components/ui/button";
-  
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { useRouter } from 'next/navigation';
-import Link from 'next/link';
+import Button from '@/components/ui/button';
+import { ArrowRight, ChevronRight } from 'lucide-react';
+import { Suspense } from 'react';
+
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { featuredProjects } from '@/project-data/featured-projects';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 
 function HomeContent() {
-
   const router = useRouter();
 
   return (
     <div className="min-h-screen bg-transparent">
       <style jsx global>{`
         @keyframes float {
-          0%, 100% { transform: translateY(0px); }
-          50% { transform: translateY(-20px); }
+          0%,
+          100% {
+            transform: translateY(0px);
+          }
+          50% {
+            transform: translateY(-20px);
+          }
         }
       `}</style>
-            
+
       <main className="pt-20">
         {/* Hero Section */}
-        <section className="relative h-screen flex items-center justify-center overflow-hidden scroll-mt-20 bg-[#0d5850]" id="home">
+        <section
+          className="relative h-screen flex items-center justify-center overflow-hidden scroll-mt-20 bg-[#0d5850]"
+          id="home"
+        >
           {/* Video Background */}
           <div className="absolute inset-0">
             <video
@@ -40,7 +47,7 @@ function HomeContent() {
             {/* Dark overlay for text readability */}
             <div className="absolute inset-0 bg-gradient-to-br from-[#26B6A2]/80 via-[#1a9080]/70 to-[#0d5850]/80"></div>
           </div>
-          
+
           <div className="relative z-10 h-fit text-center text-white px-4 max-w-5xl mx-auto">
             <h2 className="text-4xl sm:text-5xl md:text-7xl font-black mb-6 leading-tight break-words">
               Digital Humanities and Scholarships at
@@ -49,26 +56,40 @@ function HomeContent() {
                 WCU
               </span>
             </h2>
-            <p className="text-lg sm:text-xl md:text-2xl max-w-3xl mx-auto mb-12 opacity-90 leading-relaxed">
+            <h3 className="text-lg sm:text-xl md:text-2xl max-w-3xl mx-auto mb-12 opacity-90 leading-relaxed">
               A showcase of digital projects from across WCU, and a starting point for your own.
-            </p>
+            </h3>
             <div className="flex flex-col flex-wrap gap-4 justify-center w-fit mx-auto">
-              <Button size="lg" className="bg-white text-[#0d5850] hover:bg-gray-100 text-lg px-8 py-6 rounded-full font-bold cursor-pointer" onClick={() => document.getElementById('featured-projects-section')?.scrollIntoView({ behavior: 'smooth' })}>
+              <Button
+                size="lg"
+                className="bg-white text-[#0d5850] hover:bg-gray-100 text-lg px-8 py-6 rounded-full font-bold cursor-pointer"
+                onClick={() =>
+                  document
+                    .getElementById('featured-projects-section')
+                    ?.scrollIntoView({ behavior: 'smooth' })
+                }
+              >
                 Explore Projects
                 <ChevronRight className="ml-2" />
               </Button>
 
               <div className="flex flex-wrap gap-4 justify-center">
-                <Button asChild size="lg" variant="outline" className="border-2 border-white/30 bg-white/10 backdrop-blur-md text-white hover:bg-white/20 text-lg px-8 py-6 rounded-full font-bold cursor-pointer">
-                  <Link href="/make-your-own">
-                    Make Your Own
-                  </Link>
+                <Button
+                  asChild
+                  size="lg"
+                  variant="outline"
+                  className="border-2 border-white/30 bg-white/10 backdrop-blur-md text-white hover:bg-white/20 text-lg px-8 py-6 rounded-full font-bold cursor-pointer"
+                >
+                  <Link href="/make-your-own">Make Your Own</Link>
                 </Button>
 
-                <Button asChild size="lg" variant="outline" className="border-2 border-white/30 bg-white/10 backdrop-blur-md text-white hover:bg-white/20 text-lg px-8 py-6 rounded-full font-bold cursor-pointer">
-                  <Link href="/about">
-                    Learn More
-                  </Link>
+                <Button
+                  asChild
+                  size="lg"
+                  variant="outline"
+                  className="border-2 border-white/30 bg-white/10 backdrop-blur-md text-white hover:bg-white/20 text-lg px-8 py-6 rounded-full font-bold cursor-pointer"
+                >
+                  <Link href="/about">Learn More</Link>
                 </Button>
               </div>
             </div>
@@ -76,11 +97,14 @@ function HomeContent() {
         </section>
 
         {/* Featured Projects Section */}
-        <section className="py-32 px-4 relative overflow-hidden bg-gradient-to-b from-[#E5E6BD] to-[#f5f5dc]" id="featured-projects-section">
+        <section
+          className="py-32 px-4 relative overflow-hidden bg-gradient-to-b from-[#E5E6BD] to-[#f5f5dc]"
+          id="featured-projects-section"
+        >
           <div className="absolute inset-0 opacity-5">
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_2px_2px,#2C1B39_1px,transparent_0)] bg-[length:40px_40px]"></div>
           </div>
-          
+
           <div className="max-w-7xl mx-auto relative z-10">
             <div className="text-center mb-20">
               <div className="inline-block mb-4 px-6 py-2 rounded-full text-sm font-bold bg-[#DBF0F4] text-[#2C1B39]">
@@ -93,7 +117,7 @@ function HomeContent() {
                 Discover innovative digital humanities projects from our community
               </p>
             </div>
-            
+
             <div className="relative min-h-[900px] lg:min-h-[1000px]">
               {/* Desktop: Staggered floating layout */}
               <div className="hidden lg:block">
@@ -102,9 +126,9 @@ function HomeContent() {
                     { top: '0%', left: '5%', maxWidth: '380px' },
                     { top: '15%', left: '55%', maxWidth: '400px' },
                     { top: '55%', left: '8%', maxWidth: '390px' },
-                    { top: '75%', left: '60%', maxWidth: '385px' }
+                    { top: '75%', left: '60%', maxWidth: '385px' },
                   ];
-                  
+
                   return (
                     <div
                       key={project.id}
@@ -116,13 +140,13 @@ function HomeContent() {
                         animationDelay: `${idx * 0.3}s`,
                         maxWidth: positions[idx].maxWidth,
                         width: '90%',
-                        zIndex: 10 + idx
+                        zIndex: 10 + idx,
                       }}
                       onClick={() => window.open(project.link, '_blank')}
                     >
                       <div className="relative group cursor-pointer">
                         <div className="absolute inset-0 rounded-full blur-2xl opacity-60 group-hover:opacity-100 transition-opacity bg-[radial-gradient(circle,#26B6A2,transparent)] scale-110"></div>
-                        
+
                         <div className="relative">
                           <div className="w-56 h-56 md:w-64 md:h-64 rounded-full overflow-hidden shadow-2xl border-4 border-[#DAF55B] mx-auto mb-6 group-hover:border-8 transition-all duration-300">
                             <img
@@ -131,7 +155,7 @@ function HomeContent() {
                               className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                             />
                           </div>
-                          
+
                           <Card className="bg-white/95 backdrop-blur-md border-0 shadow-xl">
                             <CardHeader>
                               <span className="inline-block px-4 py-1 mt-2 rounded-full text-xs font-bold mb-3 bg-[#DBF0F4] text-[#2C1B39]">
@@ -145,7 +169,10 @@ function HomeContent() {
                               <CardDescription className="text-sm leading-relaxed mb-4 text-[#2C1B39]/80">
                                 {project.description}
                               </CardDescription>
-                              <Button variant="ghost" className="text-[#0d5850] hover:text-[#0d5850] p-0 h-auto font-bold">
+                              <Button
+                                variant="ghost"
+                                className="text-[#0d5850] hover:text-[#0d5850] p-0 h-auto font-bold"
+                              >
                                 View Project
                                 <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
                               </Button>
@@ -160,11 +187,8 @@ function HomeContent() {
 
               {/* Mobile/Narrow: 2x2 Grid */}
               <div className="lg:hidden grid grid-cols-2 gap-6 px-4">
-                {featuredProjects.map((project) => (
-                  <div
-                    key={project.id}
-                    className="relative group cursor-pointer"
-                  >
+                {featuredProjects.map(project => (
+                  <div key={project.id} className="relative group cursor-pointer">
                     <div className="relative">
                       <div className="w-32 h-32 sm:w-40 sm:h-40 rounded-full overflow-hidden shadow-2xl border-4 border-[#DAF55B] mx-auto mb-4 group-hover:border-6 transition-all duration-300">
                         <img
@@ -173,21 +197,22 @@ function HomeContent() {
                           className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                         />
                       </div>
-                      
+
                       <Card className="bg-white/95 backdrop-blur-md border-0 shadow-xl">
                         <CardHeader className="p-4">
                           <span className="inline-block px-3 py-1 rounded-full text-xs font-bold mb-2 bg-[#DBF0F4] text-[#2C1B39]">
                             {project.category}
                           </span>
-                          <CardTitle className="text-lg text-[#2C1B39]">
-                            {project.title}
-                          </CardTitle>
+                          <CardTitle className="text-lg text-[#2C1B39]">{project.title}</CardTitle>
                         </CardHeader>
                         <CardContent className="p-4 pt-0">
                           <CardDescription className="text-xs leading-relaxed mb-3 text-[#2C1B39]/80">
                             {project.description}
                           </CardDescription>
-                          <Button variant="ghost" className="text-[#0d5850] hover:text-[#0d5850] p-0 h-auto font-bold text-xs">
+                          <Button
+                            variant="ghost"
+                            className="text-[#0d5850] hover:text-[#0d5850] p-0 h-auto font-bold text-xs"
+                          >
                             Learn More
                             <ArrowRight className="ml-1 h-3 w-3" />
                           </Button>
@@ -200,9 +225,13 @@ function HomeContent() {
             </div>
 
             <div className="text-center mt-16 lg:mt-32">
-              <Button size="lg" className="bg-gradient-to-r from-[#26B6A2] to-[#1a9080] text-white hover:shadow-2xl rounded-full text-lg px-10 py-6 font-bold cursor-pointer" onClick={() => {
-                router.push('/all-projects');
-              }}>
+              <Button
+                size="lg"
+                className="bg-gradient-to-r from-[#26B6A2] to-[#1a9080] text-white hover:shadow-2xl rounded-full text-lg px-10 py-6 font-bold cursor-pointer"
+                onClick={() => {
+                  router.push('/all-projects');
+                }}
+              >
                 View All Projects
                 <ChevronRight className="ml-2" />
               </Button>
