@@ -59,10 +59,11 @@ function HomeContent() {
             <h3 className="text-lg sm:text-xl md:text-2xl max-w-3xl mx-auto mb-12 opacity-90 leading-relaxed">
               A showcase of digital projects from across WCU, and a starting point for your own.
             </h3>
-            <div className="flex flex-col flex-wrap gap-4 justify-center w-fit mx-auto">
+
+            <div className="grid gap-x-2 grid-cols-1 grid-rows-3 w-fit md:grid-cols-2 md:grid-rows-2 mx-auto">
               <Button
                 size="lg"
-                className="bg-white text-[#0d5850] hover:bg-gray-100 text-lg px-8 py-6 rounded-full font-bold cursor-pointer"
+                className="bg-white row-1 md:col-span-2 text-[#0d5850] hover:bg-gray-100 text-lg py-6 rounded-full font-bold cursor-pointer"
                 onClick={() =>
                   document
                     .getElementById('featured-projects-section')
@@ -73,25 +74,23 @@ function HomeContent() {
                 <ChevronRight className="ml-2" />
               </Button>
 
-              <div className="flex flex-wrap gap-4 justify-center">
-                <Button
-                  asChild
-                  size="lg"
-                  variant="outline"
-                  className="border-2 border-white/30 bg-white/10 backdrop-blur-md text-white hover:bg-white/20 text-lg px-8 py-6 rounded-full font-bold cursor-pointer"
-                >
-                  <Link href="/make-your-own">Make Your Own</Link>
-                </Button>
+              <Button
+                asChild
+                size="lg"
+                variant="outline"
+                className="row-2 md:row-2 md:col-1 border-2 border-white/30 bg-white/10 backdrop-blur-md text-white hover:bg-white/20 text-lg py-6 rounded-full font-bold cursor-pointer"
+              >
+                <Link href="/make-your-own">Make Your Own</Link>
+              </Button>
 
-                <Button
-                  asChild
-                  size="lg"
-                  variant="outline"
-                  className="border-2 border-white/30 bg-white/10 backdrop-blur-md text-white hover:bg-white/20 text-lg px-8 py-6 rounded-full font-bold cursor-pointer"
-                >
-                  <Link href="/about">Learn More</Link>
-                </Button>
-              </div>
+              <Button
+                asChild
+                size="lg"
+                variant="outline"
+                className="row-3 md:row-2 md:col-2 border-2 border-white/30 bg-white/10 backdrop-blur-md text-white hover:bg-white/20 text-lg py-6 rounded-full font-bold cursor-pointer"
+              >
+                <Link href="/about">Learn More</Link>
+              </Button>
             </div>
           </div>
         </section>

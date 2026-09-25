@@ -5,6 +5,24 @@ import { Sparkles } from 'lucide-react';
 import { Suspense } from 'react';
 
 function AboutContent() {
+  const infoCards = [
+    {
+      title: 'What is Digital Humanities?',
+      text: 'Digital Humanities combines traditional humanities scholarship with digital tools and methods, creating new ways to research, preserve, and share cultural knowledge.',
+      gradient: 'from-[#26B6A2] to-[#1a9080]',
+    },
+    {
+      title: 'Our Services',
+      text: 'We offer digitization, archiving, web development, data visualization, and consultation services to help bring your humanities projects into the digital age.',
+      gradient: 'from-[#1a9080] to-[#0d5850]',
+    },
+    {
+      title: 'Collaborate With Us',
+      text: "Whether you're a faculty member, student, or community partner, we're here to help you explore the possibilities of digital scholarship and public engagement.",
+      gradient: 'from-[#0d5850] to-[#083a34]',
+    },
+  ];
+
   return (
     <div className="min-h-screen bg-transparent">
       <style jsx global>{`
@@ -19,10 +37,10 @@ function AboutContent() {
         }
       `}</style>
 
-      <main className="pt-20">
+      <main>
         {/* About Cards Section */}
         <section
-          className="py-32 px-4 relative overflow-hidden bg-gradient-to-r from-gray-100 to-gray-300"
+          className="flex items-center px-4 h-fit md:h-screen py-30 md:py-0 relative overflow-hidden bg-gradient-to-r from-gray-100 to-gray-300"
           id="about-section"
         >
           <div className="max-w-7xl mx-auto">
@@ -33,23 +51,7 @@ function AboutContent() {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              {[
-                {
-                  title: 'What is Digital Humanities?',
-                  text: 'Digital Humanities combines traditional humanities scholarship with digital tools and methods, creating new ways to research, preserve, and share cultural knowledge.',
-                  gradient: 'from-[#26B6A2] to-[#1a9080]',
-                },
-                {
-                  title: 'Our Services',
-                  text: 'We offer digitization, archiving, web development, data visualization, and consultation services to help bring your humanities projects into the digital age.',
-                  gradient: 'from-[#1a9080] to-[#0d5850]',
-                },
-                {
-                  title: 'Collaborate With Us',
-                  text: "Whether you're a faculty member, student, or community partner, we're here to help you explore the possibilities of digital scholarship and public engagement.",
-                  gradient: 'from-[#0d5850] to-[#083a34]',
-                },
-              ].map((card, idx) => (
+              {infoCards.map((card, idx) => (
                 <Card
                   key={idx}
                   className={`group relative overflow-hidden border-0 shadow-2xl hover:shadow-3xl transition-all duration-500 hover:-translate-y-2 bg-gradient-to-br ${card.gradient}`}

@@ -9,9 +9,9 @@ import { navItems } from '@/project-data/nav-items';
 import clsx from 'clsx';
 import { usePathname } from 'next/navigation';
 
-const BASE_CLASSES =
+const desktopBaseClasses =
   'rounded-full font-semibold hover:bg-[#26B6A2] hover:text-white transition-all cursor-pointer';
-const BASE_CLASSES_MOBILE =
+const mobileBaseClasses =
   'flex items-center w-full px-4 py-3.5 rounded-xl text-lg font-semibold text-white transition-colors hover:bg-white/10 active:bg-[#DAF55B] active:text-[#2C1B39] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DAF55B]';
 
 function NavigationBar() {
@@ -106,7 +106,7 @@ function NavigationBar() {
                     <Button
                       key={item.id}
                       variant="ghost"
-                      className={clsx(BASE_CLASSES, 'bg-[#26B6A2] text-white')}
+                      className={clsx(desktopBaseClasses, 'bg-[#26B6A2] text-white')}
                       onClick={() => {
                         document.getElementById(item.id)?.scrollIntoView({ behavior: 'smooth' });
                       }}
@@ -114,7 +114,7 @@ function NavigationBar() {
                       {item.label}
                     </Button>
                   ) : (
-                    <Button asChild key={item.id} variant="ghost" className={BASE_CLASSES}>
+                    <Button asChild key={item.id} variant="ghost" className={desktopBaseClasses}>
                       <Link href={item.href}>{item.label}</Link>
                     </Button>
                   )}
@@ -181,7 +181,7 @@ function NavigationBar() {
                   <Button
                     key={item.id}
                     variant="ghost"
-                    className={clsx(BASE_CLASSES_MOBILE, 'bg-white/10 border-l-4 border-[#DAF55B]')}
+                    className={clsx(mobileBaseClasses, 'bg-white/10 border-l-4 border-[#DAF55B]')}
                     onClick={() => {
                       document.getElementById(item.id)?.scrollIntoView({ behavior: 'smooth' });
                     }}
@@ -189,7 +189,7 @@ function NavigationBar() {
                     {item.label}
                   </Button>
                 ) : (
-                  <Button asChild key={item.id} variant="ghost" className={BASE_CLASSES_MOBILE}>
+                  <Button asChild key={item.id} variant="ghost" className={mobileBaseClasses}>
                     <Link href={item.href}>{item.label}</Link>
                   </Button>
                 )}
