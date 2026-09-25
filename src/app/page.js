@@ -60,7 +60,7 @@ function HomeContent() {
               A showcase of digital projects from across WCU, and a starting point for your own.
             </h3>
 
-            <div className="grid gap-x-2 grid-cols-1 grid-rows-3 w-fit md:grid-cols-2 md:grid-rows-2 mx-auto">
+            <div className="grid gap-x-3 grid-cols-1 grid-rows-3 w-fit md:grid-cols-2 md:grid-rows-2 mx-auto">
               <Button
                 size="lg"
                 className="bg-white row-1 md:col-span-2 text-[#0d5850] hover:bg-gray-100 text-lg py-6 rounded-full font-bold cursor-pointer"
@@ -71,7 +71,7 @@ function HomeContent() {
                 }
               >
                 Explore Projects
-                <ChevronRight className="ml-2" />
+                <ChevronRight className="-ml-1.5 min-h-4.5 min-w-4.5 mt-0.5" strokeWidth={3} />
               </Button>
 
               <Button
@@ -232,7 +232,7 @@ function HomeContent() {
                 }}
               >
                 View All Projects
-                <ChevronRight className="ml-2" />
+                <ChevronRight className="max-w-5 max-h-5" />
               </Button>
             </div>
           </div>
