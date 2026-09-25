@@ -1,18 +1,15 @@
-'use client'
+'use client';
 
-import React, { Suspense, useState } from 'react';
-import {ExternalLink, ChevronRight, Sparkles, ArrowRight } from 'lucide-react';
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import Link from "next/link";
+import Button from '@/components/ui/button';
+import { ArrowRight, ChevronRight } from 'lucide-react';
+import { Suspense } from 'react';
+
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { featuredProjects } from '@/project-data/featured-projects';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { TopNav } from '@/components/ui/topnav';
-import { useScrollToSection } from '@/hooks/useScrollToSection';
 
 function HomeContent() {
-
-  const [activeTab, setActiveTab] = useState(0);
-  const [loading, setLoading] = useState(true);
   const router = useRouter();
 
   useScrollToSection();
@@ -56,16 +53,22 @@ function HomeContent() {
     <div className="min-h-screen bg-transparent">
       <style jsx global>{`
         @keyframes float {
-          0%, 100% { transform: translateY(0px); }
-          50% { transform: translateY(-20px); }
+          0%,
+          100% {
+            transform: translateY(0px);
+          }
+          50% {
+            transform: translateY(-20px);
+          }
         }
       `}</style>
-      
-      <TopNav activeTab={activeTab} onUseEffect={() => setLoading(true)}/>
-      
+
       <main className="pt-20">
         {/* Hero Section */}
-        <section className="relative h-screen flex items-center justify-center overflow-hidden scroll-mt-20 bg-[#0d5850]" id="home">
+        <section
+          className="relative h-screen flex items-center justify-center overflow-hidden scroll-mt-20 bg-[#0d5850]"
+          id="home"
+        >
           {/* Video Background */}
           <div className="absolute inset-0">
             <video
@@ -81,8 +84,8 @@ function HomeContent() {
             {/* Dark overlay for text readability */}
             <div className="absolute inset-0 bg-gradient-to-br from-[#26B6A2]/80 via-[#1a9080]/70 to-[#0d5850]/80"></div>
           </div>
-          
-          <div className="relative z-10 text-center text-white px-4 max-w-5xl mx-auto">
+
+          <div className="relative z-10 h-fit text-center text-white px-4 max-w-5xl mx-auto">
             <h2 className="text-4xl sm:text-5xl md:text-7xl font-black mb-6 leading-tight break-words">
               Digital Humanities and Scholarships at
               <br />
@@ -90,35 +93,54 @@ function HomeContent() {
                 WCU
               </span>
             </h2>
-            <p className="text-lg sm:text-xl md:text-2xl max-w-3xl mx-auto mb-12 opacity-90 leading-relaxed">
+            <h3 className="text-lg sm:text-xl md:text-2xl max-w-3xl mx-auto mb-12 opacity-90 leading-relaxed">
               A showcase of digital projects from across WCU, and a starting point for your own.
-            </p>
-            <div className="flex flex-wrap gap-4 justify-center">
-              <Button size="lg" className="bg-white text-[#0d5850] hover:bg-gray-100 text-lg px-8 py-6 rounded-full font-bold cursor-pointer" onClick={() => document.getElementById('featured-projects-section')?.scrollIntoView({ behavior: 'smooth' })}>
-                Explore Projects
-                <ChevronRight className="ml-2" />
-              </Button>
-              <Button size="lg" variant="outline" className="border-2 border-white/30 bg-white/10 backdrop-blur-md text-white hover:bg-white/20 text-lg px-8 py-6 rounded-full font-bold cursor-pointer" onClick={() => {
-                router.push('/make-your-own');
-              }}>
-                Learn More
-              </Button>
-            </div>
-          </div>
+            </h3>
 
-          <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
-            <div className="w-6 h-10 border-2 border-white/30 rounded-full flex justify-center pt-2">
-              <div className="w-1.5 h-1.5 bg-white/60 rounded-full"></div>
+            <div className="grid gap-x-3 grid-cols-1 grid-rows-3 w-fit md:grid-cols-2 md:grid-rows-2 mx-auto">
+              <Button
+                size="lg"
+                className="bg-white row-1 md:col-span-2 text-[#0d5850] hover:bg-gray-100 text-lg py-6 rounded-full font-bold cursor-pointer"
+                onClick={() =>
+                  document
+                    .getElementById('featured-projects-section')
+                    ?.scrollIntoView({ behavior: 'smooth' })
+                }
+              >
+                Explore Projects
+                <ChevronRight className="-ml-1.5 min-h-4.5 min-w-4.5 mt-0.5" strokeWidth={3} />
+              </Button>
+
+              <Button
+                asChild
+                size="lg"
+                variant="outline"
+                className="row-2 md:row-2 md:col-1 border-2 border-white/30 bg-white/10 backdrop-blur-md text-white hover:bg-white/20 text-lg py-6 rounded-full font-bold cursor-pointer md:mt-1 mt-0"
+              >
+                <Link href="/make-your-own">Make Your Own</Link>
+              </Button>
+
+              <Button
+                asChild
+                size="lg"
+                variant="outline"
+                className="row-3 md:row-2 md:col-2 border-2 border-white/30 bg-white/10 backdrop-blur-md text-white hover:bg-white/20 text-lg py-6 rounded-full font-bold cursor-pointer md:mt-1 mt-1"
+              >
+                <Link href="/about">Learn More</Link>
+              </Button>
             </div>
           </div>
         </section>
 
         {/* Featured Projects Section */}
-        <section className="py-32 px-4 relative overflow-hidden bg-gradient-to-b from-[#E5E6BD] to-[#f5f5dc]" id="featured-projects-section">
+        <section
+          className="py-32 px-4 relative overflow-hidden bg-gradient-to-b from-[#E5E6BD] to-[#f5f5dc]"
+          id="featured-projects-section"
+        >
           <div className="absolute inset-0 opacity-5">
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_2px_2px,#2C1B39_1px,transparent_0)] bg-[length:40px_40px]"></div>
           </div>
-          
+
           <div className="max-w-7xl mx-auto relative z-10">
             <div className="text-center mb-20">
               <div className="inline-block mb-4 px-6 py-2 rounded-full text-sm font-bold bg-[#DBF0F4] text-[#2C1B39]">
@@ -131,18 +153,18 @@ function HomeContent() {
                 Discover innovative digital humanities projects from our community
               </p>
             </div>
-            
+
             <div className="relative min-h-[900px] lg:min-h-[1000px]">
               {/* Desktop: Staggered floating layout */}
               <div className="hidden lg:block">
-                {projects.map((project, idx) => {
+                {featuredProjects.map((project, idx) => {
                   const positions = [
                     { top: '0%', left: '5%', maxWidth: '380px' },
                     { top: '15%', left: '55%', maxWidth: '400px' },
                     { top: '55%', left: '8%', maxWidth: '390px' },
-                    { top: '75%', left: '60%', maxWidth: '385px' }
+                    { top: '75%', left: '60%', maxWidth: '385px' },
                   ];
-                  
+
                   return (
                     <div
                       key={project.id}
@@ -154,13 +176,13 @@ function HomeContent() {
                         animationDelay: `${idx * 0.3}s`,
                         maxWidth: positions[idx].maxWidth,
                         width: '90%',
-                        zIndex: 10 + idx
+                        zIndex: 10 + idx,
                       }}
                       onClick={() => window.open(project.link, '_blank')}
                     >
                       <div className="relative group cursor-pointer">
                         <div className="absolute inset-0 rounded-full blur-2xl opacity-60 group-hover:opacity-100 transition-opacity bg-[radial-gradient(circle,#26B6A2,transparent)] scale-110"></div>
-                        
+
                         <div className="relative">
                           <div className="w-56 h-56 md:w-64 md:h-64 rounded-full overflow-hidden shadow-2xl border-4 border-[#DAF55B] mx-auto mb-6 group-hover:border-8 transition-all duration-300">
                             <img
@@ -169,7 +191,7 @@ function HomeContent() {
                               className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                             />
                           </div>
-                          
+
                           <Card className="bg-white/95 backdrop-blur-md border-0 shadow-xl">
                             <CardHeader>
                               <span className="inline-block px-4 py-1 mt-2 rounded-full text-xs font-bold mb-3 bg-[#DBF0F4] text-[#2C1B39]">
@@ -183,7 +205,10 @@ function HomeContent() {
                               <CardDescription className="text-sm leading-relaxed mb-4 text-[#2C1B39]/80">
                                 {project.description}
                               </CardDescription>
-                              <Button variant="ghost" className="text-[#0d5850] hover:text-[#0d5850] p-0 h-auto font-bold">
+                              <Button
+                                variant="ghost"
+                                className="text-[#0d5850] hover:text-[#0d5850] p-0 h-auto font-bold"
+                              >
                                 View Project
                                 <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
                               </Button>
@@ -198,11 +223,8 @@ function HomeContent() {
 
               {/* Mobile/Narrow: 2x2 Grid */}
               <div className="lg:hidden grid grid-cols-2 gap-6 px-4">
-                {projects.map((project) => (
-                  <div
-                    key={project.id}
-                    className="relative group cursor-pointer"
-                  >
+                {featuredProjects.map(project => (
+                  <div key={project.id} className="relative group cursor-pointer">
                     <div className="relative">
                       <div className="w-32 h-32 sm:w-40 sm:h-40 rounded-full overflow-hidden shadow-2xl border-4 border-[#DAF55B] mx-auto mb-4 group-hover:border-6 transition-all duration-300">
                         <img
@@ -211,21 +233,22 @@ function HomeContent() {
                           className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                         />
                       </div>
-                      
+
                       <Card className="bg-white/95 backdrop-blur-md border-0 shadow-xl">
                         <CardHeader className="p-4">
                           <span className="inline-block px-3 py-1 rounded-full text-xs font-bold mb-2 bg-[#DBF0F4] text-[#2C1B39]">
                             {project.category}
                           </span>
-                          <CardTitle className="text-lg text-[#2C1B39]">
-                            {project.title}
-                          </CardTitle>
+                          <CardTitle className="text-lg text-[#2C1B39]">{project.title}</CardTitle>
                         </CardHeader>
                         <CardContent className="p-4 pt-0">
                           <CardDescription className="text-xs leading-relaxed mb-3 text-[#2C1B39]/80">
                             {project.description}
                           </CardDescription>
-                          <Button variant="ghost" className="text-[#0d5850] hover:text-[#0d5850] p-0 h-auto font-bold text-xs">
+                          <Button
+                            variant="ghost"
+                            className="text-[#0d5850] hover:text-[#0d5850] p-0 h-auto font-bold text-xs"
+                          >
                             Learn More
                             <ArrowRight className="ml-1 h-3 w-3" />
                           </Button>
@@ -238,109 +261,19 @@ function HomeContent() {
             </div>
 
             <div className="text-center mt-16 lg:mt-32">
-              <Button size="lg" className="bg-gradient-to-r from-[#26B6A2] to-[#1a9080] text-white hover:shadow-2xl rounded-full text-lg px-10 py-6 font-bold cursor-pointer" onClick={() => {
-                router.push('/all-projects');
-              }}>
+              <Button
+                size="lg"
+                className="bg-gradient-to-r from-[#26B6A2] to-[#1a9080] text-white hover:shadow-2xl rounded-full text-lg px-10 py-6 font-bold cursor-pointer"
+                onClick={() => {
+                  router.push('/all-projects');
+                }}
+              >
                 View All Projects
-                <ChevronRight className="ml-2" />
+                <ChevronRight className="max-w-5 max-h-5" />
               </Button>
             </div>
           </div>
         </section>
-
-
-        {/* About Cards Section */}
-        <section className="py-32 px-4 relative overflow-hidden bg-gradient-to-r from-gray-100 to-gray-300" id="about-section">
-          <div className="max-w-7xl mx-auto">
-            <div className="text-center mb-16">
-              <h3 className="text-5xl md:text-6xl font-black mb-6 text-[#2C1B39]">
-                Why Digital Humanities?
-              </h3>
-            </div>
-            
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              {[
-                {
-                  title: "What is Digital Humanities?",
-                  text: "Digital Humanities combines traditional humanities scholarship with digital tools and methods, creating new ways to research, preserve, and share cultural knowledge.",
-                  gradient: "from-[#26B6A2] to-[#1a9080]"
-                },
-                {
-                  title: "Our Services",
-                  text: "We offer digitization, archiving, web development, data visualization, and consultation services to help bring your humanities projects into the digital age.",
-                  gradient: "from-[#1a9080] to-[#0d5850]"
-                },
-                {
-                  title: "Collaborate With Us",
-                  text: "Whether you're a faculty member, student, or community partner, we're here to help you explore the possibilities of digital scholarship and public engagement.",
-                  gradient: "from-[#0d5850] to-[#083a34]"
-                }
-              ].map((card, idx) => (
-                <Card
-                  key={idx}
-                  className={`group relative overflow-hidden border-0 shadow-2xl hover:shadow-3xl transition-all duration-500 hover:-translate-y-2 bg-gradient-to-br ${card.gradient}`}
-                >
-                  <CardHeader>
-                    <div className="w-16 h-16 rounded-2xl bg-white/20 backdrop-blur-sm flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
-                      <Sparkles size={32} color="white" />
-                    </div>
-                    <CardTitle className="text-3xl font-black text-white">
-                      {card.title}
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="leading-relaxed text-white/90">
-                      {card.text}
-                    </p>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Footer */}
-        <footer className="relative py-20 px-4 overflow-hidden bg-gradient-to-br from-[#26B6A2] to-[#1a9080]">
-          {/* {mounted && (
-            <div className="absolute inset-0 opacity-10">
-              {[...Array(30)].map((_, i) => {
-                const size = Math.random() * 8 + 3; // 3-11vw (responsive to viewport)
-                return (
-                  <div
-                    key={i}
-                    className="absolute rounded-full"
-                    style={{
-                      width: `${size}vw`,
-                      height: `${size}vw`,
-                      left: `${Math.random() * 100}%`,
-                      top: `${Math.random() * 100}%`,
-                      background: 'radial-gradient(circle, #DAF55B, transparent)',
-                      animation: `float ${Math.random() * 15 + 10}s ease-in-out infinite`,
-                      animationDelay: `${Math.random() * 5}s`
-                    }}
-                  />
-                );
-              })}
-            </div>
-          )} */}
-          
-          <div className="max-w-7xl mx-auto text-center relative z-10">
-            <h3 className="text-4xl font-black mb-4 text-white">Get In Touch</h3>
-            <p className="text-xl mb-10 text-white/80">Have a project idea or question? We'd love to hear from you.</p>
-            <Button
-              size="lg"
-              className="bg-white text-[#0d5850] hover:bg-gray-100 rounded-full text-lg px-10 py-6 font-bold"
-              asChild
-            >
-              <a href="https://forms.microsoft.com" target="_blank" rel="noopener noreferrer">
-                Contact Us
-              </a>
-            </Button>
-            <div className="mt-16 text-sm text-white/60">
-              <p>© 2025 Western Carolina University Digital Humanities</p>
-            </div>
-          </div>
-        </footer>
       </main>
     </div>
   );

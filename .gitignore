@@ -10,6 +10,12 @@
 !.yarn/releases
 !.yarn/versions
 
+# VS Code settings
+/.vscode
+
+# To-do and notes
+work-notes.md
+
 # testing
 /coverage
 
