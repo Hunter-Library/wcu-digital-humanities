@@ -12,8 +12,6 @@ import { useRouter } from 'next/navigation';
 function HomeContent() {
   const router = useRouter();
 
-  useScrollToSection();
-
   const projects = [
     {
       id: 1,
@@ -157,7 +155,7 @@ function HomeContent() {
             <div className="relative min-h-[900px] lg:min-h-[1000px]">
               {/* Desktop: Staggered floating layout */}
               <div className="hidden lg:block">
-                {featuredProjects.map((project, idx) => {
+                {projects.map((project, idx) => {
                   const positions = [
                     { top: '0%', left: '5%', maxWidth: '380px' },
                     { top: '15%', left: '55%', maxWidth: '400px' },
@@ -223,7 +221,7 @@ function HomeContent() {
 
               {/* Mobile/Narrow: 2x2 Grid */}
               <div className="lg:hidden grid grid-cols-2 gap-6 px-4">
-                {featuredProjects.map(project => (
+                {projects.map(project => (
                   <div key={project.id} className="relative group cursor-pointer">
                     <div className="relative">
                       <div className="w-32 h-32 sm:w-40 sm:h-40 rounded-full overflow-hidden shadow-2xl border-4 border-[#DAF55B] mx-auto mb-4 group-hover:border-6 transition-all duration-300">
