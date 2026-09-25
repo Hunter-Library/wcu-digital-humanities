@@ -78,7 +78,7 @@ function HomeContent() {
                 asChild
                 size="lg"
                 variant="outline"
-                className="row-2 md:row-2 md:col-1 border-2 border-white/30 bg-white/10 backdrop-blur-md text-white hover:bg-white/20 text-lg py-6 rounded-full font-bold cursor-pointer"
+                className="row-2 md:row-2 md:col-1 border-2 border-white/30 bg-white/10 backdrop-blur-md text-white hover:bg-white/20 text-lg py-6 rounded-full font-bold cursor-pointer md:mt-1 mt-0"
               >
                 <Link href="/make-your-own">Make Your Own</Link>
               </Button>
@@ -87,7 +87,7 @@ function HomeContent() {
                 asChild
                 size="lg"
                 variant="outline"
-                className="row-3 md:row-2 md:col-2 border-2 border-white/30 bg-white/10 backdrop-blur-md text-white hover:bg-white/20 text-lg py-6 rounded-full font-bold cursor-pointer"
+                className="row-3 md:row-2 md:col-2 border-2 border-white/30 bg-white/10 backdrop-blur-md text-white hover:bg-white/20 text-lg py-6 rounded-full font-bold cursor-pointer md:mt-1 mt-1"
               >
                 <Link href="/about">Learn More</Link>
               </Button>
