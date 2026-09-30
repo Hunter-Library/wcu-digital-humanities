@@ -72,7 +72,7 @@ function HomeContent() {
             <video
               autoPlay
               loop
-              muted
+              muted 
               playsInline
               className="w-full h-full object-cover"
               aria-label="Three people hiking a mountain trail"
