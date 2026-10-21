@@ -4,8 +4,7 @@ import Button from '@/components/ui/button';
 import { ArrowRight, BookOpen, ExternalLink, Mail, Sparkles } from 'lucide-react';
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import CarouselMenu from '@/components/ui/CarouselMenuUI';
-import ToolCarouselSections from '@/components/ui/ToolsCarouselSections';
+import ToolsMenu from '@/components/ui/tools-menu/tools-menu';
 import { projectSteps } from '@/project-data/project-steps';
 import { Suspense } from 'react';
 
@@ -171,9 +170,7 @@ function MakeYourOwnContent() {
             </div>
           </div>
 
-          <CarouselMenu>
-            <ToolCarouselSections></ToolCarouselSections>
-          </CarouselMenu>
+          <ToolsMenu></ToolsMenu>
         </section>
 
         {/* CTA Section - More Engaging */}
