@@ -1,7 +1,7 @@
 'use client';
 
-import AccordionMenu from '@/components/ui/tools-menu/accordion-menu';
-import CarouselMenu from '@/components/ui/tools-menu/carousel-menu';
+import AccordionMenu from '@/components/ui/accordion-menu';
+import CarouselMenu from '@/components/ui/CarouselMenuUI';
 
 import { tools } from '@/project-data/tools';
 
