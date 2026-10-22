@@ -1,0 +1,38 @@
+
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-slide-current {
+  transform: translateX(0);
+}
+
+.hero-slide-exit {
+  animation: slideOutLeft 700ms ease-in-out forwards;
+}
+
+.hero-slide-enter-active {
+  animation: slideInRight 700ms ease-in-out forwards;
+}
+
+@keyframes slideOutLeft {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}

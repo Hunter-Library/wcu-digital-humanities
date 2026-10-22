@@ -8,9 +8,11 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { featuredProjects } from '@/project-data/featured-projects';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
+import ImageCarousel from '@/components/ui/ImageCarousel/image-carousel';
 
 function HomeContent() {
   const router = useRouter();
+  const heroSectionImages = ['hero-video.mp4', 'mountain-photo.jpg', 'hunter-library.jpg']; //Images that the hero section carousel will scroll through.
 
   const projects = [
     {
@@ -67,21 +69,8 @@ function HomeContent() {
           className="relative h-screen flex items-center justify-center overflow-hidden scroll-mt-20 bg-[#0d5850]"
           id="home"
         >
-          {/* Video Background */}
-          <div className="absolute inset-0">
-            <video
-              autoPlay
-              loop
-              muted 
-              playsInline
-              className="w-full h-full object-cover"
-              aria-label="Three people hiking a mountain trail"
-            >
-              <source src="/hero-video.mp4" type="video/mp4" />
-            </video>
-            {/* Dark overlay for text readability */}
-            <div className="absolute inset-0 bg-gradient-to-br from-[#26B6A2]/80 via-[#1a9080]/70 to-[#0d5850]/80"></div>
-          </div>
+
+          <ImageCarousel images={heroSectionImages} />
 
           <div className="relative z-10 h-fit text-center text-white px-4 max-w-5xl mx-auto">
             <h2 className="text-4xl sm:text-5xl md:text-7xl font-black mb-6 leading-tight break-words">
