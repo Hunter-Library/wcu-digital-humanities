@@ -13,7 +13,7 @@ function ImageCarousel({ images }) {
   useEffect(() => {
     const interval = setInterval(() => {
       scrollToNextCarouselSection();
-    }, 7500);
+    }, 3500);
 
     return () => clearInterval(interval);
   }, [currentSectionIdx, isTransitioning, images]);
