@@ -8,7 +8,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { featuredProjects } from '@/project-data/featured-projects';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import ImageCarousel from '@/components/ui/tools-menu/image-carousel';
+import ImageCarousel from '@/components/ui/ImageCarousel/image-carousel';
 
 function HomeContent() {
   const router = useRouter();
