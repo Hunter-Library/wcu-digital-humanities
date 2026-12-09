@@ -19,7 +19,7 @@ function HomeContent() {
       id: 1,
       title: "Southern Appalachian Digital Collections",
       description: "A digital collection of historical photographs, documents, and other materials related to the Southern Appalachian region.",
-      image: "/Images/ProjectCards/sadc-letter.jpg",
+      image: "/wcu-digital-humanities/Images/ProjectCards/sadc-letter.jpg",
       category: "Archive",
       link: "https://southernappalachiandigitalcollections.org/"
     },
@@ -27,7 +27,7 @@ function HomeContent() {
       id: 2,
       title: "Carlyle Letters",
       description: "A digital archive based on the Duke-Edinburgh edition of The Collected Letters of Thomas and Jane Welsh Carlyle.",
-      image: "/Images/ProjectCards/CarlyleLetters.png",
+      image: "/wcu-digital-humanities/Images/ProjectCards/CarlyleLetters.png",
       category: "Education",
       link: "https://carlyleletters.wcu.edu/"
     },
@@ -35,7 +35,7 @@ function HomeContent() {
       id: 3,
       title: "Misemer-McFee Letters StoryMap on WCU History",
       description: "Interactive mapping project showcasing the historical development of Western North Carolina.",
-      image: "/Images/ProjectCards/wcu-history-timeline.png",
+      image: "/wcu-digital-humanities/Images/ProjectCards/wcu-history-timeline.png",
       category: "Mapping",
       link: "https://storymaps.arcgis.com/stories/30e7a2078e5249ca8cca1cd1cf2660f2"
     },
@@ -43,7 +43,7 @@ function HomeContent() {
       id: 4,
       title: "Tree Map",
       description: "Interactive map of trees on the WCU campus, including species, location, and historical significance.",
-      image: "/Images/ProjectCards/tree-map.png",
+      image: "/wcu-digital-humanities/Images/ProjectCards/tree-map.png",
       category: "Community",
       link: "https://otm.wcu.edu/wcu/map/"
     }

@@ -57,7 +57,7 @@ function ImageCarousel({ images }) {
           playsInline
           className={`hero-slide ${className}`}
         >
-          <source src={`/${file}`} type="video/mp4" />
+          <source src={`/wcu-digital-humanities/${file}`} type="video/mp4" />
         </video>
       );
     }
@@ -65,7 +65,7 @@ function ImageCarousel({ images }) {
     return (
       <img
         key={file}
-        src={`/${file}`}
+        src={`/wcu-digital-humanities/${file}`}
         alt="Hero section background"
         className={`hero-slide ${className}`}
       />
