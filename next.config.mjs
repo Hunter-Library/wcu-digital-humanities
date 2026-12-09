@@ -5,6 +5,7 @@ const nextConfig = {
   images: {
     unoptimized: true,
   },
+  assetPrefix: '/wcu-digital-humanities/',
 };
 
 export default nextConfig;
