@@ -4,7 +4,7 @@ export const historicalMappingProjects = [
     description: 'Showcases historical photographs and stories from Western North Carolina.',
     category: 'historypin.org',
     link: 'https://www.historypin.org/collections/37844/',
-    image: '/Images/ProjectCards/history-pin.png',
+    image: '/wcu-digital-humanities/Images/ProjectCards/history-pin.png',
     iframe: false,
   },
   {
@@ -12,7 +12,7 @@ export const historicalMappingProjects = [
     description: 'A Story of Brothers, Prisons, and the Worst Maritime Disaster in U.S. History',
     category: 'ArcGIS StoryMaps',
     link: 'https://storymaps.arcgis.com/stories/8c25ce76a0ba40b3a0e3f56f2e21222e',
-    image: '/Images/ProjectCards/the-tragedy-of-war.png',
+    image: '/wcu-digital-humanities/Images/ProjectCards/the-tragedy-of-war.png',
     iframe: false,
   },
   {
@@ -21,7 +21,7 @@ export const historicalMappingProjects = [
       'A mapping project that explores the travel patterns and destinations of Western North Carolina residents during the 1890s.',
     category: 'KnightLab StoryMaps',
     link: 'https://s3.amazonaws.com/uploads.knightlab.com/storymapjs/3f1e4b58fe42b49bbc829f1eab941b85/travel-western-north-carolina-1890s/index.html',
-    image: '/Images/ProjectCards/travel-wnc-1890s.png',
+    image: '/wcu-digital-humanities/Images/ProjectCards/travel-wnc-1890s.png',
     iframe: false,
   },
   {
@@ -30,7 +30,7 @@ export const historicalMappingProjects = [
       'A mapping project that explores the travel patterns and destinations of Western North Carolina residents during the 1910s.',
     category: 'KnightLab StoryMaps',
     link: 'https://s3.amazonaws.com/uploads.knightlab.com/storymapjs/3f1e4b58fe42b49bbc829f1eab941b85/travel-western-north-carolina-1910s/index.html',
-    image: '/Images/ProjectCards/travel-wnc-1910s.png',
+    image: '/wcu-digital-humanities/Images/ProjectCards/travel-wnc-1910s.png',
     iframe: false,
   },
   {
@@ -39,7 +39,7 @@ export const historicalMappingProjects = [
       'A mapping project that explores the travel patterns and destinations of Western North Carolina residents during the 1930s.',
     category: 'KnightLab StoryMaps',
     link: 'https://s3.amazonaws.com/uploads.knightlab.com/storymapjs/3f1e4b58fe42b49bbc829f1eab941b85/travel-western-north-carolina-1/index.html',
-    image: '/Images/ProjectCards/travel-wnc-1930s.png',
+    image: '/wcu-digital-humanities/Images/ProjectCards/travel-wnc-1930s.png',
     iframe: false,
   },
 ];

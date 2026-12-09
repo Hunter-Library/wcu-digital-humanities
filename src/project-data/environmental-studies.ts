@@ -6,7 +6,7 @@ export const environmentalStudiesProjects = [
       'This article compares the impacts of Hurricane Helene and Hurricane Katrina, analyzing their effects on communities and the environment.',
     category: 'WordPress Article',
     link: 'http://localhost:3000/WordpressPosts/weider-helene.html',
-    image: '/Images/ProjectCards/hurricane-helene.png',
+    image: '/wcu-digital-humanities/Images/ProjectCards/hurricane-helene.png',
     iframe: true,
   },
   {
@@ -15,7 +15,7 @@ export const environmentalStudiesProjects = [
       "A mapping project that showcases the locations and information about trees on WCU's campus.",
     category: 'Original Website',
     link: 'https://otm.wcu.edu/wcu/map/',
-    image: '/Images/ProjectCards/tree-map.png',
+    image: '/wcu-digital-humanities/Images/ProjectCards/tree-map.png',
     iframe: false,
   },
 ];

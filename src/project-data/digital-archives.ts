@@ -5,7 +5,7 @@ export const digitalArchivesProjects = [
       'A digital archive based on the Duke-Edinburgh edition of The Collected Letters of Thomas and Jane Welsh Carlyle',
     category: 'Original Website',
     link: 'https://carlyleletters.wcu.edu/',
-    image: '/Images/ProjectCards/CarlyleLetters.png',
+    image: '/wcu-digital-humanities/Images/ProjectCards/CarlyleLetters.png',
     iframe: false,
   },
   {
@@ -15,7 +15,7 @@ export const digitalArchivesProjects = [
       'A digital collection of historical photographs, documents, and other materials related to the Southern Appalachian region.',
     category: 'Original Website',
     link: 'https://southernappalachiandigitalcollections.org/',
-    image: '/Images/ProjectCards/sadc-letter.jpg',
+    image: '/wcu-digital-humanities/Images/ProjectCards/sadc-letter.jpg',
     iframe: false,
   },
 ];
