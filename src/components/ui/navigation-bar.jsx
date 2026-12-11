@@ -106,7 +106,7 @@ function NavigationBar() {
                     <Button
                       key={item.id}
                       variant="ghost"
-                      className={clsx(desktopBaseClasses, 'bg-[#26B6A2] text-white')}
+                      className={clsx(desktopBaseClasses, 'bg-[#12786a] text-white')}
                       onClick={() => {
                         document.getElementById(item.id)?.scrollIntoView({ behavior: 'smooth' });
                       }}

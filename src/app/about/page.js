@@ -46,7 +46,7 @@ function AboutContent() {
           <div className="max-w-7xl mx-auto">
             <div className="text-center mb-16">
               <h3 className="text-5xl md:text-6xl font-black mb-6 text-[#2C1B39]">
-                Why Digital Humanities?
+                About Digital Humanities
               </h3>
             </div>
 

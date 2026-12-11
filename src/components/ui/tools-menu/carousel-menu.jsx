@@ -66,7 +66,7 @@ function CarouselMenu({ tools }) {
   const containerRef = useRef(null);
 
   useEffect(() => {
-    const interval = setInterval(() => scrollToNextCarouselSection(), 5000);
+    const interval = setInterval(() => scrollToNextCarouselSection(), 12000);
 
     return () => {
       clearInterval(interval);
