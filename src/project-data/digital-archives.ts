@@ -2,7 +2,7 @@ export const digitalArchivesProjects = [
   {
     title: 'Carlyle Letters',
     description:
-      'A digital archive based on the Duke-Edinburgh edition of The Collected Letters of Thomas and Jane Welsh Carlyle',
+      'A digital archive based on the Duke-Edinburgh edition of The Collected Letters of Thomas and Jane Welsh Carlyle.',
     category: 'Original Website',
     link: 'https://carlyleletters.wcu.edu/',
     image: '/wcu-digital-humanities/Images/ProjectCards/CarlyleLetters.png',

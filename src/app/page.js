@@ -9,6 +9,7 @@ import { featuredProjects } from '@/project-data/featured-projects';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import ImageCarousel from '@/components/ui/ImageCarousel/image-carousel';
+import AboutSection from '@/components/ui/about-section';
 
 function HomeContent() {
   const router = useRouter();
@@ -108,15 +109,27 @@ function HomeContent() {
               </Button>
 
               <Button
-                asChild
                 size="lg"
                 variant="outline"
                 className="row-3 md:row-2 md:col-2 border-2 border-white/30 bg-white/10 backdrop-blur-md text-white hover:bg-white/20 text-lg py-6 rounded-full font-bold cursor-pointer md:mt-1 mt-1"
+                onClick={() =>
+                  document
+                    .getElementById('about-section')
+                    ?.scrollIntoView({ behavior: 'smooth' })
+                }
               >
-                <Link href="/about">Learn More</Link>
+                Learn More
+                
               </Button>
             </div>
           </div>
+        </section>
+
+        <section
+          className="relative overflow-hidden"
+          id="about-section"
+        >
+          <AboutSection />
         </section>
 
         {/* Featured Projects Section */}
@@ -155,12 +168,10 @@ function HomeContent() {
                   return (
                     <div
                       key={project.id}
-                      className="absolute transform hover:scale-105 hover:z-50 transition-all duration-500"
+                      className="absolute"
                       style={{
                         top: positions[idx].top,
                         left: positions[idx].left,
-                        animation: `float ${4 + idx * 0.5}s ease-in-out infinite`,
-                        animationDelay: `${idx * 0.3}s`,
                         maxWidth: positions[idx].maxWidth,
                         width: '90%',
                         zIndex: 10 + idx,

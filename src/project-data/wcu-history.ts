@@ -2,7 +2,7 @@ export const wcuHistoryProjects = [
   {
     title: 'Historic Upper Campus of WCU',
     description:
-      'This StoryMap serves as a window into the past to show the history and growth of Western Carolina University',
+      'This StoryMap serves as a window into the past to show the history and growth of Western Carolina University.',
     category: 'ArcGIS StoryMaps',
     link: 'https://storymaps.arcgis.com/stories/30e7a2078e5249ca8cca1cd1cf2660f2',
     image: '/wcu-digital-humanities/Images/ProjectCards/upper-campus.png',
@@ -10,7 +10,7 @@ export const wcuHistoryProjects = [
   },
   {
     title: 'The Progress of the Rules',
-    description: "A History of the Development of Western Carolina University's Rules",
+    description: "A History of the Development of Western Carolina University's Rules.",
     category: 'ArcGIS StoryMaps`',
     link: 'https://storymaps.arcgis.com/stories/5620d6cea22443ae964d40a207a1ca46',
     image: '/wcu-digital-humanities/Images/ProjectCards/progress-of-the-rules.png',
