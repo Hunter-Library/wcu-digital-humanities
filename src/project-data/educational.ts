@@ -1,7 +1,7 @@
 export const educationalProjects = [
   {
     title: 'Body Electricity: A Timeline',
-    description: 'View a timeline of research performed on electricity presence in animal bodies',
+    description: 'View a timeline of research performed on electricity presence in animal bodies.',
     category: 'TimelineJS',
     link: 'https://cdn.knightlab.com/libs/timeline3/latest/embed/index.html?source=1PzQuHJFkmkm41JzJOQd1HkuQdJE8wS2z2Shf7Dw7pk8&font=Default&lang=en&initial_zoom=2&height=650',
     image: '/Images/ProjectCards/body-electricity-timeline.png',

@@ -224,7 +224,7 @@ export default function AllProjectsPage() {
           <ProjectSection
             projectList={wcuHistoryProjects}
             header="WCU History Projects"
-            subheader="Explore our projects that highlight the history of Western Carolina University, showcasing the institution's evolution over time."
+            subheader="Explore our projects that highlight the history of Western Carolina University and showcase the institution's evolution over time."
           />
         </section>
       </main>

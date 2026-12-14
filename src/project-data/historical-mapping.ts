@@ -9,7 +9,7 @@ export const historicalMappingProjects = [
   },
   {
     title: 'The Tragedy of War',
-    description: 'A Story of Brothers, Prisons, and the Worst Maritime Disaster in U.S. History',
+    description: 'A Story of Brothers, Prisons, and the Worst Maritime Disaster in U.S. History.',
     category: 'ArcGIS StoryMaps',
     link: 'https://storymaps.arcgis.com/stories/8c25ce76a0ba40b3a0e3f56f2e21222e',
     image: '/Images/ProjectCards/the-tragedy-of-war.png',
